@@ -30,17 +30,13 @@ This tutorial walks through the process of setting up and calculating the Schrö
 
 The Schrödinger\-equation ground\-state corresponds to the lowest energy solution to the eigen\-value problem 
 
+$$\hat{\mathcal{H}} ~\psi (x)=E~\psi (x),~~~~~~(1)$$
 
- $\hat{\mathcal{H}} ~\psi (x)=E~\psi (x),~~~~~~(1)$ ,
+where $`\hat{\mathcal{H}}`$ is the Schrödinger\-equation Hamiltonian operator, $`\psi`$ is the wave function, and $`E`$ its associated energy. In atomic units, the Hamiltonian operator is
 
+$$\hat{\mathcal{H}} =-\frac{\Delta }{2}+\hat{\mathcal{V}} .~~~~~~(2)$$
 
-where $\hat{\mathcal{H}}$ is the Schrödinger\-equation Hamiltonian operator, $\psi$ is the wave function, and $E$ its associated energy. In atomic units, the Hamiltonian operator is
-
-
- $\hat{\mathcal{H}} =-\frac{\Delta }{2}+\hat{\mathcal{V}} .~~~~~~(2)$ ,
-
-
-where $-\frac{\Delta }{2}$ is the kinetic operator and $\hat{\mathcal{V}}$ is the atomic or molecular potential operator.
+where $`-\frac{\Delta }{2}`$ is the kinetic operator and $`\hat{\mathcal{V}}`$ is the atomic or molecular potential operator.
 
 
 In this tutorial, we illustrate how to use the QMol\-grid package to calculate the ground\-state wave function of a one\-dimensional hydrogen\-like atom. Specifically, it walks through defining (i) the domain and grid discretization over which the Schrödinger equation and wave function are calculated, the (ii) atomic potential and (iii) Schrödinger\-equation model, and calculating (iv) the ground state associated with these properties.
@@ -51,13 +47,13 @@ Here we present a minimal example for modeling an atomic system. We discuss addi
 
 ## Potential
 
-We model the 1D hydrogen model atom using a soft\-Coulomb potential $V(x)=-1/\sqrt{x^2 +a^2 }$ \[Javanainen 1988\] with
+We model the 1D hydrogen model atom using a soft\-Coulomb potential $`V(x)=-1/\sqrt{x^2 +a^2 }`$ \[Javanainen 1988\] with
 
 ```matlab
 H = QMol_Va_softCoulomb('softeningParameter',sqrt(2));
 ```
 
-where  we choose the softening parameter $a=\sqrt{2}$ to match H's ground state energy. By default, the atom is located at the origin $x=0$ .
+where  we choose the softening parameter $`a=\sqrt{2}`$ to match H's ground state energy. By default, the atom is located at the origin $`x=0`$ .
 
 
 Note that `H` only corresponds to the atomic model, which is shared with molecular systems and various quantum frameworks. Thus, it must be turned into a valid Schrödinger\-equation potential, using
@@ -206,7 +202,7 @@ Like in the run\-time documentation, the first block ("External components") spe
 All ground\-state calculations start by (re)initializing the Schrödinger\-equation object. The second block shows the status for this (re)initialization as well as the parameters used by the ground\-state solver.
 
 
-The third block ("Wave\-function energies") displays the energy of the eigen state, as well as an estimate of the eigen\-state error. This estimate is defined as $Error=\sqrt{\int |\hat{\mathcal{H}} ~\psi -E~\psi |^2 }$ where the eigen\-state energy of equation (2) is calculated as $E=\int \psi^* \hat{\mathcal{H}} ~\psi$ .
+The third block ("Wave\-function energies") displays the energy of the eigen state, as well as an estimate of the eigen\-state error. This estimate is defined as $`Error=\sqrt{\int |\hat{\mathcal{H}} ~\psi -E~\psi |^2 }`$ where the eigen\-state energy of equation (2) is calculated as $`E=\int \psi^* \hat{\mathcal{H}} ~\psi`$ .
 
 
 The fourth block ("Schrödinger\-equation\-component energies") displays the breakdown between the kinetic and potential parts of the ground\-state energy.
