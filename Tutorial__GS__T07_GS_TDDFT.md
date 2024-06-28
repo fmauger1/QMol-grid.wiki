@@ -24,12 +24,11 @@ This tutorial walks through the process of setting up and simulating time\-depen
 
 # Introduction
 
-For a given set of initial Kohn\-Sham orbitals, $\lbrace \phi_k \rbrace_k$ , the TDDFT dynamics is described by the nonlinear system of partial differential equations, in atomic units
+For a given set of initial Kohn\-Sham orbitals, $`\lbrace \phi_k \rbrace_k`$ , the TDDFT dynamics is described by the nonlinear system of partial differential equations, in atomic units
 
+$$ i\partial_t \phi_k (x;t)=\hat{\mathcal{H}} _\mathrm{DFT} [ \lbrace \phi_k \rbrace_k ;t ] (x;t)~\phi_k (x;t).~~~~~~(1) $$ 
 
- $$ i\partial_t \phi_k (x;t)={\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} [\lbrace \phi_k \rbrace_k ;t](x;t)~\phi_k (x;t).~~~~~~(1) $$ 
-
-In the adiabatic (*a.k.a.* local in time) approximation ${\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}}$ is the same DFT Hamiltonian operator as for ground\-state calculations of [tutorial 5](https://github.com/fmauger1/QMol-grid/wiki/Tutorial__GS__T05_GS_DFT), except for possible added external driving fields (responsible for the explicit time dependency). The QMol\-grid package relies on the canonical Hamiltonian structure of the TDDFT \[Mauger 2024\] to integrate the dynamics of equation (1). 
+In the adiabatic (*a.k.a.* local in time) approximation $`\hat{\mathcal{H}} _\mathrm{DFT}`$ is the same DFT Hamiltonian operator as for ground\-state calculations of [tutorial 5](https://github.com/fmauger1/QMol-grid/wiki/Tutorial__GS__T05_GS_DFT), except for possible added external driving fields (responsible for the explicit time dependency). The QMol\-grid package relies on the canonical Hamiltonian structure of the TDDFT \[Mauger 2024\] to integrate the dynamics of equation (1). 
 
 
 In this tutorial, we illustrate how to use the QMol\-grid package to integrate the TDDFT dynamics of an open\-shell one\-dimentional molecular ion model with 3 atomic centers and 5 active electrons.
