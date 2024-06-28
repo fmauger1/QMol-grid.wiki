@@ -47,7 +47,7 @@ In this tutorial, we illustrate how to use the QMol\-grid package to calculate t
 
 # Setting up the Schrödinger\-equation system
 
-Here we present a minimal example for modeling an atomic system. We discuss additional options and more advanced features in the [next tutorial](./Tutorial__GS__T02_GS_SE.html). 
+Here we present a minimal example for modeling an atomic system. We discuss additional options and more advanced features in the [next tutorial](https://github.com/fmauger1/QMol-grid/wiki/Tutorial__GS__T02_GS_SE). 
 
 ## Potential
 
