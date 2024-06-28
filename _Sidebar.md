@@ -1,6 +1,8 @@
 # [QMol-grid package](https://github.com/fmauger1/QMol-grid/wiki)
 
+
 ## [Hartree-Fock theory (HF)](https://github.com/fmauger1/QMol-grid/wiki/HF)
+
 
 <details>
 <summary>
