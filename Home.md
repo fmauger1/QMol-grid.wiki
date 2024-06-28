@@ -73,7 +73,7 @@ Specific references to selected features are listed in the (run\-time) [document
 The QMol\-grid package provides an ecosystem of MATLAB handle classes (object\-oriented). While the package is provided as a stand\-alone suite, it is developed around 3 main groups: (1) external components, (2) kernel classes that define high\-level calculation methods, and (3) implementation classes that define all the lower\-level functionalities.
 
 
-![](./main_media//)
+<img src="https://github.com/fmauger1/QMol-grid/assets/116118430/94f9953f-9b62-403a-8381-67d63ad64f9e.png" alt="package architecture" width="50%"/>
 
 
 The package was developed to provide a versatile suite of quantum\-mechanical methods with streamlined access to the wave function(s) (SE/TDSE) and the Kohn\-Sham orbitals (DFT/TDDFT). The wave functions/Kohn\-Sham orbitals are packaged into classes that enable abstract manipulations in the objects, *e.g.*, for ground\-state, time propagation, and common observables' calculations. The object\-oriented structure provides a uniform user interface, where input parameters are specified as pairs parameter\-name/parameter\-values (in arbitrary order and case insensitive). Output results are stored in the objects and can be recovered using the standard object\-oriented dot notation (see the [tutorials](https://github.com/fmauger1/QMol-grid/wiki/Tutorials) for examples).
