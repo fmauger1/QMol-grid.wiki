@@ -3,7 +3,7 @@
 
 _**WARNING: This wiki is under construction and only limited pages/links will show/work.**_
 
-The QMol\-grid package provides a suites of routines for performing quantum\-mechanical simulations in atomic and molecular systems in one spatial dimension. All simulations use an underlying Cartesian\-grid [discretization](./Documentation.html) scheme. The QMol\-grid package is written using MATLAB's object\-oriented features and handle classes.
+The QMol\-grid package provides a suites of routines for performing quantum\-mechanical simulations in atomic and molecular systems in one spatial dimension. All simulations use an underlying Cartesian\-grid [discretization](https://github.com/fmauger1/QMol-grid/wiki/Documentation) scheme. The QMol\-grid package is written using MATLAB's object\-oriented features and handle classes.
 
 
 **By default and unless otherwise specified, all parameters in the QMol\-grid package are specified in atomic units.**
@@ -29,11 +29,11 @@ The QMol\-grid package provides a suites of routines for performing quantum\-mec
 
 The QMol\-grid package provides support for the following types of computations, all with one spatial dimension
 
--  [Ground\- and excited\-state density\-functional theory (DFT)](./DFT.html), both using a Cartesian\-grid or basis\-set [discretization](./Discretization.html) 
--  [Ground\- and excited\-state Hartree Fock (HF)](./HF.html), both using a Cartesian\-grid or basis\-set [discretization](./Discretization.html) 
--  [Ground\- and excited\-state Schrödinger equation (SE)](./SE.html), both using a Cartesian\-grid or basis\-set [discretization](./Discretization.html) 
--  [Real\-time time\-dependent density\-functional theory (TDDFT)](./TDDFT.html), using a Cartesian\-grid [discretization](./Discretization.html) 
--  [Time\-dependent Schrödinger equation (TDSE)](./TDSE.html), using a Cartesian\-grid [discretization](./Discretization.html) 
+-  [Ground\- and excited\-state density\-functional theory (DFT)](https://github.com/fmauger1/QMol-grid/wiki/DFT), both using a Cartesian\-grid or basis\-set [discretization](https://github.com/fmauger1/QMol-grid/wiki/Discretization) 
+-  [Ground\- and excited\-state Hartree Fock (HF)](https://github.com/fmauger1/QMol-grid/wiki/HF), both using a Cartesian\-grid or basis\-set [discretization](https://github.com/fmauger1/QMol-grid/wiki/Discretization) 
+-  [Ground\- and excited\-state Schrödinger equation (SE)](https://github.com/fmauger1/QMol-grid/wiki/SE), both using a Cartesian\-grid or basis\-set [discretization](https://github.com/fmauger1/QMol-grid/wiki/Discretization) 
+-  [Real\-time time\-dependent density\-functional theory (TDDFT)](https://github.com/fmauger1/QMol-grid/wiki/TDDFT), using a Cartesian\-grid [discretization](https://github.com/fmauger1/QMol-grid/wiki/Discretization) 
+-  [Time\-dependent Schrödinger equation (TDSE)](https://github.com/fmauger1/QMol-grid/wiki/TDSE), using a Cartesian\-grid [discretization](https://github.com/fmauger1/QMol-grid/wiki/Discretization) 
 
 The time\-propagators are computed using symplectic\-split operators (2nd, 4th, and 6th order in time, and spectral in space). They support  field\-free and laser\-driven simulations (in the dipole approximation)  with the following on\-the\-fly features, each specifying their own time  sampling
 
@@ -45,17 +45,17 @@ The time\-propagators are computed using symplectic\-split operators (2nd, 4th, 
 -  Calculation and storage of the results of installable output functions of the wave function(s) (Schrödinger), and Kohn\-Sham orbitals or one\-body density (DFT) 
 -  Saving the intermediate Schrödinger\- or DFT\-model objects in separate MATLAB files (.mat) 
 
-# [External components](./External_components.html)
+# [External components](https://github.com/fmauger1/QMol-grid/wiki/External_components)
 
 The QMol\-grid package includes the following three externally developed components (from the `Tools` toolbox, version 01.02 or later)
 
--  [`convertLaser`](./convertLaser.html), which facilitates miscellaneous unit conversions for laser fields 
--  [`convertUnit`](./convertUnit.html), which is used to perform miscellaneous unit conversions between atomic and SI units 
--  [`fourierTool`](./fourierTool.html), which is used with fast\-Fourier transforms (e.g., when computing derivatives or convolutions) 
+-  [`convertLaser`](https://github.com/fmauger1/QMol-grid/wiki/convertLaser), which facilitates miscellaneous unit conversions for laser fields 
+-  [`convertUnit`](https://github.com/fmauger1/QMol-grid/wiki/convertUnit), which is used to perform miscellaneous unit conversions between atomic and SI units 
+-  [`fourierTool`](https://github.com/fmauger1/QMol-grid/wiki/fourierTool), which is used with fast\-Fourier transforms (_e.g._, when computing derivatives or convolutions) 
 
-# [Tutorials](./Tutorials.html)
+# [Tutorials](https://github.com/fmauger1/QMol-grid/wiki/Tutorials)
 
-For beginners, a few tutorials are available \-\- see the [tutorial](./Tutorials.html) section.
+For beginners, a few tutorials are available \-\- see the [tutorial](https://github.com/fmauger1/QMol-grid/wiki/Tutorials) section.
 
 # How to cite the package
 
@@ -63,7 +63,7 @@ Main reference for the QMol\-grid package:
 
 -  F. Mauger and C. Chandre, "QMol\-grid: A MATLAB package for quantum\-mechanical simulations in atomic and molecular systems," arXiv:2406.17938 (2024). 
 
-Specific references to selected features are listed in the (run\-time) [doc](./Documentation.html)[umentation](./Documentation.html). The main ones are
+Specific references to selected features are listed in the (run\-time) [documentation](https://github.com/fmauger1/QMol-grid/wiki/Documentation). The main ones are
 
 
 -  Symplectic split operator propagator scheme: F. Mauger, C. Chandre, M.B. Gaarde, K. Lopata, and K.J. Schafer, "Hamiltonian formulation and symplectic split\-operator schemes for time\-dependent density\-functional\-theory equations of electron dynamics in molecules," Communications in Nonlinear Science and Numerical Simulation 129, 107685 (2024). 
@@ -76,9 +76,9 @@ The QMol\-grid package provides an ecosystem of MATLAB handle classes (object\-o
 ![](./main_media//)
 
 
-The package was developed to provide a versatile suite of quantum\-mechanical methods with streamlined access to the wave function(s) (SE/TDSE) and the Kohn\-Sham orbitals (DFT/TDDFT). The wave functions/Kohn\-Sham orbitals are packaged into classes that enable abstract manipulations in the objects, *e.g.*, for ground\-state, time propagation, and common observables' calculations. The object\-oriented structure provides a uniform user interface, where input parameters are specified as pairs parameter\-name/parameter\-values (in arbitrary order and case insensitive). Output results are stored in the objects and can be recovered using the standard object\-oriented dot notation (see the [tutorials](./Tutorials.html) for examples).
+The package was developed to provide a versatile suite of quantum\-mechanical methods with streamlined access to the wave function(s) (SE/TDSE) and the Kohn\-Sham orbitals (DFT/TDDFT). The wave functions/Kohn\-Sham orbitals are packaged into classes that enable abstract manipulations in the objects, *e.g.*, for ground\-state, time propagation, and common observables' calculations. The object\-oriented structure provides a uniform user interface, where input parameters are specified as pairs parameter\-name/parameter\-values (in arbitrary order and case insensitive). Output results are stored in the objects and can be recovered using the standard object\-oriented dot notation (see the [tutorials](https://github.com/fmauger1/QMol-grid/wiki/Tutorials) for examples).
 
-# [For developers](./for_developers.html)
+# [For developers](https://github.com/fmauger1/QMol-grid/wiki/for_developers)
 
 For readability, the QMol\-grid package is divided into three main components
 
@@ -96,7 +96,7 @@ When implementing new classes, one should
 The QMol\-grid package was originally designed and developed by Francois Mauger, who remains the active developer for the code.
 
 
-Individual contributors for each component used in simulations can be accessed using the run\-time [doc](./Documentation.html)[umentation](./Documentation.html). 
+Individual contributors for each component used in simulations can be accessed using the run\-time [documentation](https://github.com/fmauger1/QMol-grid/wiki/Documentation). 
 
 # License
 
