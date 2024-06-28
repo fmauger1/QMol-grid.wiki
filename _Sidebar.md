@@ -6,3 +6,4 @@
 - [Tutorial 1: Schrödinger\-equation ground state](https://github.com/fmauger1/QMol-grid/wiki/Tutorial__GS__T01_GS_SE)
 - [Tutorial 2: Schrödinger\-equation input and output](https://github.com/fmauger1/QMol-grid/wiki/Tutorial__GS__T02_GS_SE)
 - [Tutorial 3: Time-dependent Schrödinger equation](https://github.com/fmauger1/QMol-grid/wiki/Tutorial__GS__T03_GS_TDSE)
+- [Tutorial 4: Time-dependent Schrödinger\-equation input and output](https://github.com/fmauger1/QMol-grid/wiki/Tutorial__GS__T04_GS_TDSE)
