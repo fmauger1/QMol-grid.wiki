@@ -28,26 +28,26 @@ This tutorial walks through the process of setting up and calculating the ioniza
 
 # Introduction
 
-In atomic units ( $\hbar =1$ ), the time\-dependent Schrödinger equation (TDSE) is given by
+In atomic units ( $`\hbar =1`$ ), the time\-dependent Schrödinger equation (TDSE) is given by
 
  $$ i\partial_t \psi (x;t)=\hat{\mathcal{H}} \psi (x;t),~~~~~~(1) $$ 
 
-where $\hat{\mathcal{H}}$ is the TDSE Hamiltonian operator
+where $`\hat{\mathcal{H}}`$ is the TDSE Hamiltonian operator
 
  $$ \hat{\mathcal{H}} ={\hat{\mathcal{H}} }_0 +\hat{x} E(t)~~~~~~\textrm{with}~~~~~~{\hat{\mathcal{H}} }_0 =-\frac{\Delta }{2}+\hat{\mathcal{V}} ,~~~~~~(2) $$ 
 
-decomposed between a time\-independent atomic or molecular part ${\hat{\mathcal{H}} }_0$ and, for field\-driven systems, a time\-dependent external driving electric field $E(t)$ taken in the dipole approximation.
+decomposed between a time\-independent atomic or molecular part $`{\hat{\mathcal{H}} }_0`$ and, for field\-driven systems, a time\-dependent external driving electric field $`E(t)`$ taken in the dipole approximation.
 
 
-In this tutorial, we illustrate how to use the QMol\-grid package to calculate the ionization yield of a one\-dimensional hydrogen molecular ion model subjected to a 800\-nm, 10\-laser\-cycle (total duration) laser pulse with a peak\-field intensity of $5\times 10^{14}$ W/cm $^2$ . Specifically, it walks through (i) setting up all the components required for the TDSE and (ii) propagating and calculating the resulting ionization yield.
+In this tutorial, we illustrate how to use the QMol\-grid package to calculate the ionization yield of a one\-dimensional hydrogen molecular ion model subjected to a 800\-nm, 10\-laser\-cycle (total duration) laser pulse with a peak\-field intensity of $`5\times 10^{14}`$ W/cm $`^2`$ . Specifically, it walks through (i) setting up all the components required for the TDSE and (ii) propagating and calculating the resulting ionization yield.
 
 # Setting up the TDSE model
 
-Here we present a minimal example for a TDSE calculation. We discuss additional options and more advanced features in the [next tutorial](./Tutorial__GS__T04_GS_TDSE.html).
+Here we present a minimal example for a TDSE calculation. We discuss additional options and more advanced features in the [next tutorial](https://github.com/fmauger1/QMol-grid/wiki/Tutorial__GS__T04_GS_TDSE).
 
 ## System model
 
-We define a Schrödinger equation object corresponding to the hydrogen molecular ion we aim to model (see [tutorial 1](./Tutorial__GS__T01_GS_SE.html) and [tutorial 2](./Tutorial__GS__T01_GS_SE.html) for details regarding how to set up such systems).
+We define a Schrödinger equation object corresponding to the hydrogen molecular ion we aim to model (see [tutorial 1](https://github.com/fmauger1/QMol-grid/wiki/Tutorial__GS__T01_GS_SE) and [tutorial 2](https://github.com/fmauger1/QMol-grid/wiki/Tutorial__GS__T01_GS_SE) for details regarding how to set up such systems).
 
 ```matlab
 % Molecular parameters
@@ -98,7 +98,7 @@ Here we select a larger domain than in the previous tutorials to make room for t
 
 ## Initial condition
 
-We want to start the TDSE simultion from the ground\-state of the ${\textrm{H}}_2^+$ model, and then calculate the ground state associated with `SE`.
+We want to start the TDSE simultion from the ground\-state of the $`{\textrm{H}}_2^+`$ model, and then calculate the ground state associated with `SE`.
 
 ```matlab
 GSS = QMol_SE_eigs;
@@ -132,7 +132,7 @@ Note that the QMol\-grid package decouples the initial condition definition from
 
 ## Driving field
 
-We now turn to the definition of the external driving field to be used in the TDSE simulations. Like all other input parameters in the QMol\-grid package, the driving field must be specified in atomic units. The external components [`convertUnit`](./convertUnit.html) and [`convertLaser`](./convertLaser.html) can be used to facilitate this definition. For our case, we have
+We now turn to the definition of the external driving field to be used in the TDSE simulations. Like all other input parameters in the QMol\-grid package, the driving field must be specified in atomic units. The external components [`convertUnit`](https://github.com/fmauger1/QMol-grid/wiki/convertUnit) and [`convertLaser`](https://github.com/fmauger1/QMol-grid/wiki/convertLaser) can be used to facilitate this definition. For our case, we have
 
 ```matlab
 % Laser parameters
@@ -146,7 +146,7 @@ Env     = @(t) sin(pi*t/T).^2.*(t>0).*(t<T);
 EField  = @(t) E0*cos(w*t-phi_CEP).*Env(t);
 ```
 
-The `Env` function handle defines the overall envelope of the field, here a pulse with a total duration of 10 optical cycles shaped as a sine squared function. The "\texttt{.\*(t>0).\*(t<T)}" ensures that the field vanishes before $t=0$ and after $t=10$ o.c. From there, the EField function handle defines the pulse, as the product of a CW wave with frequency w corresponding to 800\-nm wavelength, the peak amplitude corresponding to $5\times 10^{14}$ W/cm $^2$ , and the envelope. `phi_CEP` defines the carrier\-envelope phase, here set to have the maximum of the envelope matching with a local maximum of the driving field. As a sanity check, we plot the electric field with
+The `Env` function handle defines the overall envelope of the field, here a pulse with a total duration of 10 optical cycles shaped as a sine squared function. The "\texttt{.\*(t>0).\*(t<T)}" ensures that the field vanishes before $`t=0`$ and after $`t=10`$ o.c. From there, the EField function handle defines the pulse, as the product of a CW wave with frequency w corresponding to 800\-nm wavelength, the peak amplitude corresponding to $`5\times 10^{14}`$ W/cm $`^2`$ , and the envelope. `phi_CEP` defines the carrier\-envelope phase, here set to have the maximum of the envelope matching with a local maximum of the driving field. As a sanity check, we plot the electric field with
 
 ```matlab
 t   = -20:.01:(T+20);
@@ -162,12 +162,11 @@ figure
 
 producing
 
-
-![](./Tutorial__GS__T03_GS_TDSE_media//)
+<img src="https://github.com/fmauger1/QMol-grid/assets/116118430/3c89fa8b-7ca6-4411-9824-e9f41d1b43cd.png" alt="driving field" width="50%">
 
 ## TDSE propagation
 
-We now have all the elements to define the TDSE propagator. Here we choose a fourth\-order Forest Ruth \[Forest 1990\] symplectic split\-operator scheme \[Mauger 2024\] implemented in the [QMol\_TDSE\_SSO\_4FR](./QMol_TDSE_SSO_4FR.html) class. From experience, this propagator provides a balanced computation efficacy (see [TDSE documentation page](./TDSE.html) for a list of available propagators).
+We now have all the elements to define the TDSE propagator. Here we choose a fourth\-order Forest Ruth \[Forest 1990\] symplectic split\-operator scheme \[Mauger 2024\] implemented in the [QMol\_TDSE\_SSO\_4FR](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE_SSO_4FR) class. From experience, this propagator provides a balanced computation efficacy (see [TDSE documentation page](https://github.com/fmauger1/QMol-grid/wiki/TDSE) for a list of available propagators).
 
 ```matlab
 ABC     =   QMol_TDSE_abs_CAP('length',20);
@@ -262,7 +261,7 @@ yielding (as usual, only showing the relevant part of the printed output)
 ##########################################################################
 ```
 
-Like for the ground\-state calculation of [tutorial 1](./Tutorial__GS__T01_GS_SE.html), the final wave function (at the end of the propagation) is stored in the `SE` object. To calculate the ionization yield, we look at how much density has left the final wave function.
+Like for the ground\-state calculation of [tutorial 1](https://github.com/fmauger1/QMol-grid/wiki/Tutorial__GS__T01_GS_SE), the final wave function (at the end of the propagation) is stored in the `SE` object. To calculate the ionization yield, we look at how much density has left the final wave function.
 
 ```matlab
 dx  = SE.xspan(2)-SE.xspan(1);
@@ -286,7 +285,7 @@ Ion yield =  3.500e-01 elec.
 \[Mauger 2024\] F. Mauger, C. Chandre, M.B. Gaarde, K. Lopata, and K.J. Schafer, "Hamiltonian  formulation and symplectic split\-operator schemes for time\-dependent density\-functional\-theory equations of electron dynamics in molecules," Communications in Nonlinear Science and Numerical Simulation 129, 107685 (2024).
 
 
-\[NIST\] Electron\-Impact Cross Sections for Ionization and Excitation Database, Hydrogen molecule ion ( ${\textrm{H}}_2^+$ ), [https://physics.nist.gov/cgi\-bin/Ionization/table.pl?ionization=H2%2B](https://physics.nist.gov/cgi-bin/Ionization/table.pl?ionization=H2%2B) 
+\[NIST\] Electron\-Impact Cross Sections for Ionization and Excitation Database, Hydrogen molecule ion ( $`{\textrm{H}}_2^+`$ ), [https://physics.nist.gov/cgi\-bin/Ionization/table.pl?ionization=H2%2B](https://physics.nist.gov/cgi-bin/Ionization/table.pl?ionization=H2%2B) 
 
 # Notes
 
