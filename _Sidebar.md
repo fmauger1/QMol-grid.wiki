@@ -20,4 +20,3 @@
 - [Tutorial 7: Time-dependent density-functional theory input and output](https://github.com/fmauger1/QMol-grid/wiki/Tutorial__GS__T08_GS_TDDFT)
 
 </details>
-
