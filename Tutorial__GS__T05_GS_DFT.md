@@ -36,17 +36,12 @@ where $`{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}}`$ is the DFT ham
 
 $$ \hat{\mathcal{H}}_\mathrm{DFT} = -\frac{\Delta }{2} + \hat{\mathcal{V}} _\mathrm{ext} + \hat{\mathcal{V}} _\mathrm{H} + \hat{\mathcal{V}} _\mathrm{XC} .~~~~~~(2)$$ 
 
-
-<!--   -->
-
-<!-- {\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} =-\frac{\Delta }{2}+{\hat{\mathcal{V}} }_{{\mathrm{e}\mathrm{x}\mathrm{t}}} +{\hat{\mathcal{V}} }_{{\mathrm{H}}} +{\hat{\mathcal{V}} }_{{\mathrm{X}\mathrm{C}}} .~~~~~~(2) -->
-
 In this tutorial, we illustrate how to use the QMol\-grid package to calculate the DFT ground\-state orbitals of a close\-shell one\-dimentional molecular model with 3 atomic centers and 6 active electrons (thus 3 Kohn\-Sham orbitals). The general workflow is similar to the ground\-state Schrödinger equation calculation of [tutorial 1](https://github.com/fmauger1/QMol-grid/wiki/Tutorial__GS__T01_GS_SE) and we only highlight steps that are specific to the DFT calculation.
 
 # Setting up the DFT system
 ## Molecular model
 
-We build the molecular model out of three one\-dimensional atomic models, each contributing 2 electrons to the molecule, using soft\-Coulomb potentials $V_k (x)=-Z_k /\sqrt{(x-x_k )^2 +1}$ \[Javanainen 1988\] 
+We build the molecular model out of three one\-dimensional atomic models, each contributing 2 electrons to the molecule, using soft\-Coulomb potentials $`V_k (x)=-Z_k /\sqrt{(x-x_k )^2 +1}`$ \[Javanainen 1988\] 
 
 ```matlab
 V_1     =   QMol_Va_softCoulomb('atom','X_1','charge',2,'position',-3);
@@ -54,10 +49,10 @@ V_2     =   QMol_Va_softCoulomb('atom','X_2','charge',2,'position', 0);
 V_3     =   QMol_Va_softCoulomb('atom','X_3','charge',2,'position', 3);
 ```
 
-with the charges $Z_k =2$ and centered around the positions $x_k =-3$ , $0$ , and $3$ .
+with the charges $`Z_k =2`$ and centered around the positions $`x_k =-3`$ , $`0`$ , and $`3`$ .
 
 
-Then, we obtain the molecular potential \-\- the so\-called external potential ${\hat{\mathcal{V}} }_{{\mathrm{e}\mathrm{x}\mathrm{t}}}$ in DFT \-\- as
+Then, we obtain the molecular potential \-\- the so\-called external potential $`{\hat{\mathcal{V}} }_{{\mathrm{e}\mathrm{x}\mathrm{t}}}`$ in DFT \-\- as
 
 ```matlab
 Vext    =   QMol_DFT_Vext('atom',{V_1,V_2,V_3});
@@ -65,7 +60,7 @@ Vext    =   QMol_DFT_Vext('atom',{V_1,V_2,V_3});
 
 ## DFT potentials
 
-To complete our DFT model, we define the Hartree ${\hat{\mathcal{V}} }_{{\mathrm{H}}}$ and exchange\-correlation ${\hat{\mathcal{V}} }_{{\mathrm{X}\mathrm{C}}}$ potential objects. For the latter, we use a local\-density approximation for the exchange and correlation functionals.
+To complete our DFT model, we define the Hartree $`{\hat{\mathcal{V}} }_{{\mathrm{H}}}$ and exchange\-correlation ${\hat{\mathcal{V}} }_{{\mathrm{X}\mathrm{C}}}`$ potential objects. For the latter, we use a local\-density approximation for the exchange and correlation functionals.
 
 ```matlab
 Vh      =   QMol_DFT_Vh_conv;
