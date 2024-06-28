@@ -222,8 +222,7 @@ figure
 
 producing (note that the ground\-state calculation start from a random seed and thus the resulting wave function is defined with an arbitrary sign that can change from calculation to calculation)
 
-
-![](./Tutorial__GS__T01_GS_SE_media//)
+<img src="https://github.com/fmauger1/QMol-grid/assets/116118430/cf9b2424-a44e-455b-add2-3b041b02e921.png" alt="ground state wave function" width="50%">
 
 
 From the `plot` command line, we see that the domain\-discretization grid may be recovered using the `xspan` property in the object `SE` (using the standard object\-oriented dot notation `SE.xspan`). On the other hand, the wave function is nested inside another object, which explains the consecutive dots `SE.waveFunction.waveFunction`. We further explain how to interface input parameters and output results from calculations in the next tutorial.
