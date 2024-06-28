@@ -38,7 +38,7 @@ where ${\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}}$ is the DFT hamil
 
  $$ {\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} =-\frac{\Delta }{2}+{\hat{\mathcal{V}} }_{{\mathrm{e}\mathrm{x}\mathrm{t}}} +{\hat{\mathcal{V}} }_{{\mathrm{H}}} +{\hat{\mathcal{V}} }_{{\mathrm{X}\mathrm{C}}} .~~~~~~(2) $$ 
 
-In this tutorial, we illustrate how to use the QMol\-grid package to calculate the DFT ground\-state orbitals of a close\-shell one\-dimentional molecular model with 3 atomic centers and 6 active electrons (thus 3 Kohn\-Sham orbitals). The general workflow is similar to the ground\-state Schrödinger equation calculation of [tutorial 1](./Tutorial__GS__T01_GS_SE.html) and we only highlight steps that are specific to the DFT calculation.
+In this tutorial, we illustrate how to use the QMol\-grid package to calculate the DFT ground\-state orbitals of a close\-shell one\-dimentional molecular model with 3 atomic centers and 6 active electrons (thus 3 Kohn\-Sham orbitals). The general workflow is similar to the ground\-state Schrödinger equation calculation of [tutorial 1](https://github.com/fmauger1/QMol-grid/wiki/Tutorial__GS__T01_GS_SE) and we only highlight steps that are specific to the DFT calculation.
 
 # Setting up the DFT system
 ## Molecular model
@@ -186,7 +186,7 @@ yielding (removing the license and funding disclaimers)
 (...)
 ```
 
-The first four and last blocks ("External components", "Theory", "Discretization", "Potential", and  "References") are the same as for Schrödinger\-equation models \-\- see [tutorial 1](./Tutorial__GS__T01_GS_SE.html).
+The first four and last blocks ("External components", "Theory", "Discretization", "Potential", and  "References") are the same as for Schrödinger\-equation models \-\- see [tutorial 1](https://github.com/fmauger1/QMol-grid/wiki/Tutorial__GS__T01_GS_SE).
 
 
 The fifth block ("DFT potential(s)") summarizes the Hartree and varirous exchange\-correlation potentials included in the `DFT` model. 
