@@ -4,7 +4,7 @@
 ## [Hartree-Fock theory (HF)](https://github.com/fmauger1/QMol-grid/wiki/HF)
 
 
-<details>
+<details open>
 <summary>
 
 ## [Tutorials](https://github.com/fmauger1/QMol-grid/wiki/Tutorials)
