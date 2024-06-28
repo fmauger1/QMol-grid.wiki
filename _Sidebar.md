@@ -2,3 +2,5 @@
 
 
 ## [Tutorials](https://github.com/fmauger1/QMol-grid/wiki/Tutorials)
+
+### [Tutorial 1: Schrödinger\-equation ground state](https://github.com/fmauger1/QMol-grid/wiki/Tutorial__GS__T01_GS_SE)
