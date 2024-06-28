@@ -1,11 +1,11 @@
 
 # Ground\-state Hartree Fock (HF)
 
-Hartree Fock (HF) is obtained by running density\-functional theory (DFT) computations with (i) an exact\-exchange functional, (ii) no correlation functional, and (iii) no self\-interaction correction (SIC) in the Hartree functional. For details about these, we refer to the [DFT documentation](./DFT.html). Here, we only review the key steps to define HF models and converge ground\-state calculations.
+Hartree Fock (HF) is obtained by running density\-functional theory (DFT) computations with (i) an exact\-exchange functional, (ii) no correlation functional, and (iii) no self\-interaction correction (SIC) in the Hartree functional. For details about these, we refer to the [DFT documentation](https://github.com/fmauger1/QMol-grid/wiki/DFT). Here, we only review the key steps to define HF models and converge ground\-state calculations.
 
 # Hartree\-Fock model
 
-Since HF models are implemented via QMol\-grid's DFT feature, spin polarized HF is described with [`QMol_DFT_spinPol`](./QMol_DFT_spinPol.html) while spin\-restricted HF is with [`QMol_DFT_spinRes`](./QMol_DFT_spinRes.html). For example, a minimal example of a molecular system with three atomic centers and 7 electrons (4 in the up\- and 3 in the down\-spin channels) is
+Since HF models are implemented via QMol\-grid's DFT feature, spin polarized HF is described with [`QMol_DFT_spinPol`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_spinPol) while spin\-restricted HF is with [`QMol_DFT_spinRes`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_spinRes). For example, a minimal example of a molecular system with three atomic centers and 7 electrons (4 in the up\- and 3 in the down\-spin channels) is
 
 ```matlab
 % Domain
@@ -345,7 +345,7 @@ V   =  [AO(1.3,0,A1.position,x),AO(1.7,1,A1.position,x),AO(0.8,2,A1.position,x),
         AO(1.3,0,A3.position,x),AO(1.7,1,A3.position,x),AO(0.8,2,A3.position,x)];
 ```
 
-At this point, the family of vectors in `V` are not orthonormal to each other. We correct for this using the built\-in facilities of [`QMol_disc_basis`](./QMol_disc_basis.html)
+At this point, the family of vectors in `V` are not orthonormal to each other. We correct for this using the built\-in facilities of [`QMol_disc_basis`](https://github.com/fmauger1/QMol-grid/wiki/QMol_disc_basis)
 
 ```matlab
 % Discretization domain
