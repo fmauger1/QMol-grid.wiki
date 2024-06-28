@@ -30,13 +30,16 @@ This tutorial walks through the process of setting up and calculating the densit
 
 The DFT ground\-state corresponds to the lowest energy solution to the nonlinear eigen\-value system
 
-
 $$ {\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} \left\lbrack \lbrace \phi_k \rbrace_k \right\rbrack ~\phi_k (x)=E_k ~\phi_k (x)~~{\mathrm{f}\mathrm{o}\mathrm{r}}~~k=1,~2,~\ldots~~~~~~(1) $$ 
 
 where $`{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}}`$ is the DFT hamiltonian operator. $`{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}}`$ is functionally dependent on the Kohn\-Sham orbitals $`\phi_k`$ via the one\-body density $`\rho`$ . Traditionally, the DFT Hamiltonian is decomposed between the kinetic, external, Hartree, and exchange\-correlation operators, each associated with an energy functional
 
+$$ \hat{\mathcal{H}}_\mathrm{DFT} = -\frac{\Delta }{2} + \hat{\mathcal{V}} _\mathrm{ext} + \hat{\mathcal{V}} _\mathrm{H} + \hat{\mathcal{V}} _\mathrm{XC} .~~~~~~(2)$$ 
 
- $$ {\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} =-\frac{\Delta }{2}+{\hat{\mathcal{V}} }_{{\mathrm{e}\mathrm{x}\mathrm{t}}} +{\hat{\mathcal{V}} }_{{\mathrm{H}}} +{\hat{\mathcal{V}} }_{{\mathrm{X}\mathrm{C}}} .~~~~~~(2) $$ 
+
+<!--   -->
+
+<!-- {\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} =-\frac{\Delta }{2}+{\hat{\mathcal{V}} }_{{\mathrm{e}\mathrm{x}\mathrm{t}}} +{\hat{\mathcal{V}} }_{{\mathrm{H}}} +{\hat{\mathcal{V}} }_{{\mathrm{X}\mathrm{C}}} .~~~~~~(2) -->
 
 In this tutorial, we illustrate how to use the QMol\-grid package to calculate the DFT ground\-state orbitals of a close\-shell one\-dimentional molecular model with 3 atomic centers and 6 active electrons (thus 3 Kohn\-Sham orbitals). The general workflow is similar to the ground\-state Schrödinger equation calculation of [tutorial 1](https://github.com/fmauger1/QMol-grid/wiki/Tutorial__GS__T01_GS_SE) and we only highlight steps that are specific to the DFT calculation.
 
