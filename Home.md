@@ -1,7 +1,7 @@
 
 # QMol\-grid package
 
-_**WARNING: This wiki is under construction and only limited pages/links will show/work.**_
+_**WARNING: This wiki is under construction and only limited pages/links will show/work. See the sidebar for an overview of available content.**_
 
 The QMol\-grid package provides a suites of routines for performing quantum\-mechanical simulations in atomic and molecular systems in one spatial dimension. All simulations use an underlying Cartesian\-grid [discretization](https://github.com/fmauger1/QMol-grid/wiki/Documentation) scheme. The QMol\-grid package is written using MATLAB's object\-oriented features and handle classes.
 
