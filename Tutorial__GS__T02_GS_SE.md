@@ -34,9 +34,7 @@ In this tutorial, we discuss how users interface with the QMol\-grid package, bo
 
 In the QMol\-grid package, Schrödinger\-equation systems are modeled with the [`QMol_SE`](https://github.com/fmauger1/QMol-grid/wiki/QMol_SE) class, organized like in the following sketch:
 
-
-![](./Tutorial__GS__T02_GS_SE_media//)
-
+<img src="https://github.com/fmauger1/QMol-grid/assets/116118430/2cc02809-fb12-45f1-9922-7499ee2a1cc4.png" alt="Schrodinger-equation class structure" width="50%">
 
 Below we give a brief overview of the main properties and methods in Schrödinger equation objects. We refere to the [`QMol_SE`](https://github.com/fmauger1/QMol-grid/wiki/QMol_SE) documentation page for a full description of the object functionalities.
 
@@ -300,7 +298,7 @@ yielding
 ```
 # Excited eigen\-state calculation
 
-The [`QMol_SE_eigs`](https://github.com/fmauger1/QMol-grid/wiki/QMol_SE_eigs) class can be used to calculate not only the ground but also excited eigen\-states of Schrödinger\-equation objects. Specifically, for a Schrödinger\-equation object with $n$ `numberWaveFunction`, [`QMol_SE_eigs`](https://github.com/fmauger1/QMol-grid/wiki/QMol_SE_eigs) calculates the $n$ lowest\-energy eigen\-states, *i.e.*, the ground state plus the $n-1$ first excited states. For instance
+The [`QMol_SE_eigs`](https://github.com/fmauger1/QMol-grid/wiki/QMol_SE_eigs) class can be used to calculate not only the ground but also excited eigen\-states of Schrödinger\-equation objects. Specifically, for a Schrödinger\-equation object with $`n`$ `numberWaveFunction`, [`QMol_SE_eigs`](https://github.com/fmauger1/QMol-grid/wiki/QMol_SE_eigs) calculates the $`n`$ lowest\-energy eigen\-states, *i.e.*, the ground state plus the $`n-1`$ first excited states. For instance
 
 ```matlab
 % Create Schrödinger-equation object
