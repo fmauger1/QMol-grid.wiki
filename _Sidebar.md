@@ -1,21 +1,21 @@
-## [QMol-grid package](https://github.com/fmauger1/QMol-grid/wiki)
+### [QMol-grid package](https://github.com/fmauger1/QMol-grid/wiki)
 
 <!-- ~~~~~~~~~~~~~~~ Density functional theory (DFT) ~~~~~~~~~~~~~~~ -->
 <details open>
-<summary><h3><a href="https://github.com/fmauger1/QMol-grid/wiki/DFT">Density-functional theory (DFT)</a></h3></summary>
+<summary><a href="https://github.com/fmauger1/QMol-grid/wiki/DFT">Density-functional theory (DFT)</a></summary>
 
 - Under construction
 </details>
 
 <!-- ~~~~~~~~~~~~~~~ Hartree-Fock theory (HF) ~~~~~~~~~~~~~~~ -->
 <details open>
-<summary><h3><a href="https://github.com/fmauger1/QMol-grid/wiki/HF">Hartree-Fock theory (HF)</a></h3></summary>
+<summary><a href="https://github.com/fmauger1/QMol-grid/wiki/HF">Hartree-Fock theory (HF)</a></summary>
 
 </details>
 
 <!-- ~~~~~~~~~~~~~~~ Tutorials ~~~~~~~~~~~~~~~ -->
 <details open>
-<summary><h3><a href="https://github.com/fmauger1/QMol-grid/wiki/Tutorials">Tutorials</a></h3></summary>
+<summary><a href="https://github.com/fmauger1/QMol-grid/wiki/Tutorials">Tutorials</a></summary>
 
 - [Tutorial 1: Schrödinger\-equation ground state](https://github.com/fmauger1/QMol-grid/wiki/Tutorial__GS__T01_GS_SE)
 - [Tutorial 2: Schrödinger\-equation input and output](https://github.com/fmauger1/QMol-grid/wiki/Tutorial__GS__T02_GS_SE)
