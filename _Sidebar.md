@@ -1,9 +1,33 @@
 # [QMol-grid package](https://github.com/fmauger1/QMol-grid/wiki)
 
 
+<!-- ~~~~~~~~~~~~~~~ Density functional theory (DFT) ~~~~~~~~~~~~~~~ -->
+<details open>
+<summary>
+
+## [Density-functional theory (DFT)](https://github.com/fmauger1/QMol-grid/wiki/DFT)
+
+</summary>
+
+- Under construction
+
+</details>
+
+
+
+
+<!-- ~~~~~~~~~~~~~~~ Hartree-Fock theory (HF) ~~~~~~~~~~~~~~~ -->
+<details open>
+<summary>
+
 ## [Hartree-Fock theory (HF)](https://github.com/fmauger1/QMol-grid/wiki/HF)
 
+</summary>
 
+</details>
+
+
+<!-- ~~~~~~~~~~~~~~~ Tutorials ~~~~~~~~~~~~~~~ -->
 <details open>
 <summary>
 
