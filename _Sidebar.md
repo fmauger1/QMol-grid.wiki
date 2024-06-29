@@ -5,6 +5,7 @@
 <summary><a href="https://github.com/fmauger1/QMol-grid/wiki/DFT">Density-functional theory (DFT)</a></summary>
 
 - [`QMol_DFT_density`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_density)
+- [`QMol_DFT_eigs`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_eigs)
 
 </details>
 
