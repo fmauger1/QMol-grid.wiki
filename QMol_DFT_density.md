@@ -17,21 +17,21 @@ The `QMol_DFT_density` class defines the following public get\-access properties
 Discretization of the one\-body density `[ vector (default []) ]`
 
 -  For spin restricted DFT model; irrelevant for spin restricted ones 
--  Properly allocated `density` is a `numel(`[`disc`](./QMol_disc.html)`.xspan)-by-1` vector matching the [domain discretization](./Discretization.html) of the associated (TD)DFT model 
+-  Properly allocated `density` is a `numel(`[`disc`](https://github.com/fmauger1/QMol-grid/wiki/QMol_disc)`.xspan)-by-1` vector matching the [domain discretization](https://github.com/fmauger1/QMol-grid/wiki/Discretization) of the associated (TD)DFT model 
 
 ### `densityUp (rhoUp)`
 
 Discretization of the up\-spin channel one\-body density `[ vector (default []) ]`
 
 -  For spin polarized DFT model; irrelevant for spin restricted ones 
--  Properly allocated `densityUp` is a `numel(`[`disc`](./QMol_disc.html)`.xspan)-by-1` vector matching the [domain discretization](./Discretization.html) of the associated (TD)DFT model 
+-  Properly allocated `densityUp` is a `numel(`[`disc`](https://github.com/fmauger1/QMol-grid/wiki/QMol_disc)`.xspan)-by-1` vector matching the [domain discretization](https://github.com/fmauger1/QMol-grid/wiki/Discretization) of the associated (TD)DFT model 
 
 ### `densityDown (rhoDw)`
 
 Discretization of the down\-spin channel one\-body density `[ vector (default []) ]`
 
 -  For spin polarized DFT model; irrelevant for spin restricted ones 
--  Properly allocated `densityDown` is a `numel(`[`disc`](./QMol_disc.html)`.xspan)-by-1` vector matching the [domain discretization](./Discretization.html) of the associated (TD)DFT model 
+-  Properly allocated `densityDown` is a `numel(`[`disc`](https://github.com/fmauger1/QMol-grid/wiki/QMol_disc)`.xspan)-by-1` vector matching the [domain discretization](https://github.com/fmauger1/QMol-grid/wiki/Discretization) of the associated (TD)DFT model 
 ### `isSpinPol`
 
 Whether the one\-body density is spin polarized (`true`) or spin restricted (`false`). `isSpinPol` is used by other classes to determine whether they should use the `density` or `densityUp` and `densityDown` properties in their calculations.
@@ -274,7 +274,7 @@ legend show
 
 # Test suite
 
-Run the test suite for the class in normal or [summary mode](./Test_suite.html) respectively with
+Run the test suite for the class in normal or [summary mode](https://github.com/fmauger1/QMol-grid/wiki/Test_suite) respectively with
 
 ```matlab
 QMol_test.test('DFT_density');
@@ -282,7 +282,7 @@ QMol_test.test('-summary','DFT_density');
 ```
 # For developers
 
-`QMol_DFT_density` implements a streamlined version of the `clear` all method, since it might be called frequently in [DFT](./DFT.html) and [TDDFT](./TDDFT.html) computations. If adding properties to the class, the streamlined `clear` all must be updated accirdingly; likewise QMol\-grid package methods may need update.
+`QMol_DFT_density` implements a streamlined version of the `clear` all method, since it might be called frequently in [DFT](https://github.com/fmauger1/QMol-grid/wiki/DFT) and [TDDFT](https://github.com/fmauger1/QMol-grid/wiki/TDDFT) computations. If adding properties to the class, the streamlined `clear` all must be updated accirdingly; likewise QMol\-grid package methods may need update.
 
 
 After initialization, the domain discretization is stored in the transient property `disc` for later use, *e.g.*, in computing the density gradient(s). Future version of the QMol\-grid package might remove the transient nature of `disc`.
@@ -294,11 +294,11 @@ For computation\-speed considerations, the gradient of the one\-body density is 
 Within the QMol\-grid package, the different methods that edit the one\-body density will update the `isGrad` flag accordingly; but this is not an automatic feature. If directly editing the content of any of the `D_rho`, `D_rhoUp`, and `D_rhoDw`, one should also perform a derivative soft\-reset with `obj.resetGradient(false)`.
 
 
-`QMol_DFT_density` overloads [`QMol_suite`](./QMol_suite.html).
+`QMol_DFT_density` overloads [`QMol_suite`](https://github.com/fmauger1/QMol-grid/wiki/QMol_suite).
 
 ## QMol\-grid package methods
 
-`QMol_DFT_density` defines additional methods restricted to the QMol\-grid package (classes overloading  [`QMol_suite`](./QMol_suite.html)).
+`QMol_DFT_density` defines additional methods restricted to the QMol\-grid package (classes overloading  [`QMol_suite`](https://github.com/fmauger1/QMol-grid/wiki/QMol_suite)).
 
 ### `getCharge`
 
@@ -308,9 +308,9 @@ Compute the charge held a one\-body density object
 N = obj.getCharge;
 ```
 
--  For spin\-restricted models, the output `N` is a scalar containing the numerical evaluation of $\int \rho (x)~dx$ 
--  For spin\-polarized models, the output N is a two vector containing the numerical evaluations of $\int \rho^{\uparrow } (x)~dx$ and $\int \rho^{\downarrow } (x)~dx$ , respectively. Get the overall charge with `sum(obj.getCharge)` 
--  In all cases, `getCharge` requires the density object to have been initialized with a [domain discretization](./Discretization.html) object. 
+-  For spin\-restricted models, the output `N` is a scalar containing the numerical evaluation of $`\int \rho (x)~dx`$ 
+-  For spin\-polarized models, the output N is a two vector containing the numerical evaluations of $`\int \rho^{\uparrow } (x)~dx`$ and $`\int \rho^{\downarrow } (x)~dx`$ , respectively. Get the overall charge with `sum(obj.getCharge)` 
+-  In all cases, `getCharge` requires the density object to have been initialized with a [domain discretization](https://github.com/fmauger1/QMol-grid/wiki/Discretization) object. 
 
 ### `getDensity`
 
@@ -321,16 +321,16 @@ obj.getDensity(occ,KSO);
 ```
 
 -  Updates the one\-body density properties to match the input Kohn\-Sham orbitals and occupation coefficients 
--  Input KSO is a properly initialized Kohn\-Sham orbital ([`QMol_DFT_orbital`](./QMol_DFT_orbital.html) or [`QMol_DFT_orbital_basis`](./QMol_DFT_orbital_basis.html)) object 
+-  Input KSO is a properly initialized Kohn\-Sham orbital ([`QMol_DFT_orbital`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_orbital) or [`QMol_DFT_orbital_basis`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_orbital_basis)) object 
 -  For spin restricted models, input `N` is a vector containing the orbitals' occupations coefficients. 
 -  For spin polarized models, input `N = {Nup,Ndown}` is a cell containing two vectors with the up\- and down\-spin orbitals' occupation coefficients, respectively 
 -  In all cases, the number of elements in the occupation coefficients is assumed to match the number of orbitals in `KSO`. 
--  At the end `getDensity` initializes the density object with the [domain discretization](./Discretization.html) from input orbital (`KSO.disc`) to ensure consistency between the two objects. 
+-  At the end `getDensity` initializes the density object with the [domain discretization](https://github.com/fmauger1/QMol-grid/wiki/Discretization) from input orbital (`KSO.disc`) to ensure consistency between the two objects. 
 # Notes
 
 The results displayed in this documentation page were generated using version 01.21 of the QMol\-grid package.
 
 -  `QMol_DFT_density` was introduced in version 01.00 
 -  Version 01.10 integrated support for the density spatial derivative (gradient) to it 
--  Version 01.10 repatriated `getCharge` and `getDensity` from [`QMol_disc`](./QMol_disc,html) (and overloading classes) 
+-  Version 01.10 repatriated `getCharge` and `getDensity` from [`QMol_disc`](https://github.com/fmauger1/QMol-grid/wiki/QMol_disc) (and overloading classes) 
 -  `getMemoryProfile` was introduced in version 01.10 
