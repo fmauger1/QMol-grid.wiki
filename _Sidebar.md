@@ -4,7 +4,8 @@
 <details open>
 <summary><a href="https://github.com/fmauger1/QMol-grid/wiki/DFT">Density-functional theory (DFT)</a></summary>
 
-- Under construction
+- [`QMol_DFT_density`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_density)
+
 </details>
 
 <!-- ~~~~~~~~~~~~~~~ Hartree-Fock theory (HF) ~~~~~~~~~~~~~~~ -->
