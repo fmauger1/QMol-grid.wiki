@@ -6,10 +6,10 @@ The QMol\-grid package uses the Kohn\-Sham formulation of density functional the
 
  $$ {\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} \left\lbrack \lbrace \phi_k \rbrace_k \right\rbrack ~\phi_k (x)=E_k ~\phi_k (x)~~{\mathrm{f}\mathrm{o}\mathrm{r}}~~k=1,~2,~\ldots~~~~~~(1) $$ 
 
-often referred to as the self\-consistent field (SCF) equation. Formally, the DFT Hamiltonian operator ${\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}}$ is only functionally dependent on the one\-body density $\rho$ but some DFT functionals still involve the Kohn\-Sham orbitals in their definition. Traditionally, the DFT Hamiltonian is decomposed between the kinetic, external, Hartree, and exchange\-correlation operators, each associated with an energy functional
+often referred to as the self\-consistent field (SCF) equation. Formally, the DFT Hamiltonian operator $`{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}}`$ is only functionally dependent on the one\-body density $`\rho`$ but some DFT functionals still involve the Kohn\-Sham orbitals in their definition. Traditionally, the DFT Hamiltonian is decomposed between the kinetic, external, Hartree, and exchange\-correlation operators, each associated with an energy functional
 
 
- $$ {\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} =-\frac{\Delta }{2}+{\hat{\mathcal{V}} }_{{\mathrm{e}\mathrm{x}\mathrm{t}}} +{\hat{\mathcal{V}} }_{{\mathrm{H}}} +{\hat{\mathcal{V}} }_{{\mathrm{X}\mathrm{C}}} .~~~~~~(2) $$ 
+ $$ {\hat{\mathcal{H}} } _{{\mathrm{D}\mathrm{F}\mathrm{T}}} =-\frac{\Delta }{2}+{\hat{\mathcal{V}} } _{{\mathrm{e}\mathrm{x}\mathrm{t}}} +{\hat{\mathcal{V}} } _{{\mathrm{H}}} +{\hat{\mathcal{V}} } _{{\mathrm{X}\mathrm{C}}} .~~~~~~(2) $$ 
 
 The QMol\-grid package provides support both for spin\-polarized, where the up\- and down\-spin electronic components may be different, and spin\-polarized, where they are forced to be identical DFT models. 
 
@@ -39,14 +39,14 @@ For basis\-set discretization models, with [`QMol_disc_basis`](https://github.co
 
 The following functionals are currently available for DFT models and simulations in the QMol\-grid package
 
--  [`QMol_DFT_Vext`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vext) describes the external functional and potential ${\hat{\mathcal{V}} }_{{\mathrm{e}\mathrm{x}\mathrm{t}}}$ of Eq. (2). 
--  [`QMol_DFT_Vh_conv`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vh_conv) describes the Hartree functional and potential ${\hat{\mathcal{V}} }_{{\mathrm{H}}}$ of Eq. (2), using an explicit\-convolution scheme. 
--  [`QMol_DFT_Vh_fft`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vh_fft) describes the Hartree functional and potential ${\hat{\mathcal{V}} }_{{\mathrm{H}}}$ of Eq. (2), using a fast\-Fourier\-transform convolution scheme. 
--  [`QMol_DFT_Vx_LDA_exp`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vx_LDA_exp) describes local\-density\-approximation Slater exchange ${\hat{\mathcal{V}} }_{{\mathrm{X}\mathrm{C}}}$ of Eq. (2), for exponential electron\-electron interaction potentials. 
--  [`QMol_DFT_Vx_LDA_soft`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vx_LDA_soft) describes local\-density\-approximation Slater exchange ${\hat{\mathcal{V}} }_{{\mathrm{X}\mathrm{C}}}$ of Eq. (2), for soft\-Coulomb electron\-electron interaction potentials. 
+-  [`QMol_DFT_Vext`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vext) describes the external functional and potential $`{\hat{\mathcal{V}} }_{{\mathrm{e}\mathrm{x}\mathrm{t}}}`$ of Eq. (2). 
+-  [`QMol_DFT_Vh_conv`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vh_conv) describes the Hartree functional and potential $`{\hat{\mathcal{V}} }_{{\mathrm{H}}}`$ of Eq. (2), using an explicit\-convolution scheme. 
+-  [`QMol_DFT_Vh_fft`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vh_fft) describes the Hartree functional and potential $`{\hat{\mathcal{V}} }_{{\mathrm{H}}}`$ of Eq. (2), using a fast\-Fourier\-transform convolution scheme. 
+-  [`QMol_DFT_Vx_LDA_exp`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vx_LDA_exp) describes local\-density\-approximation Slater exchange $`{\hat{\mathcal{V}} }_{{\mathrm{X}\mathrm{C}}}`$ of Eq. (2), for exponential electron\-electron interaction potentials. 
+-  [`QMol_DFT_Vx_LDA_soft`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vx_LDA_soft) describes local\-density\-approximation Slater exchange $`{\hat{\mathcal{V}} }_{{\mathrm{X}\mathrm{C}}}`$ of Eq. (2), for soft\-Coulomb electron\-electron interaction potentials. 
 -  [`QMol_DFT_Vx_XX_conv`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vx_XX_conv) describes the exact\-exchange functional and potential of Eq. (2), using an explicit\-convolution scheme. 
 -  [`QMol_DFT_Vx_XX_fft`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vx_XX_fft) describes the exact\-exchange functional and potential of Eq. (2), using a fast\-Fourier\-transform convolution scheme. 
--  [`QMol_DFT_Vc_LDA_soft`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vc_LDA_soft) describes local\-density\-approximation correlation ${\hat{\mathcal{V}} }_{{\mathrm{X}\mathrm{C}}}$ of Eq. (2), for soft\-Coulomb electron\-electron interaction potentials. 
+-  [`QMol_DFT_Vc_LDA_soft`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vc_LDA_soft) describes local\-density\-approximation correlation $`{\hat{\mathcal{V}} }_{{\mathrm{X}\mathrm{C}}}`$ of Eq. (2), for soft\-Coulomb electron\-electron interaction potentials. 
 
 All DFT functionals can be used both for regular grid\-based and basis\-set deiscretization models, using the same end\-user interfaces.
 
@@ -83,7 +83,7 @@ ADSIC implements an average\-density level of SIC \[Legrand 2002\] that is easy 
 The [`QMol_DFT`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT) abstract class defines the common interface and run\-time documentation for both spin\-polarized ([`QMol_DFT_spinPol`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_spinPol)) and spin\-restricted ([`QMol_DFT_spinRes`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_spinRes)) DFT models.
 
 
-Many DFT components and methods require convergence tolerance or thresholds in their implementation. Throughout, we parameterize these through class properties (generally named `tol`). The default configuration of the QMol\-grid package roughly aims for $10^{-10}$ as the target tolerance/threshold. Changing the values for the `tol` parameters may have unintended side effects \-\- see the respective documentation pages for more details on these tolerance/threshold parameters.
+Many DFT components and methods require convergence tolerance or thresholds in their implementation. Throughout, we parameterize these through class properties (generally named `tol`). The default configuration of the QMol\-grid package roughly aims for $`10^{-10}`$ as the target tolerance/threshold. Changing the values for the `tol` parameters may have unintended side effects \-\- see the respective documentation pages for more details on these tolerance/threshold parameters.
 
 ## Exchange\-correlation functionals
 
@@ -243,7 +243,7 @@ V = obj.getPotential;
 V = obj.getPotential([]);
 ```
 
--  This computes the exchange\-correlation potential associated with the Kohn\-Sham orbitals in the parent DFT model. To do so, it should first compute the one\-body density $\rho$ associated with the Kohn\-Sham orbitals and their occupation parameters. 
+-  This computes the exchange\-correlation potential associated with the Kohn\-Sham orbitals in the parent DFT model. To do so, it should first compute the one\-body density $`\rho`$ associated with the Kohn\-Sham orbitals and their occupation parameters. 
 -  The output Kohn\-Sham potential object contains the numerical evaluation of the exchange\-correlation potential.  
 -  For implicit exchange\-correlation functionals, it provides the proper function handle to the Kohn\-Sham potential class. 
 -  This creates a new Kohn\-Sham potential object `V` in which the exchange\-correlation potential is stored. 
@@ -277,7 +277,7 @@ obj.getPotential([],V,true);    % use parent DFT density
 obj.getPotential(rho,V,true);   % supply the density
 ```
 
--  This is formally equivalent to the in\-place addition $\mathcal{V}\gets \mathcal{V}+{\mathcal{V}}_{{\mathrm{X}\mathrm{C}}}$ . 
+-  This is formally equivalent to the in\-place addition $`\mathcal{V}\gets \mathcal{V}+{\mathcal{V}}_{{\mathrm{X}\mathrm{C}}}`$ . 
 
 ### Exchange\-correlation potential gradient
 
@@ -304,7 +304,7 @@ DV = obj.getPotentialDerivative(dim);
 DV = obj.getPotentialDerivative(dim,[]);
 ```
 
--  This computes the exchange\-correlation potential gradient, along the dimension dim (`1` for `x`, `2` for `y`, and `3` for `z`), associated with the Kohn\-Sham orbitals in the parent DFT model. To do so, it should first compute the one\-body density $\rho$ associated with the Kohn\-Sham orbitals and their occupation parameters. 
+-  This computes the exchange\-correlation potential gradient, along the dimension dim (`1` for `x`, `2` for `y`, and `3` for `z`), associated with the Kohn\-Sham orbitals in the parent DFT model. To do so, it should first compute the one\-body density $`\rho`$ associated with the Kohn\-Sham orbitals and their occupation parameters. 
 -  The output Kohn\-Sham potential gradient object contains the numerical evaluation of the exchange\-correlation potential gradient. 
 -  For implicit exchange\-correlation functionals, it provides the proper function handle to the Kohn\-Sham potential gradient class. 
 -  This creates a new Kohn\-Sham potential gradient object `DV` in which the exchange potential gradient is stored. 
@@ -338,7 +338,7 @@ obj.getPotentialDerivative(1,[],DV,true);   % use parent DFT density
 obj.getPotentialDerivative(1,rho,DV,true);  % supply the density
 ```
 
--  This is formally equivalent to the in\-place addition $\nabla \mathcal{V}\gets \nabla \mathcal{V}+\nabla {\mathcal{V}}_{{\mathrm{X}\mathrm{C}}}$ . 
+-  This is formally equivalent to the in\-place addition $`\nabla \mathcal{V}\gets \nabla \mathcal{V}+\nabla {\mathcal{V}}_{{\mathrm{X}\mathrm{C}}}`$ . 
 # References
 
 \[Kohn 1965\] W. Kohn and L.J. Sham, "Self\-Consistent Equations Including Exchange and Correlation Effects," Physical Review 140, A1133 (1965).
