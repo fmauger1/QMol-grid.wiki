@@ -13,8 +13,8 @@ often referred to as the self\-consistent field (SCF) equation. Formally, the DF
 
 The QMol\-grid package provides support both for spin\-polarized, where the up\- and down\-spin electronic components may be different, and spin\-polarized, where they are forced to be identical DFT models. 
 
--  [`QMol_DFT_spinPol`](./QMol_DFT_spinPol.html) specifically describes spin polarized DFT systems. 
--  [`QMol_DFT_spinRes`](./QMol_DFT_spinRes.html) specifically describes spin restricted DFT systems. 
+-  [`QMol_DFT_spinPol`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_spinPol) specifically describes spin polarized DFT systems. 
+-  [`QMol_DFT_spinRes`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_spinRes) specifically describes spin restricted DFT systems. 
 
 The two classes share very similar interfaces to provide a consistent end\-user experience \-\- see their respective documentation pages for a detailed desciption of the classes and features they support.
 
@@ -26,27 +26,27 @@ For clarity and streamlined future development of DFT capabilities in the QMol\-
 
 The following classes are used to discretize DFT systems
 
--  [`QMol_DFT_density`](./QMol_DFT_density.html) is the Cartesian\-grid discretization of a one\-body density. It also provides support for the computation of density gradient. 
--  [`QMol_DFT_orbital`](./QMol_DFT_orbital.html) is the Cartesian\-grid discretization of the Kohn\-Sham orbitals.   
--  [`QMol_DFT_Vks`](./QMol_DFT_Vks.html) is the Cartesian\-grid discretization of the explicit part of the Kohn\-Sham potential. Implicit components are also supported and provide an interface for the computation of the action of the potential operator on arbitrary wave functions. 
--  [`QMol_DFT_Vks_grad`](./QMol_DFT_Vks_grad.html) is the Cartesian\-grid discretization of the explicit part of the Kohn\-Sham potential gradient. Similar to the Kohn\-Sham potential, it also handles implicit components and the computation of the action of the potential gradient operator on arbitrary wave functions. 
+-  [`QMol_DFT_density`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_density) is the Cartesian\-grid discretization of a one\-body density. It also provides support for the computation of density gradient. 
+-  [`QMol_DFT_orbital`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_orbital) is the Cartesian\-grid discretization of the Kohn\-Sham orbitals.   
+-  [`QMol_DFT_Vks`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vks) is the Cartesian\-grid discretization of the explicit part of the Kohn\-Sham potential. Implicit components are also supported and provide an interface for the computation of the action of the potential operator on arbitrary wave functions. 
+-  [`QMol_DFT_Vks_grad`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vks_grad) is the Cartesian\-grid discretization of the explicit part of the Kohn\-Sham potential gradient. Similar to the Kohn\-Sham potential, it also handles implicit components and the computation of the action of the potential gradient operator on arbitrary wave functions. 
 
-For basis\-set discretization models, with [`QMol_disc_basis`](./QMol_disc_basis.html), some of the classes above are redefined (overloaded)
+For basis\-set discretization models, with [`QMol_disc_basis`](https://github.com/fmauger1/QMol-grid/wiki/QMol_disc_basis), some of the classes above are redefined (overloaded)
 
--  [`QMol_DFT_orbital_basis`](./QMol_DFT_orbital_basis.html) for Kohn\-Sham orbitals. 
--  [`QMol_DFT_Vks_basis`](./QMol_DFT_Vks_basis.html) for the Kohn\-Sham potential. 
+-  [`QMol_DFT_orbital_basis`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_orbital_basis) for Kohn\-Sham orbitals. 
+-  [`QMol_DFT_Vks_basis`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vks_basis) for the Kohn\-Sham potential. 
 ## Model components
 
 The following functionals are currently available for DFT models and simulations in the QMol\-grid package
 
--  [`QMol_DFT_Vext`](./QMol_DFT_Vext.html) describes the external functional and potential ${\hat{\mathcal{V}} }_{{\mathrm{e}\mathrm{x}\mathrm{t}}}$ of Eq. (2). 
--  [`QMol_DFT_Vh_conv`](./QMol_DFT_Vh_conv.html) describes the Hartree functional and potential ${\hat{\mathcal{V}} }_{{\mathrm{H}}}$ of Eq. (2), using an explicit\-convolution scheme. 
--  [`QMol_DFT_Vh_fft`](./QMol_DFT_Vh_fft.html) describes the Hartree functional and potential ${\hat{\mathcal{V}} }_{{\mathrm{H}}}$ of Eq. (2), using a fast\-Fourier\-transform convolution scheme. 
--  [`QMol_DFT_Vx_LDA_exp`](./QMol_DFT_Vx_LDA_exp.html) describes local\-density\-approximation Slater exchange ${\hat{\mathcal{V}} }_{{\mathrm{X}\mathrm{C}}}$ of Eq. (2), for exponential electron\-electron interaction potentials. 
--  [`QMol_DFT_Vx_LDA_soft`](./QMol_DFT_Vx_LDA_soft.html) describes local\-density\-approximation Slater exchange ${\hat{\mathcal{V}} }_{{\mathrm{X}\mathrm{C}}}$ of Eq. (2), for soft\-Coulomb electron\-electron interaction potentials. 
--  [`QMol_DFT_Vx_XX_conv`](./QMol_DFT_Vx_XX_conv.html) describes the exact\-exchange functional and potential of Eq. (2), using an explicit\-convolution scheme. 
--  [`QMol_DFT_Vx_XX_fft`](./QMol_DFT_Vx_XX_fft.html) describes the exact\-exchange functional and potential of Eq. (2), using a fast\-Fourier\-transform convolution scheme. 
--  [`QMol_DFT_Vc_LDA_soft`](./QMol_DFT_Vc_LDA_soft.html) describes local\-density\-approximation correlation ${\hat{\mathcal{V}} }_{{\mathrm{X}\mathrm{C}}}$ of Eq. (2), for soft\-Coulomb electron\-electron interaction potentials. 
+-  [`QMol_DFT_Vext`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vext) describes the external functional and potential ${\hat{\mathcal{V}} }_{{\mathrm{e}\mathrm{x}\mathrm{t}}}$ of Eq. (2). 
+-  [`QMol_DFT_Vh_conv`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vh_conv) describes the Hartree functional and potential ${\hat{\mathcal{V}} }_{{\mathrm{H}}}$ of Eq. (2), using an explicit\-convolution scheme. 
+-  [`QMol_DFT_Vh_fft`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vh_fft) describes the Hartree functional and potential ${\hat{\mathcal{V}} }_{{\mathrm{H}}}$ of Eq. (2), using a fast\-Fourier\-transform convolution scheme. 
+-  [`QMol_DFT_Vx_LDA_exp`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vx_LDA_exp) describes local\-density\-approximation Slater exchange ${\hat{\mathcal{V}} }_{{\mathrm{X}\mathrm{C}}}$ of Eq. (2), for exponential electron\-electron interaction potentials. 
+-  [`QMol_DFT_Vx_LDA_soft`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vx_LDA_soft) describes local\-density\-approximation Slater exchange ${\hat{\mathcal{V}} }_{{\mathrm{X}\mathrm{C}}}$ of Eq. (2), for soft\-Coulomb electron\-electron interaction potentials. 
+-  [`QMol_DFT_Vx_XX_conv`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vx_XX_conv) describes the exact\-exchange functional and potential of Eq. (2), using an explicit\-convolution scheme. 
+-  [`QMol_DFT_Vx_XX_fft`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vx_XX_fft) describes the exact\-exchange functional and potential of Eq. (2), using a fast\-Fourier\-transform convolution scheme. 
+-  [`QMol_DFT_Vc_LDA_soft`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vc_LDA_soft) describes local\-density\-approximation correlation ${\hat{\mathcal{V}} }_{{\mathrm{X}\mathrm{C}}}$ of Eq. (2), for soft\-Coulomb electron\-electron interaction potentials. 
 
 All DFT functionals can be used both for regular grid\-based and basis\-set deiscretization models, using the same end\-user interfaces.
 
@@ -54,7 +54,7 @@ All DFT functionals can be used both for regular grid\-based and basis\-set deis
 
 The choice of the domain discretization and DFT components can greatly affect the resources, both in terms of memory and execution time, required to carry out simulations.
 
--  [`QMol_DFT_profiler`](./QMol_DFT_profiler.html) provides estimates of the memory and run\-time requirements for a given DFT model or components. 
+-  [`QMol_DFT_profiler`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_profiler) provides estimates of the memory and run\-time requirements for a given DFT model or components. 
 
 Keep in mind that differentiation and (some) convolutions are performed via fast\-Fourier transforms. Thus, as a rule of thumb, domain discretization with small prime factor number of grid points tend to produce faster results \-\- for best performance, prime factors not greater than 7.
 
@@ -62,9 +62,9 @@ Keep in mind that differentiation and (some) convolutions are performed via fast
 
 The DFT ground state, or more generally some DFT eigen state, is computed by numerically solving the SCF problem of Eq. (1). In the QMol\-grid package, this can be achieved with
 
--  [`QMol_DFT_SCF_Anderson`](./QMol_DFT_SCF_Anderson.html) performs SCF iterations for DFT ground/eigen\-state calculations using an Anderson's mixing scheme. 
--  [`QMol_DFT_eigs`](./QMol_DFT_eigs.html) is a linear eigen solver, to be used in combination with SCF iterations. 
--  [`QMol_DFT_eig_basis`](./QMol_DFT_eig_basis.html) is a linear eigen solver for basis\-set DFT models, to be used in combination with SCF iterations. 
+-  [`QMol_DFT_SCF_Anderson`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_SCF_Anderson) performs SCF iterations for DFT ground/eigen\-state calculations using an Anderson's mixing scheme. 
+-  [`QMol_DFT_eigs`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_eigs) is a linear eigen solver, to be used in combination with SCF iterations. 
+-  [`QMol_DFT_eig_basis`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_eig_basis) is a linear eigen solver for basis\-set DFT models, to be used in combination with SCF iterations. 
 # Self\-interaction correction (SIC)
 
 Various approaches have been proposed to provide self\-interaction correction to the DFT Eq. (1). Currently, the QMol\-grid package supports:
@@ -80,7 +80,7 @@ ADSIC implements an average\-density level of SIC \[Legrand 2002\] that is easy 
 # Notes for developers
 ## DFT model implementation
 
-The [`QMol_DFT`](./QMol_DFT.html) abstract class defines the common interface and run\-time documentation for both spin\-polarized ([`QMol_DFT_spinPol`](./QMol_DFT_spinPol.html)) and spin\-restricted ([`QMol_DFT_spinRes`](./QMol_DFT_spinRes.html)) DFT models.
+The [`QMol_DFT`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT) abstract class defines the common interface and run\-time documentation for both spin\-polarized ([`QMol_DFT_spinPol`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_spinPol)) and spin\-restricted ([`QMol_DFT_spinRes`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_spinRes)) DFT models.
 
 
 Many DFT components and methods require convergence tolerance or thresholds in their implementation. Throughout, we parameterize these through class properties (generally named `tol`). The default configuration of the QMol\-grid package roughly aims for $10^{-10}$ as the target tolerance/threshold. Changing the values for the `tol` parameters may have unintended side effects \-\- see the respective documentation pages for more details on these tolerance/threshold parameters.
@@ -91,15 +91,15 @@ To be compatible with other DFT components of the QMol\-grid package, exchange\-
 
 ### Class definition
 
-Define exchange\-correlation classes by overloading the [`QMol_suite`](./QMol_suite.html) class. This will facilitate name\-value pair assignment for property values in the constructor, `set`, and `clear` methods \-\- see the [`QMol_suite`](./QMol_suite.html) documentation page for more details.
+Define exchange\-correlation classes by overloading the [`QMol_suite`](https://github.com/fmauger1/QMol-grid/wiki/QMol_suite) class. This will facilitate name\-value pair assignment for property values in the constructor, `set`, and `clear` methods \-\- see the [`QMol_suite`](https://github.com/fmauger1/QMol-grid/wiki/QMol_suite) documentation page for more details.
 
 ### Class properties
 
 Exchange\-correlation classes should define the following member properties (with the specified attributes)
 
 
--  DFT: with recommended attributes `Transient,Hidden,GetAccess=?QMol_suite,SetAccess={?QMol_DFT_###,?QMol_DFT}`, where `QMol_DFT_###` is the name of the exchange\-correlation class being implemented, and at minimum such that `QMol_DFT` can edit the value of `DFT`. This feature is used by [`QMol_DFT_profiler`](./QMol_DFT_profiler.html) to estimate the memory footprint of DFT models without allocating its components. 
--  `type`: as a `constant` character array with public access. This is used by [TDDFT propagators](./TDDFT.html) to check that the DFT functionals used in the model are supported. Possible values are `'GGA_C'` (for GGA exchange), `'GGA_X'` (for GGA exchange), `'GGA_XC'` (for GGA exchange correlation), `'LDA_C'` (for LDA exchange), `'LDA_X'` (for LDA exchange), `'LDA_XC'` (for LDA exchange correlation), `'XX'` (for exact exchange). 
+-  DFT: with recommended attributes `Transient,Hidden,GetAccess=?QMol_suite,SetAccess={?QMol_DFT_###,?QMol_DFT}`, where `QMol_DFT_###` is the name of the exchange\-correlation class being implemented, and at minimum such that `QMol_DFT` can edit the value of `DFT`. This feature is used by [`QMol_DFT_profiler`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_profiler) to estimate the memory footprint of DFT models without allocating its components. 
+-  `type`: as a `constant` character array with public access. This is used by [TDDFT propagators](https://github.com/fmauger1/QMol-grid/wiki/TDDFT) to check that the DFT functionals used in the model are supported. Possible values are `'GGA_C'` (for GGA exchange), `'GGA_X'` (for GGA exchange), `'GGA_XC'` (for GGA exchange correlation), `'LDA_C'` (for LDA exchange), `'LDA_X'` (for LDA exchange), `'LDA_XC'` (for LDA exchange correlation), `'XX'` (for exact exchange). 
 ### Run\-time documentation
 
 Implement run\-time documentation with the follwing interface
@@ -116,9 +116,9 @@ end
 end
 ```
 
-Each exchange\-correlation functional class must implement a run\-time documentation as it is automatically called by [`QMol_DFT`](./QMol_DFT.html) in its own run\-time documentation.
+Each exchange\-correlation functional class must implement a run\-time documentation as it is automatically called by [`QMol_DFT`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT) in its own run\-time documentation.
 
--  If no reference is cited, return `ref = {}` otherwise `ref = {'ref 1','ref 2',___}`, where each of the `ref` corresponds to the bibliographic code for the reference (generally of the form `'name_of_first_author publication_year'`) and is case insensitive \-\- see the [documentation page](./Documentation.html) for a list of citable references. 
+-  If no reference is cited, return `ref = {}` otherwise `ref = {'ref 1','ref 2',___}`, where each of the `ref` corresponds to the bibliographic code for the reference (generally of the form `'name_of_first_author publication_year'`) and is case insensitive \-\- see the [documentation page](https://github.com/fmauger1/QMol-grid/wiki/Documentation) for a list of citable references. 
 
 Additionally, exchange\-correlation functional class should implement an estimator of its memory footprint with the following interface
 
@@ -135,11 +135,11 @@ end
 end
 ```
 
--  `getMemoryProfile` must be able to return the memory footprint estimate even if the object has not been initialized. To do so, it can rely on its internal copy of the parent `DFT` object, that is properly assigned by [`QMol_DFT_profiler`](./QMol_DFT_profiler.html) before calling  `getMemoryProfile`. 
+-  `getMemoryProfile` must be able to return the memory footprint estimate even if the object has not been initialized. To do so, it can rely on its internal copy of the parent `DFT` object, that is properly assigned by [`QMol_DFT_profiler`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_profiler) before calling  `getMemoryProfile`. 
 -  Only properties with large memory footprint \-\- *e.g.*, the discretization of internal properties on the domain discretization grid \-\- need to be listed. Other small properties (scalar, object handle, flags, etc.) can be ignored; if the class only uses such small properties, it may return `mem = 0`. 
--  Use the [`QMol_DFT_profiler`](./QMol_DFT_profiler.html)`.getMemoryFootprint(N,'real')` and [`QMol_DFT_profiler`](./QMol_DFT_profiler.html)`.getMemoryFootprint(N,'imag')` methods to convert the size (number of elements N) of the memory components to the number of bytes they take in memory. 
+-  Use the [`QMol_DFT_profiler`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_profiler)`.getMemoryFootprint(N,'real')` and [`QMol_DFT_profiler`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_profiler)`.getMemoryFootprint(N,'imag')` methods to convert the size (number of elements N) of the memory components to the number of bytes they take in memory. 
 -  `opt = false` requests the memory footprint with no details printed out. 
--  `opt = true` should additionally display the details of the memory estimate. Use [`QMol_DFT_profiler`](./QMol_DFT_profiler.html)`.showMemoryFootprint(msg,mem,lvl)` to do this, with msg (character array) the description of the component, `mem` the estimated number of bytes associated with it, and `lvl` the indentation level (optional, `lvl = 1` and `lvl = 2` are the only two levels supported). 
+-  `opt = true` should additionally display the details of the memory estimate. Use [`QMol_DFT_profiler`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_profiler)`.showMemoryFootprint(msg,mem,lvl)` to do this, with msg (character array) the description of the component, `mem` the estimated number of bytes associated with it, and `lvl` the indentation level (optional, `lvl = 1` and `lvl = 2` are the only two levels supported). 
 ### Class initialization
 
 Initialize the class with the following interface
@@ -155,7 +155,7 @@ end
 end
 ```
 
--  the input `DFT` is a [`QMol_DFT`](./QMol_DFT.html) object containing the DFT model associated with the exchange\-correlation functional object to be initialized. For run\-time considerations it is often practical to keep a local copy of `DFT` in the object in the DFT member method. 
+-  the input `DFT` is a [`QMol_DFT`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT) object containing the DFT model associated with the exchange\-correlation functional object to be initialized. For run\-time considerations it is often practical to keep a local copy of `DFT` in the object in the DFT member method. 
 -  The input `SIC` specifies the flavor of SIC to be used with the exchange\-correlation functional. `'none'` notify to disable SIC while `'ADSIC'` specifies the ADSIC method \[Legrand 2002\]. 
 -  Both `DFT` and `SIC` information are systematically passed along by the parent DFT model object when it initializes its exchange\-correlation functional components. 
 ### Exchange\-correlation functional kernel
@@ -216,8 +216,8 @@ Get the exchange\-correlation energy for a specific one\-body density
 E = obj.getEnergy(rho);
 ```
 
--  Same as above but with using the input [one\-body\-density object](./QMol_DFT_density.html) `rho` in the numerical computation of the energy. 
--  `rho` should be a `QMol_DFT_density` object defined over the same [domain discretization](./QMol_disc.html) as the parent DFT model. 
+-  Same as above but with using the input [one\-body\-density object](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_density) `rho` in the numerical computation of the energy. 
+-  `rho` should be a `QMol_DFT_density` object defined over the same [domain discretization](https://github.com/fmauger1/QMol-grid/wiki/QMol_disc) as the parent DFT model. 
 
 ### Exchange\-correlation potential
 
@@ -255,8 +255,8 @@ Get the exchange\-correlation potential for a specific one\-body density
 V = obj.getPotential(rho);
 ```
 
--  Same as above but with using the input [one\-body\-density object](./QMol_DFT_density.html) `rho` in the numerical computation of the potential. 
--  `rho` should be a `QMol_DFT_density` object defined over the same [domain discretization](./QMol_disc.html) as the parent DFT model. 
+-  Same as above but with using the input [one\-body\-density object](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_density) `rho` in the numerical computation of the potential. 
+-  `rho` should be a `QMol_DFT_density` object defined over the same [domain discretization](https://github.com/fmauger1/QMol-grid/wiki/QMol_disc) as the parent DFT model. 
 
 Overwrite the exchange\-correlation potential in an existing Kohn\-Sham potential object with any of
 
@@ -316,8 +316,8 @@ Get the exchange\-correlation potential for a specific one\-body density
 V = obj.getPotentialDerivative(1,rho);
 ```
 
--  Same as above but with using the input [one\-body\-density object](./QMol_DFT_density.html) `rho` in the numerical computation of the potential gradient. 
--  `rho` should be a `QMol_DFT_density` object defined over the same [domain discretization](./QMol_disc.html) as the parent DFT model. 
+-  Same as above but with using the input [one\-body\-density object](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_density) `rho` in the numerical computation of the potential gradient. 
+-  `rho` should be a `QMol_DFT_density` object defined over the same [domain discretization](https://github.com/fmauger1/QMol-grid/wiki/QMol_disc) as the parent DFT model. 
 
 Overwrite the exchange\-correlation potential gradient in an existing Kohn\-Sham potential gradient object with any of
 
