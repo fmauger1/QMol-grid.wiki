@@ -10,6 +10,7 @@
 - [`QMol_DFT_orbital`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_orbital)
 - [`QMol_DFT_orbital_basis`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_orbital_basis)
 - [`QMol_DFT_profiler`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_profiler)
+- [`QMol_DFT_SCF_Anderson`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_SCF_Anderson)
 
 </details>
 
