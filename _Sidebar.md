@@ -8,6 +8,7 @@
 - [`QMol_DFT_eigs`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_eigs)
 - [`QMol_DFT_eig_basis`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_eig_basis)
 - [`QMol_DFT_orbital`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_orbital)
+- [`QMol_DFT_orbital_basis`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_orbital_basis)
 
 </details>
 
