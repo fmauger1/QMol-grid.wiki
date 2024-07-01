@@ -178,7 +178,19 @@ The first command creates a Schrödinger\-equation eigen\-state solver `GSS`, wh
     Tolerance  = 1e-12 
     Max. iter. = 300
     Basis dim. = 100
-    V-01.21.000 (06/17/2024)                                     F. Mauger
+    V-01.21.001 (07/01/2024)                                     F. Mauger
+
+=== References ===========================================================
+  [Mauger 2024b] F. Mauger and C. Chandre, "QMol-grid: A MATLAB package
+    for quantum-mechanical simulations in atomic and molecular systems," 
+    arXiv:2406.17938 (2024).
+
+=== Funding ==============================================================
+    The original development of the QMol-grid toolbox, and its (TD)DFT
+  features, was supported by the U.S. Department of Energy, Office of
+  Science, Office of Basic Energy Sciences, under Award No. DE-SC0012462.
+    Addition of the (TD)SE features was supported by the National Science
+  Foundation under Grant No. PHY-2207656.
 
 === Wave-function energies ===============================================
   Wave fcn      Energy (-eV)         Error(a.u.)
@@ -202,10 +214,10 @@ Like in the run\-time documentation, the first block ("External components") spe
 All ground\-state calculations start by (re)initializing the Schrödinger\-equation object. The second block shows the status for this (re)initialization as well as the parameters used by the ground\-state solver.
 
 
-The third block ("Wave\-function energies") displays the energy of the eigen state, as well as an estimate of the eigen\-state error. This estimate is defined as $`Error=\sqrt{\int |\hat{\mathcal{H}} ~\psi -E~\psi |^2 }`$ where the eigen\-state energy of equation (2) is calculated as $`E=\int \psi^* \hat{\mathcal{H}} ~\psi`$ .
+The last-but-one block ("Wave\-function energies") displays the energy of the eigen state, as well as an estimate of the eigen\-state error. This estimate is defined as $`Error=\sqrt{\int |\hat{\mathcal{H}} ~\psi -E~\psi |^2 }`$ where the eigen\-state energy of equation (2) is calculated as $`E=\int \psi^* \hat{\mathcal{H}} ~\psi`$ .
 
 
-The fourth block ("Schrödinger\-equation\-component energies") displays the breakdown between the kinetic and potential parts of the ground\-state energy.
+The last block ("Schrödinger\-equation\-component energies") displays the breakdown between the kinetic and potential parts of the ground\-state energy.
 
 # Plotting the result
 
