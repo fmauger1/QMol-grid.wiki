@@ -5,7 +5,7 @@ DFT Hamiltonian and functional for spin\-restricted models.
 
 # Description
 
-Use `QMol_DFT_spinRes` to describe spin\-restricted DFT models in simulations. Note that `QMol_DFT_spinRes` only describes the DFT Hamiltonian and, *e.g.*, does not perform [ground state](./DFT.html) or [time\-propagation](./TDDFT.html) computations. `QMol_DFT_spinRes` is a handle class.
+Use `QMol_DFT_spinRes` to describe spin\-restricted DFT models in simulations. Note that `QMol_DFT_spinRes` only describes the DFT Hamiltonian and, *e.g.*, does not perform [ground state](https://github.com/fmauger1/QMol-grid/wiki/DFT) or [time\-propagation](https://github.com/fmauger1/QMol-grid/wiki/TDDFT) computations. `QMol_DFT_spinRes` is a handle class.
 
 # Class properties
 ## DFT model
@@ -14,7 +14,7 @@ The `QMol_DFT_spinRes` class defines the following public get\-access properties
 
 ### `discretization (disc)`
 
-[Domain discretization](./Discretization.html) object `[ handle object (default []) ]`
+[Domain discretization](https://github.com/fmauger1/QMol-grid/wiki/Discretization) object `[ handle object (default []) ]`
 
 ### `xspan (x)`
 
@@ -28,7 +28,7 @@ Cartesian grid for the domain discretization `[ vector (default []) ]`
 
 Kohn\-Sham orbital population parameters `[ vector | (default []) ]`
 
--  `occupation = [n_1,n_2,___]` with each of the $0\le n\le 2$ specifies the number of electrons associated with the Kohn\-Sham `orbital`s. 
+-  `occupation = [n_1,n_2,___]` with each of the $`0\le n\le 2`$ specifies the number of electrons associated with the Kohn\-Sham `orbital`s. 
 
 ### `orbital (KSO)`
 
@@ -299,7 +299,7 @@ Compute the Kohn\-Sham orbital energies and error
 [E,DE] = obj.getEnergy('orbital');
 ```
 
--  For each orbital $\left|\phi \right\rangle$ , the orbital energy is defined as the real $E=\langle \phi |{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} |\phi \rangle$ and the error is defined as the positive real $\left\|{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} -E|\phi \rangle \right\|$ . ${\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}}$ is the total DFT Hamiltonian operator. 
+-  For each orbital $`\left|\phi \right\rangle`$ , the orbital energy is defined as the real $`E=\langle \phi |{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} |\phi \rangle`$ and the error is defined as the positive real $`\left\|{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} -E|\phi \rangle \right\|`$ . $`{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}}`$ is the total DFT Hamiltonian operator. 
 -  For spin\-polarized models, `E = {Eup,Edown}` are the orbital energies in the up\- and down\-spin channels, respectively. 
 -  For spin\-polarized models, `DE = {DEup,DEdown}` are the orbital energy errors in the up\- and down\-spin channels, respectively. 
 -  This uses the one\-body density associated with the Kohn\-Sham orbitals and occupation parameters and its corresponding Kohn\-Sham potential (this forces first the computation of both the one\-body density and the Kohn\-Sham potential). 
@@ -730,14 +730,12 @@ legend show
 
 # Test suite
 
-For consistency with the rest of the QMol\-grid package, `QMol_DFT_spinRes` defines an associated test suite. Run the test suite for the class in normal or [summary mode](./Test_suite.html) respectively with
+For consistency with the rest of the QMol\-grid package, `QMol_DFT_spinRes` defines an associated test suite. Run the test suite for the class in normal or [summary mode](https://github.com/fmauger1/QMol-grid/wiki/Test_suite) respectively with
 
 ```matlab
 QMol_test.test('DFT_spinRes');
 QMol_test.test('-summary','DFT_spinRes');
 ```
-
-See [`QMol_test`](./QMol_test,html) for details regarding how to create a test suite for new classes.
 
 # For developers
 
@@ -774,12 +772,12 @@ Returns a minimally initialized discretization object
 disc = getDiscCopy(obj);
 ```
 
--  If the domain discretization is implicitly defined via `x`, it is converted into a [`QMol_disc`](./QMol_disc.html) object, otherwise returns a copy of the [Domain discretization](./Discretization.html). In either cases, the output `disc` is not initialized to limit memory use. 
+-  If the domain discretization is implicitly defined via `x`, it is converted into a [`QMol_disc`](https://github.com/fmauger1/QMol-grid/wiki/QMol_disc) object, otherwise returns a copy of the [Domain discretization](https://github.com/fmauger1/QMol-grid/wiki/Discretization). In either cases, the output `disc` is not initialized to limit memory use. 
 # Notes
 
 The results displayed in this documentation page were generated using version 01.21 of the QMol\-grid package.
 
 -  `QMol_DFT_spinRes` was intorduced in version 01.00 
--  Version 01.10 moved handling of the one\-body density spatial derivatives to [`QMol_DFT_density`](./QMol_DFT_density.html) 
--  Version 01.10 introduced a separate class for the Kohn\-Sham potential gradient [`QMol_DFT_Vks_grad`](./QMol_DFT_Vks_grad.html) 
+-  Version 01.10 moved handling of the one\-body density spatial derivatives to [`QMol_DFT_density`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_density) 
+-  Version 01.10 introduced a separate class for the Kohn\-Sham potential gradient [`QMol_DFT_Vks_grad`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vks_grad) 
 -  `getMemoryProfile` was introduced in version 01.10 
