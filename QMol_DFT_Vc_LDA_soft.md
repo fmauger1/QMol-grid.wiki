@@ -315,7 +315,7 @@ ylabel('potential/gradient')
 legend show
 ```
 
-![](./QMol_DFT_Vc_LDA_soft_media//)
+<img src="https://github.com/fmauger1/QMol-grid/assets/116118430/47c8f23b-52a8-4299-a80f-7a426f8769be.png" alt="LDA correlation potential and gradient" width="50%">
 
 # Test suite
 
