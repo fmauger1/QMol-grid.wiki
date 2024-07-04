@@ -32,9 +32,12 @@ This leads to the LDA correlation potential
 
 $$ {\mathcal{V}} _{\textrm{c}}^{\uparrow }
     = \frac{\delta E _{\textrm{c}} }{\delta \rho^{\uparrow } } 
-    = \varepsilon _{\textrm{c}}^0 \left(r_s \right)
-      +\xi \left(2-\xi \right)\left\lbrack \varepsilon _{\textrm{c}}^1 \left(r_s \right)-\varepsilon _{\textrm{c}}^0 \left(r_s \right)\right\rbrack
-      -r _s \left\lbrace
+    = \varepsilon _{\textrm{c}}^0 \left(r _s \right)
+      + \xi \left(2-\xi \right)\left\lbrack 
+        \varepsilon _{\textrm{c}}^1 \left(r _s \right) - 
+        \varepsilon _{\textrm{c}}^0 \left(r _s \right)
+      \right\rbrack
+      - r _s \left\lbrace
         \partial _{r _s } \varepsilon _{\textrm{c}}^0 \left(r _s \right) + 
         \xi^2 \left\lbrack 
           \partial _{r _s } \varepsilon _{\textrm{c}}^1 \left(r _s \right) -
@@ -44,7 +47,22 @@ $$ {\mathcal{V}} _{\textrm{c}}^{\uparrow }
     ,~~~~~~(4.1) 
 $$
 
- $$ {\mathcal{V}}_{\textrm{c}}^{\downarrow } =\frac{\delta E_{\textrm{c}} }{\delta \rho^{\uparrow } }=\varepsilon_{\textrm{c}}^0 \left(r_s \right)-\xi \left(2+\xi \right)\left\lbrack \varepsilon_{\textrm{c}}^1 \left(r_s \right)-\varepsilon_{\textrm{c}}^0 \left(r_s \right)\right\rbrack -r_s \left\lbrace \partial_{r_s } \varepsilon_{\textrm{c}}^0 \left(r_s \right)+\xi^2 \left\lbrack \partial_{r_s } \varepsilon_{\textrm{c}}^1 \left(r_s \right)-\partial_{r_s } \varepsilon_{\textrm{c}}^0 \left(r_s \right)\right\rbrack \right\rbrace ,~~~~~~(4.2) $$ 
+$$ {\mathcal{V}} _{\textrm{c}}^{\downarrow } 
+    = \frac{\delta E _{\textrm{c}} }{\delta \rho^{\downarrow } }
+    = \varepsilon _{\textrm{c}}^0 \left(r _s \right)
+      - \xi \left(2 + \xi \right)\left\lbrack 
+        \varepsilon _{\textrm{c}}^1 \left(r _s \right) - 
+        \varepsilon _{\textrm{c}}^0 \left(r _s \right)
+      \right\rbrack
+      - r _s \left\lbrace
+        \partial _{r _s } \varepsilon _{\textrm{c}}^0 \left(r _s \right) +
+          \xi^2 \left\lbrack 
+            \partial _{r _s } \varepsilon _{\textrm{c}}^1 \left(r _s \right) -
+            \partial _{r _s } \varepsilon _{\textrm{c}}^0 \left(r _s \right)
+          \right\rbrack
+      \right\rbrace
+    ,~~~~~~(4.2)
+$$
 
 given that
 
