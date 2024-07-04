@@ -10,7 +10,7 @@ Use `QMol_DFT_Vc_LDA_soft` to describe the LDA correlation potential and functio
 
  $$ {\mathcal{V}}_{{\mathrm{e}\mathrm{e}}} (r)=\frac{1}{\sqrt{r^2 +1}},~~~~~~(1) $$ 
 
- in [DFT models](./DFT.html). Note that the softening parameter is set to unity and cannot be adjusted. For an up\- and down\-spin one\-body densities $\rho^{\uparrow }$ and $\rho^{\downarrow }$ , the LDA correlation energy functional is defined as
+ in [DFT models](https://github.com/fmauger1/QMol-grid/wiki/DFT). Note that the softening parameter is set to unity and cannot be adjusted. For an up\- and down\-spin one\-body densities $\rho^{\uparrow }$ and $\rho^{\downarrow }$ , the LDA correlation energy functional is defined as
 
 
  $$ H_{\textrm{c}} \left\lbrack \rho^{\uparrow } ,\rho^{\downarrow } \right\rbrack =\int \left(\rho^{\uparrow } \left(x\right)+\rho^{\downarrow } \left(x\right)\right)\varepsilon_{\textrm{c}} \left(\rho^{\uparrow } \left(x\right),\rho^{\downarrow } \left(x\right)\right)~dx=\int \frac{1}{2r_s \left(x\right)}\varepsilon_{\textrm{c}} \left(r_s \left(x\right),\xi \left(x\right)\right)~dx,~~~~~~(2) $$ 
@@ -88,7 +88,7 @@ Initialize a `QMol_DFT_Vc_LDA_soft` object and set the `isInitialized` flag to `
 obj.initialize(DFT);
 ```
 
--  `DFT` is the [DFT\-model](./DFT.html) handle object, *i.e.*, [`QMol_DFT_spinPol`](./QMol_DFT_spinPol.html) or [`QMol_DFT_spinRes`](./QMol_DFT_spinRes.html), to which the LDA Slater exchange functional is attached. 
+-  `DFT` is the [DFT\-model](https://github.com/fmauger1/QMol-grid/wiki/DFT) handle object, *i.e.*, [`QMol_DFT_spinPol`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_spinPol) or [`QMol_DFT_spinRes`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_spinRes), to which the LDA Slater exchange functional is attached. 
 -  To avoid any mismatch in internal properties, `initialize` first `reset` the object before performing the initialization. 
 
 Initialize a `QMol_DFT_Vc_LDA_soft` object for a specific flavor of self\-interaction correction (SIC) and set the `isInitialized` flag to `true`.
@@ -140,9 +140,9 @@ Get the LDA correlation energy for the parent DFT object
 E = obj.getEnergy;
 ```
 
--  This computes the correlation energy associated with the Kohn\-Sham orbitals in the parent [DFT model](./DFT.html). To do so, it first compute the one\-body density associated with the Kohn\-Sham orbitals and their occupation parameters. 
+-  This computes the correlation energy associated with the Kohn\-Sham orbitals in the parent [DFT model](https://github.com/fmauger1/QMol-grid/wiki/DFT). To do so, it first compute the one\-body density associated with the Kohn\-Sham orbitals and their occupation parameters. 
 -  The output scalar `E` contains the numerical evaluation of the exchange energy of Eq. (2).  
--  This is equivalent to, but more efficient than, `obj.getEnergy(DFT.getDensity)` with `DFT` being the same [DFT\-model](./DFT.html) handle object used to `initialize` the external\-potential object. 
+-  This is equivalent to, but more efficient than, `obj.getEnergy(DFT.getDensity)` with `DFT` being the same [DFT\-model](https://github.com/fmauger1/QMol-grid/wiki/DFT) handle object used to `initialize` the external\-potential object. 
 
 Get the LDA correlation energy for a specific one\-body density
 
@@ -150,8 +150,8 @@ Get the LDA correlation energy for a specific one\-body density
 E = obj.getEnergy(rho);
 ```
 
--  Same as above but with using the input [one\-body\-density object](./QMol_DFT_density.html) `rho` in the numerical computation of the energy. 
--  `rho` should be a `QMol_DFT_density` object defined over the same [domain discretization](./QMol_disc.html) as the parent [DFT model](./DFT.html). 
+-  Same as above but with using the input [one\-body\-density object](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_density) `rho` in the numerical computation of the energy. 
+-  `rho` should be a `QMol_DFT_density` object defined over the same [domain discretization](https://github.com/fmauger1/QMol-grid/wiki/QMol_disc) as the parent [DFT model](https://github.com/fmauger1/QMol-grid/wiki/DFT). 
 
 ### `getPotential`
 
@@ -162,7 +162,7 @@ V = obj.getPotential;
 V = obj.getPotential([]);
 ```
 
--  This computes the correlation potential associated with the Kohn\-Sham orbitals in the parent [DFT model](./DFT.html). To do so, it first compute the one\-body density $\rho$ associated with the Kohn\-Sham orbitals and their occupation parameters. 
+-  This computes the correlation potential associated with the Kohn\-Sham orbitals in the parent [DFT model](https://github.com/fmauger1/QMol-grid/wiki/DFT). To do so, it first compute the one\-body density $\rho$ associated with the Kohn\-Sham orbitals and their occupation parameters. 
 -  The output Kohn\-Sham potential object contains the numerical evaluation of the exchange potential of Eq. (4).  
 -  This creates a new Kohn\-Sham potential object `V` in which the exchange potential is stored. 
 -  For spin\-restricted models, access the discretization of the exchange potential with `V.potential`. 
@@ -175,8 +175,8 @@ Get the LDA correlation potential for a specific one\-body density
 V = obj.getPotential(rho);
 ```
 
--  Same as above but with using the input [one\-body\-density object](./QMol_DFT_density.html) `rho` in the numerical computation of the potential. 
--  `rho` should be a `QMol_DFT_density` object defined over the same [domain discretization](./QMol_disc.html) as the parent [DFT model](./DFT.html). 
+-  Same as above but with using the input [one\-body\-density object](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_density) `rho` in the numerical computation of the potential. 
+-  `rho` should be a `QMol_DFT_density` object defined over the same [domain discretization](https://github.com/fmauger1/QMol-grid/wiki/QMol_disc) as the parent [DFT model](https://github.com/fmauger1/QMol-grid/wiki/DFT). 
 
 Overwrite the LDA correlation potential in an existing Kohn\-Sham potential object with any of
 
@@ -208,7 +208,7 @@ DV = obj.getPotentialDerivative(1);
 DV = obj.getPotentialDerivative(1,[]);
 ```
 
--  This computes the correlation potential gradient associated with the Kohn\-Sham orbitals in the parent [DFT model](./DFT.html). To do so, it first compute the one\-body density $\rho$ associated with the Kohn\-Sham orbitals and their occupation parameters. 
+-  This computes the correlation potential gradient associated with the Kohn\-Sham orbitals in the parent [DFT model](https://github.com/fmauger1/QMol-grid/wiki/DFT). To do so, it first compute the one\-body density $\rho$ associated with the Kohn\-Sham orbitals and their occupation parameters. 
 -  The output Kohn\-Sham potential gradient object contains the numerical evaluation of the exchange potential gradient. 
 -  In practice, `getPotentialDerivative` computes the correlation potential \-\- like in `getPotential` \-\- from which it determines the gradient via fast\-Fourier transforms. This is made possible by the local nature of the LDA correlation potential which sould therefore have periodic or vanishing boundary conditions over the domain, like the one\-body density and Kohn\-Sham orbitals do. 
 -  This creates a new Kohn\-Sham potential gradient object `DV` in which the exchange potential gradient is stored. 
@@ -223,8 +223,8 @@ Get the LDA correlation potential gradient for a specific one\-body density
 DV = obj.getPotentialDerivative(1,rho);
 ```
 
--  Same as above but with using the input [one\-body\-density object](./QMol_DFT_density.html) `rho` in the numerical computation of the potential gradient. 
--  `rho` should be a `QMol_DFT_density` object defined over the same [domain discretization](./QMol_disc.html) as the parent [DFT model](./DFT.html). 
+-  Same as above but with using the input [one\-body\-density object](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_density) `rho` in the numerical computation of the potential gradient. 
+-  `rho` should be a `QMol_DFT_density` object defined over the same [domain discretization](https://github.com/fmauger1/QMol-grid/wiki/QMol_disc) as the parent [DFT model](https://github.com/fmauger1/QMol-grid/wiki/DFT). 
 
 Overwrite the LDA correlation potential gradient in an existing Kohn\-Sham potential gradient object with any of
 
@@ -260,7 +260,7 @@ Create a LDA correlation functional object
 V_C = QMol_DFT_Vc_LDA_soft;
 ```
 
-Create a minimal [`DFT`\-model](./DFT.html) object required to `initialize` the exchange functional class and display the run\-time documentation
+Create a minimal [`DFT`\-model](https://github.com/fmauger1/QMol-grid/wiki/DFT) object required to `initialize` the exchange functional class and display the run\-time documentation
 
 ```matlab
 DFT = QMol_DFT_spinRes('discretization',disc);
@@ -319,14 +319,12 @@ legend show
 
 # Test suite
 
-Run the test suite for the class in normal or [summary mode](./Test_suite.html) respectively with
+Run the test suite for the class in normal or [summary mode](https://github.com/fmauger1/QMol-grid/wiki/Test_suite) respectively with
 
 ```matlab
 QMol_test.test('DFT_Vc_LDA_soft');
 QMol_test.test('-summary','DFT_Vc_LDA_soft');
 ```
-
-See [`QMol_test`](./QMol_test,html) for details regarding how to create a test suite for new classes.
 
 # For developers
 ## Other hidden class properties
@@ -335,11 +333,11 @@ See [`QMol_test`](./QMol_test,html) for details regarding how to create a test s
 
 ### `DFT`
 
-DFT\-model object  `[ [] (default) |` [`QMol_DFT_spinPol`](./QMol_DFT_spinPol.html) `handle object |` [`QMol_DFT_spinRes`](./QMol_DFT_spinRes.html) `handle object ]` 
+DFT\-model object  `[ [] (default) |` [`QMol_DFT_spinPol`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_spinPol) `handle object |` [`QMol_DFT_spinRes`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_spinRes) `handle object ]` 
 
--  This is a copy of the [DFT\-model](./DFT.html) handle object passed to `initialize`.  
+-  This is a copy of the [DFT\-model](https://github.com/fmauger1/QMol-grid/wiki/DFT) handle object passed to `initialize`.  
 -  Un\-initialized `QMol_DFT_Vc_LDA_soft` objects, *i.e.*, `isInitialized` `== false` , have hempty `DFT.` 
--  For practical reasons, `DFT` is editable by [`QMol_DFT`](./QMol_DFT.html) classes. 
+-  For practical reasons, `DFT` is editable by [`QMol_DFT`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT) classes. 
 ### `SIC`
 
 Flavor of self\-interaction correction (SIC) `[ [] (default) | 0 | 1 ]`
