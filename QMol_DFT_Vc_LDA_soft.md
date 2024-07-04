@@ -10,12 +10,12 @@ Use `QMol_DFT_Vc_LDA_soft` to describe the LDA correlation potential and functio
 
  $$ {\mathcal{V}}_{{\mathrm{e}\mathrm{e}}} (r)=\frac{1}{\sqrt{r^2 +1}},~~~~~~(1) $$ 
 
- in [DFT models](https://github.com/fmauger1/QMol-grid/wiki/DFT). Note that the softening parameter is set to unity and cannot be adjusted. For an up\- and down\-spin one\-body densities $\rho^{\uparrow }$ and $\rho^{\downarrow }$ , the LDA correlation energy functional is defined as
+ in [DFT models](https://github.com/fmauger1/QMol-grid/wiki/DFT). Note that the softening parameter is set to unity and cannot be adjusted. For an up\- and down\-spin one\-body densities $`\rho^{\uparrow }`$ and $`\rho^{\downarrow }`$ , the LDA correlation energy functional is defined as
 
 
  $$ H_{\textrm{c}} \left\lbrack \rho^{\uparrow } ,\rho^{\downarrow } \right\rbrack =\int \left(\rho^{\uparrow } \left(x\right)+\rho^{\downarrow } \left(x\right)\right)\varepsilon_{\textrm{c}} \left(\rho^{\uparrow } \left(x\right),\rho^{\downarrow } \left(x\right)\right)~dx=\int \frac{1}{2r_s \left(x\right)}\varepsilon_{\textrm{c}} \left(r_s \left(x\right),\xi \left(x\right)\right)~dx,~~~~~~(2) $$ 
 
-with the exchange energy per particle $\varepsilon_{\textrm{c}}$ \[Helbig 2011\] and parametrization in terms of the Wigner\-Seitz radius $r_s$ and spin polarization $\xi$ as
+with the exchange energy per particle $`\varepsilon_{\textrm{c}}`$ \[Helbig 2011\] and parametrization in terms of the Wigner\-Seitz radius $`r_s`$ and spin polarization $`\xi`$ as
 
 
 $$ \epsilon_c \left(\rho_{\uparrow } ,\rho_{\downarrow } \right)
@@ -66,9 +66,19 @@ $$
 
 given that
 
- $$ \frac{\partial r_s }{\partial \rho^{\uparrow } }=\frac{\partial r_s }{\partial \rho^{\downarrow } }=-2r_s^2 ,~~\frac{\partial \xi }{\partial \rho^{\uparrow } }=\frac{2\rho^{\downarrow } }{{\left(\rho^{\uparrow } +\rho^{\downarrow } \right)}^2 }=\left(1-\xi \right)2r_s ~~\textrm{and}~~\frac{\partial \xi }{\partial \rho^{\downarrow } }=\frac{2\rho^{\uparrow } }{{\left(\rho^{\uparrow } +\rho^{\downarrow } \right)}^2 }=-\left(1+\xi \right)2r_s . $$ 
+$$ \frac{\partial r_s }{\partial \rho^{\uparrow } }
+     = \frac{\partial r_s }{\partial \rho^{\downarrow } }
+     = -2r_s^2 , ~~~~
+   \frac{\partial \xi }{\partial \rho^{\uparrow } }
+     = \frac{2\rho^{\downarrow } }{{\left(\rho^{\uparrow } + \rho^{\downarrow } \right)}^2 }
+     = \left(1-\xi \right)2r_s ~~~~
+   \textrm{and} ~~~~
+   \frac{\partial \xi }{\partial \rho^{\downarrow } }
+     =\frac{2\rho^{\uparrow } }{{\left(\rho^{\uparrow } +\rho^{\downarrow } \right)}^2 }
+     = -\left(1+\xi \right)2r_s .
+$$ 
 
-As defined in \[Helbig 2011\], both $\epsilon_c^0$ and $\epsilon_c^1$ components share the same form of parametrization 
+As defined in \[Helbig 2011\], both $`\epsilon_c^0`$ and $`\epsilon_c^1`$ components share the same form of parametrization 
 
 
  $$ \epsilon_c^{0,1} \left(r_s \right)=-\frac{1}{2}\frac{r_s +Er_s^2 }{A+Br_s +Cr_s^2 +Dr_s^3 }\ln \left(1+\alpha r_s +\beta r_s^m \right),~~~~~~(5) $$ 
@@ -199,7 +209,7 @@ V = obj.getPotential;
 V = obj.getPotential([]);
 ```
 
--  This computes the correlation potential associated with the Kohn\-Sham orbitals in the parent [DFT model](https://github.com/fmauger1/QMol-grid/wiki/DFT). To do so, it first compute the one\-body density $\rho$ associated with the Kohn\-Sham orbitals and their occupation parameters. 
+-  This computes the correlation potential associated with the Kohn\-Sham orbitals in the parent [DFT model](https://github.com/fmauger1/QMol-grid/wiki/DFT). To do so, it first compute the one\-body density $`\rho`$ associated with the Kohn\-Sham orbitals and their occupation parameters. 
 -  The output Kohn\-Sham potential object contains the numerical evaluation of the exchange potential of Eq. (4).  
 -  This creates a new Kohn\-Sham potential object `V` in which the exchange potential is stored. 
 -  For spin\-restricted models, access the discretization of the exchange potential with `V.potential`. 
@@ -234,7 +244,7 @@ obj.getPotential([],V,true);    % use parent DFT density
 obj.getPotential(rho,V,true);   % supply the density
 ```
 
--  This is formally equivalent to the in\-place addition $\mathcal{V}\gets \mathcal{V}+{\mathcal{V}}_{{\mathrm{X}}}^{{\mathrm{L}\mathrm{D}\mathrm{A}}}$ . 
+-  This is formally equivalent to the in\-place addition $`\mathcal{V}\gets \mathcal{V}+{\mathcal{V}}_{{\mathrm{X}}}^{{\mathrm{L}\mathrm{D}\mathrm{A}}}`$ . 
 
 ### `getPotentialDerivative`
 
@@ -245,7 +255,7 @@ DV = obj.getPotentialDerivative(1);
 DV = obj.getPotentialDerivative(1,[]);
 ```
 
--  This computes the correlation potential gradient associated with the Kohn\-Sham orbitals in the parent [DFT model](https://github.com/fmauger1/QMol-grid/wiki/DFT). To do so, it first compute the one\-body density $\rho$ associated with the Kohn\-Sham orbitals and their occupation parameters. 
+-  This computes the correlation potential gradient associated with the Kohn\-Sham orbitals in the parent [DFT model](https://github.com/fmauger1/QMol-grid/wiki/DFT). To do so, it first compute the one\-body density $`\rho`$ associated with the Kohn\-Sham orbitals and their occupation parameters. 
 -  The output Kohn\-Sham potential gradient object contains the numerical evaluation of the exchange potential gradient. 
 -  In practice, `getPotentialDerivative` computes the correlation potential \-\- like in `getPotential` \-\- from which it determines the gradient via fast\-Fourier transforms. This is made possible by the local nature of the LDA correlation potential which sould therefore have periodic or vanishing boundary conditions over the domain, like the one\-body density and Kohn\-Sham orbitals do. 
 -  This creates a new Kohn\-Sham potential gradient object `DV` in which the exchange potential gradient is stored. 
@@ -282,7 +292,7 @@ obj.getPotentialDerivative(1,[],DV,true);   % use parent DFT density
 obj.getPotentialDerivative(1,rho,DV,true);  % supply the density
 ```
 
--  This is formally equivalent to the in\-place addition $\nabla \mathcal{V}\gets \nabla \mathcal{V}+\nabla {\mathcal{V}}_{{\mathrm{C}}}^{{\mathrm{L}\mathrm{D}\mathrm{A}}}$ . 
+-  This is formally equivalent to the in\-place addition $`\nabla \mathcal{V}\gets \nabla \mathcal{V}+\nabla {\mathcal{V}}_{{\mathrm{C}}}^{{\mathrm{L}\mathrm{D}\mathrm{A}}}`$ . 
 # Examples
 
 Create a discretization domain
