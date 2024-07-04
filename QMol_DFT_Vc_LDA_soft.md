@@ -18,12 +18,31 @@ Use `QMol_DFT_Vc_LDA_soft` to describe the LDA correlation potential and functio
 with the exchange energy per particle $\varepsilon_{\textrm{c}}$ \[Helbig 2011\] and parametrization in terms of the Wigner\-Seitz radius $r_s$ and spin polarization $\xi$ as
 
 
- $$ \epsilon_c \left(\rho_{\uparrow } ,\rho_{\downarrow } \right)=\epsilon_c \left(r_s ,\xi \right)=\epsilon_c^0 \left(r_s \right)+\xi^2 \left\lbrack \epsilon_c^1 \left(r_s \right)-\epsilon_c^0 \left(r_s \right)\right\rbrack ,~~r_s =\frac{1}{2\left(\rho_{\uparrow } +\rho_{\downarrow } \right)}~~\textrm{and}~~\xi =\frac{\rho_{\uparrow } -\rho_{\downarrow } }{\rho_{\uparrow } +\rho_{\downarrow } }.~~~~~~(3) $$ 
+$$ \epsilon_c \left(\rho_{\uparrow } ,\rho_{\downarrow } \right)
+    = \epsilon_c \left(r_s ,\xi \right)
+    = \epsilon_c^0 \left(r_s \right)
+    + \xi^2 \left\lbrack \epsilon_c^1 \left(r_s \right)-\epsilon_c^0 \left(r_s \right)\right\rbrack ,
+    ~~~~ r_s =\frac{1}{2\left(\rho_{\uparrow } +\rho_{\downarrow } \right)}
+    ~~~~ \textrm{and}
+    ~~~~ \xi =\frac{\rho_{\uparrow } -\rho_{\downarrow } }{\rho_{\uparrow } +\rho_{\downarrow } }.
+    ~~~~~~(3)
+$$ 
 
 This leads to the LDA correlation potential
 
-
- $$ {\mathcal{V}}_{\textrm{c}}^{\uparrow } =\frac{\delta E_{\textrm{c}} }{\delta \rho^{\uparrow } }=\varepsilon_{\textrm{c}}^0 \left(r_s \right)+\xi \left(2-\xi \right)\left\lbrack \varepsilon_{\textrm{c}}^1 \left(r_s \right)-\varepsilon_{\textrm{c}}^0 \left(r_s \right)\right\rbrack -r_s \left\lbrace \partial_{r_s } \varepsilon_{\textrm{c}}^0 \left(r_s \right)+\xi^2 \left\lbrack \partial_{r_s } \varepsilon_{\textrm{c}}^1 \left(r_s \right)-\partial_{r_s } \varepsilon_{\textrm{c}}^0 \left(r_s \right)\right\rbrack \right\rbrace ,~~~~~~(4.1) $$ 
+$$ {\mathcal{V}} _{\textrm{c}}^{\uparrow }
+    = \frac{\delta E _{\textrm{c}} }{\delta \rho^{\uparrow } } 
+    = \varepsilon _{\textrm{c}}^0 \left(r_s \right)
+      +\xi \left(2-\xi \right)\left\lbrack \varepsilon _{\textrm{c}}^1 \left(r_s \right)-\varepsilon _{\textrm{c}}^0 \left(r_s \right)\right\rbrack
+      -r _s \left\lbrace
+        \partial _{r _s } \varepsilon _{\textrm{c}}^0 \left(r _s \right) + 
+        \xi^2 \left\lbrack 
+          \partial _{r _s } \varepsilon _{\textrm{c}}^1 \left(r _s \right) -
+          \partial _{r _s } \varepsilon _{\textrm{c}}^0 \left(r _s \right)
+        \right\rbrack 
+      \right\rbrace
+    ,~~~~~~(4.1) 
+$$
 
  $$ {\mathcal{V}}_{\textrm{c}}^{\downarrow } =\frac{\delta E_{\textrm{c}} }{\delta \rho^{\uparrow } }=\varepsilon_{\textrm{c}}^0 \left(r_s \right)-\xi \left(2+\xi \right)\left\lbrack \varepsilon_{\textrm{c}}^1 \left(r_s \right)-\varepsilon_{\textrm{c}}^0 \left(r_s \right)\right\rbrack -r_s \left\lbrace \partial_{r_s } \varepsilon_{\textrm{c}}^0 \left(r_s \right)+\xi^2 \left\lbrack \partial_{r_s } \varepsilon_{\textrm{c}}^1 \left(r_s \right)-\partial_{r_s } \varepsilon_{\textrm{c}}^0 \left(r_s \right)\right\rbrack \right\rbrace ,~~~~~~(4.2) $$ 
 
