@@ -56,7 +56,13 @@ $$
 
 where we have introduced the 1D Wigner\-Seitz radius $r_{\textrm{s}}$ and the fitting constants are $a=10.18001817$ , $b=5.502143989$ , $\gamma =14.64700068$ , and $m=2.301803657$ . The form of the fit of Eq. (5) is chosen to enforce the two limits
 
- $$ {\overline{\varepsilon} }_{\textrm{x}} \left(r_{\textrm{s}} \right)\underset{r_{\textrm{s}} \to 0^+ }{\sim} -\frac{1}{2}~~\textrm{and}~~{\overline{\varepsilon} }_{\textrm{x}} \left(r_{\textrm{s}} \right)\underset{r_{\textrm{s}} \to +\infty }{\sim} -\frac{\ln r_{\textrm{s}} }{4r_{\textrm{s}} }.~~~~~~(6) $$ 
+$$ 
+   {\overline{\varepsilon} } _{\textrm{x}} \left(r _{\textrm{s}} \right)\underset{r _{\textrm{s}} \to 0^+ }{\sim} - \frac{1}{2}
+   ~~ ~~ \textrm{and} ~~ ~~
+   {\overline{\varepsilon} } _{\textrm{x}} \left(r _{\textrm{s}} \right)\underset{r _{\textrm{s}} \to +\infty }{\sim} -
+   \frac{\ln r _{\textrm{s}} }{4r _{\textrm{s}} }
+   . ~~~~~~ (6) 
+$$ 
 
 With these, the fitted exchange\-energy per particle and potential are within about or less than 0.1% of the integral value of Eq. (3)
 
