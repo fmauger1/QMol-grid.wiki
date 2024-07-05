@@ -37,7 +37,12 @@ $$ \varepsilon _{{\mathrm{X}}}^{{\mathrm{LDA}}} (\rho )=-\int_0^{\infty } \frac{
 This leads to the LDA Slater\-exchange potential
 
 
- $$ {\mathcal{V}}_{{\mathrm{X}}}^{{\mathrm{L}\mathrm{D}\mathrm{A},\uparrow }} [\rho^{\uparrow } ](x)=\varepsilon_{{\mathrm{X}}}^{{\mathrm{L}\mathrm{D}\mathrm{A}}} (2\rho^{\uparrow } (x))+2\rho^{\uparrow } (x)\times \partial_{\rho } \varepsilon_{{\mathrm{X}}}^{{\mathrm{L}\mathrm{D}\mathrm{A}}} (2\rho^{\uparrow } (x)),~~~~~~(4) $$ 
+$$ 
+   {\mathcal{V}} _{{\mathrm{X}}}^{{\mathrm{LDA},\uparrow }} [\rho ^{\uparrow } ] (x) = 
+   \varepsilon _{{\mathrm{X}}}^{{\mathrm{LDA}}} (2\rho^{\uparrow } (x)) + 
+   2\rho^{\uparrow } (x)\times \partial _{\rho } \varepsilon _{{\mathrm{X}}}^{{\mathrm{LDA}}} (2\rho^{\uparrow } (x))
+   ,~~~~~~(4) 
+$$ 
 
 and likewise for the down\-spin potential ${\mathcal{V}}_{{\mathrm{X}}}^{{\mathrm{L}\mathrm{D}\mathrm{A},\downarrow }}$ . For the exponential potential of Eq. (1), one can write analytical closed\-form solutions for the exchange\-energy per particle and potentials \[Baker 2015\]
 
