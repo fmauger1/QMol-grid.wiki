@@ -28,12 +28,16 @@ $$
 with the exchange\-energy per particle \[Mauger 2024\]
 
 
- $$ \varepsilon_{{\mathrm{X}}}^{{\mathrm{L}\mathrm{D}\mathrm{A}}} (\rho )=-\int_0^{\infty } \frac{\sin^2 u}{\pi u^2 }{\mathcal{V}}_{{\mathrm{e}\mathrm{e}}} \left(\frac{2u}{\pi \rho }\right)~du.~~~~~~(3) $$ 
+$$ \varepsilon _{{\mathrm{X}}}^{{\mathrm{LDA}}} (\rho ) = -\int_0^{\infty } \frac{\sin^2 u}{\pi u^2 }{\mathcal{V}} _{{\mathrm{ee}}} \left(\frac{2u}{\pi \rho }\right)~du. ~~~~~~ (3) $$ 
 
 This leads to the LDA Slater\-exchange potential
 
-
- $$ {\mathcal{V}}_{{\mathrm{X}}}^{{\mathrm{L}\mathrm{D}\mathrm{A},\uparrow }} [\rho^{\uparrow } ](x)=\varepsilon_{{\mathrm{X}}}^{{\mathrm{L}\mathrm{D}\mathrm{A}}} (2\rho^{\uparrow } (x))+2\rho^{\uparrow } (x)\times \partial_{\rho } \varepsilon_{{\mathrm{X}}}^{{\mathrm{L}\mathrm{D}\mathrm{A}}} (2\rho^{\uparrow } (x)),~~~~~~(4) $$ 
+$$ 
+   {\mathcal{V}} _{{\mathrm{X}}}^{{\mathrm{LDA},\uparrow }} [\rho^{\uparrow } ] (x) = 
+   \varepsilon _{{\mathrm{X}}}^{{\mathrm{LDA}}} (2\rho^{\uparrow } (x)) + 
+   2\rho^{\uparrow } (x)\times \partial _{\rho } \varepsilon _{{\mathrm{X}}}^{{\mathrm{LDA}}} (2\rho^{\uparrow } (x))
+   ,~~~~~~(4) 
+$$ 
 
 and likewise for the down\-spin potential ${\mathcal{V}}_{{\mathrm{X}}}^{{\mathrm{L}\mathrm{D}\mathrm{A},\downarrow }}$ . The integral of Eq. (3) does not have close\-form solution for soft\-Coulomb potentials of Eq. (1). Instead, we fit exchange\-energy per particle as
 
