@@ -22,6 +22,7 @@
 <!-- - [`QMol_DFT_Vks_grad`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vks_grad) -->
 <!-- - [`QMol_DFT_Vx_LDA_exp`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vx_LDA_exp) -->
 <!-- - [`QMol_DFT_Vx_LDA_soft`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vx_LDA_soft) -->
+<!-- - [`QMol_DFT_Vx_XX_conv`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vx_XX_conv) -->
 
 </details>
 
