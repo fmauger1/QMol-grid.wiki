@@ -10,8 +10,15 @@ Exact exchange (XX) potential and functional.
 
 Use `QMol_DFT_Vx_XX_conv` to describe the exact exchange potential and functional. For given Kohn\-Sham orbitals $\lbrace \phi_k \rbrace_k$ and population parameters, the exact\-exchange energy functional is
 
-
- $$ H_{{\mathrm{X}\mathrm{X}}} =H_{{\mathrm{X}\mathrm{X}}}^{\uparrow } +H_{{\mathrm{X}\mathrm{X}}}^{\downarrow } ~~{\mathrm{w}\mathrm{i}\mathrm{t}\mathrm{h}}~~H_{{\mathrm{X}\mathrm{X}}}^{\uparrow } =-\frac{1}{2}\sum_{k,l} n_k^{\uparrow } n_l^{\uparrow } \int \int \phi_k^{\uparrow *} (x)\phi_l^{\uparrow *} (x^{\prime } ){\mathcal{V}}_{{\mathrm{e}\mathrm{e}}} (x-x^{\prime } )\phi_k^{\uparrow } (x^{\prime } )\phi_l^{\uparrow } (x)~dxdx^{\prime } ,~~~~~~(1) $$ 
+$$ 
+   H _{{\mathrm{XX}}} = H _{{\mathrm{XX}}} ^{\uparrow } + H _{{\mathrm{XX}}} ^{\downarrow } 
+   ~~ ~~ {\mathrm{with}} ~~ ~~
+   H _{{\mathrm{XX}}} ^{\uparrow } = -
+   \frac{1}{2} \sum _{k,l} n _k^{\uparrow } n _l^{\uparrow } \int \int 
+      \phi _k^{\uparrow *} (x)\phi _l^{\uparrow *} (x^{\prime } ){\mathcal{V}} _{{\mathrm{e}\mathrm{e}}} (x-x^{\prime } ) 
+      \phi _k^{\uparrow } (x^{\prime } )\phi _l^{\uparrow } (x)~dxdx^{\prime } 
+   , ~~~~~~ (1) 
+$$ 
 
 where ${\mathcal{V}}_{{\mathrm{e}\mathrm{e}}}$ is the (effective) electron\-electron interaction potential. The correspondsing exact\-exchange potential acting on a one\-electron wave functional is defined as
 
