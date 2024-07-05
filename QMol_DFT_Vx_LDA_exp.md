@@ -11,16 +11,28 @@ Local\-density approximation (LDA) Slater\-exchange potential and functional for
 Use `QMol_DFT_Vx_LDA_exp` to describe the LDA Slater exchange potential and functional for exponential electron\-electron interaction potentials of the form
 
 
- $$ {\mathcal{V}} _{{\mathrm{ee}}} (r)=V_0 \exp \left(-\frac{|r|}{\sigma }\right), ~~~~~~ (1) $$ 
+$$ {\mathcal{V}} _{{\mathrm{ee}}} (r)=V_0 \exp \left(-\frac{|r|}{\sigma }\right), ~~~~~~ (1) $$ 
 
- in [DFT models](./DFT.html). Following standard conventions, the LDA Slater exchange energy functional is
+in [DFT models](./DFT.html). Following standard conventions, the LDA Slater exchange energy functional is
 
 
- $$ H_{{\mathrm{X}}}^{{\mathrm{L}\mathrm{D}\mathrm{A}}} \left\lbrack \rho^{\uparrow } ,\rho^{\downarrow } \right\rbrack =\frac{1}{2}\left(E_{{\mathrm{X}}}^{{\mathrm{L}\mathrm{D}\mathrm{A}}} \left\lbrack 2\rho^{\uparrow } \right\rbrack +E_{{\mathrm{X}}}^{{\mathrm{L}\mathrm{D}\mathrm{A}}} \left\lbrack 2\rho^{\downarrow } \right\rbrack \right)~~{\mathrm{a}\mathrm{n}\mathrm{d}~~{\mathrm{E}}_{{\mathrm{X}}}^{{\mathrm{L}\mathrm{D}\mathrm{A}}} [\rho ]=\int \rho (\mathrm{x})\varepsilon_{{\mathrm{X}}}^{{\mathrm{L}\mathrm{D}\mathrm{A}}} (\rho (\mathrm{x}))~\mathrm{d}\mathrm{x},~~~~~~(2)} $$ 
+$$
+   H _\mathrm{X}^\mathrm{LDA} \left\lbrack \rho^{\uparrow } ,\rho^{\downarrow } \right\rbrack =
+   \frac{1}{2} \left(
+      E _{{\mathrm{X}}} ^{{\mathrm{LDA}}} \left\lbrack 2\rho^{\uparrow } \right\rbrack + 
+      E _{{\mathrm{X}}} ^{{\mathrm{LDA}}} \left\lbrack 2\rho ^{\downarrow } \right\rbrack
+   \right)
+   ~~ ~~ \mathrm{and} ~~ ~~
+   \mathrm{E} _\mathrm{X}^\mathrm{LDA} [\rho ] = 
+   \int \rho (\mathrm{x})\varepsilon _\mathrm{X}^\mathrm{LDA} (\rho (\mathrm{x})) ~ \mathrm{d} \mathrm{x}
+   ,~~~~~~(2)
+$$
+
+
 
 with the exchange\-energy per particle \[Mauger 2024\]
 
- $$ \varepsilon_{{\mathrm{X}}}^{{\mathrm{L}\mathrm{D}\mathrm{A}}} (\rho )=-\int_0^{\infty } \frac{\sin^2 u}{\pi u^2 }{\mathcal{V}}_{{\mathrm{e}\mathrm{e}}} \left(\frac{2u}{\pi \rho }\right)~du.~~~~~~(3) $$ 
+$$ \varepsilon _{{\mathrm{X}}}^{{\mathrm{LDA}}} (\rho )=-\int_0^{\infty } \frac{\sin^2 u}{\pi u^2 }{\mathcal{V}} _{{\mathrm{ee}}} \left(\frac{2u}{\pi \rho }\right)~du. ~~~~~~ (3) $$ 
 
 This leads to the LDA Slater\-exchange potential
 
