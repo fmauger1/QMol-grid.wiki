@@ -14,6 +14,7 @@
 - [`QMol_DFT_spinPol`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_spinPol)
 - [`QMol_DFT_spinRes`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_spinRes)
 - [`QMol_DFT_Vc_LDA_soft`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vc_LDA_soft)
+<!-- - [`QMol_DFT_Vext`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vext) -->
 
 </details>
 
