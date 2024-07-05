@@ -19,6 +19,7 @@
 <!-- - [`QMol_DFT_Vh_fft`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vh_fft) -->
 <!-- - [`QMol_DFT_Vks`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vks) -->
 <!-- - [`QMol_DFT_Vks_basis`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vks_basis) -->
+<!-- - [`QMol_DFT_Vks_grad`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vks_grad) -->
 
 </details>
 
