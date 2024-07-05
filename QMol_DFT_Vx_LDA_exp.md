@@ -47,7 +47,15 @@ $$
 and likewise for the down\-spin potential ${\mathcal{V}}_{{\mathrm{X}}}^{{\mathrm{L}\mathrm{D}\mathrm{A},\downarrow }}$ . For the exponential potential of Eq. (1), one can write analytical closed\-form solutions for the exchange\-energy per particle and potentials \[Baker 2015\]
 
 
- $$ \varepsilon_{{\mathrm{X}}}^{{\mathrm{L}\mathrm{D}\mathrm{A}}} (\rho )=\frac{V_0 }{\sigma }\frac{\ln \left(1+{\left(\pi \sigma \rho \right)}^2 \right)-2\pi \sigma \rho \arctan \left(\pi \sigma \rho \right)}{2\pi^2 \rho }~~\Rightarrow ~~{\mathcal{V}}_{{\mathrm{X}}}^{{\mathrm{L}\mathrm{D}\mathrm{A},\uparrow }} [\rho^{\uparrow } ](x)=-\frac{V_0 }{\pi }\arctan \left(2\pi \sigma \rho^{\uparrow } \right),~~~~~~(5) $$ 
+$$
+   \varepsilon _{{\mathrm{X}}}^{{\mathrm{LDA}}} (\rho ) = 
+   \frac{V _0 }{\sigma }\frac{\ln \left(1+{\left(\pi \sigma \rho \right)}^2 \right) - 
+   2\pi \sigma \rho \arctan \left(\pi \sigma \rho \right)}{2\pi^2 \rho }
+   ~~ ~~ \Rightarrow ~~ ~~
+   {\mathcal{V}} _{{\mathrm{X}}}^{{\mathrm{LDA},\uparrow }} [\rho^{\uparrow } ] (x) = -
+   \frac{V_0 }{\pi }\arctan \left(2\pi \sigma \rho^{\uparrow } \right)
+   ,~~~~~~(5)
+$$ 
 
 and likewise for the down\-spin potential ${\mathcal{V}}_{{\mathrm{X}}}^{{\mathrm{L}\mathrm{D}\mathrm{A},\downarrow }}$ . For spin\-restricted models one gets equivalent, but computationally less expensive, equations for the LDA Slater exchange energy per particle and potential using that the total one\-body density is $\rho =2\rho^{\uparrow } =2\rho^{\downarrow }$ .
 
