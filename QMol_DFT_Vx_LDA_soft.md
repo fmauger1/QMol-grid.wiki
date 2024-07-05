@@ -41,8 +41,18 @@ $$
 
 and likewise for the down\-spin potential ${\mathcal{V}}_{{\mathrm{X}}}^{{\mathrm{L}\mathrm{D}\mathrm{A},\downarrow }}$ . The integral of Eq. (3) does not have close\-form solution for soft\-Coulomb potentials of Eq. (1). Instead, we fit exchange\-energy per particle as
 
-
- $$ \varepsilon_{\textrm{x}} \left\lbrack a_{\textrm{ee}} \right\rbrack \left(\rho \right)=\frac{1}{a_{\textrm{ee}} }{\overline{\varepsilon} }_{\textrm{x}} \left(\frac{r_{\textrm{s}} }{a_{\textrm{ee}} }\right)~~{\mathrm{w}\mathrm{i}\mathrm{t}\mathrm{h}}~~r_{\textrm{s}} =\frac{1}{2\rho }~~{\mathrm{a}\mathrm{n}\mathrm{d}}~~{\overline{\varepsilon} }_{\textrm{x}} \left(r_{\textrm{s}} \right)=-\frac{1}{2}\frac{1+\alpha r_{\textrm{s}} }{\beta r_{\textrm{s}} +2\alpha mr_{\textrm{s}}^2 }\ln \left(1+\beta r_{\textrm{s}} +\gamma r_{\textrm{s}}^m \right),~~~~~~(5) $$ 
+$$ 
+   \varepsilon _{\textrm{x}} \left\lbrack a _{\textrm{ee}} \right\rbrack \left(\rho \right) = 
+   \frac{1}{a _{\textrm{ee}} }{\overline{\varepsilon} } _{\textrm{x}} \left(\frac{r _{\textrm{s}} }{a _{\textrm{ee}} }\right)
+   ~~ ~~ {\mathrm{with}} ~~ ~~ 
+   r _{\textrm{s}} = 
+   \frac{1}{2\rho }
+   ~~ ~~ {\mathrm{and}} ~~ ~~ 
+   {\overline{\varepsilon} } _{\textrm{x}} \left(r _{\textrm{s}} \right) = - 
+   \frac{1}{2}\frac{1+\alpha r _{\textrm{s}} }{\beta r _{\textrm{s}} + 
+   2\alpha mr _{\textrm{s}}^2 }\ln \left(1+\beta r _{\textrm{s}} +\gamma r _{\textrm{s}}^m \right)
+   , ~~~~~~ (5) 
+$$ 
 
 where we have introduced the 1D Wigner\-Seitz radius $r_{\textrm{s}}$ and the fitting constants are $a=10.18001817$ , $b=5.502143989$ , $\gamma =14.64700068$ , and $m=2.301803657$ . The form of the fit of Eq. (5) is chosen to enforce the two limits
 
