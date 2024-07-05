@@ -11,7 +11,7 @@ Local\-density approximation (LDA) Slater\-exchange potential and functional for
 Use `QMol_DFT_Vx_LDA_exp` to describe the LDA Slater exchange potential and functional for exponential electron\-electron interaction potentials of the form
 
 
- $$ {\mathcal{V}}_{{\mathrm{e}\mathrm{e}}} (r)=V_0 \exp \left(-\frac{|r|}{\sigma }\right),~~~~~~(1) $$ 
+ $$ {\mathcal{V}} _{{\mathrm{ee}}} (r)=V_0 \exp \left(-\frac{|r|}{\sigma }\right), ~~~~~~ (1) $$ 
 
  in [DFT models](./DFT.html). Following standard conventions, the LDA Slater exchange energy functional is
 
