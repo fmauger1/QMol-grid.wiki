@@ -22,8 +22,12 @@ $$
 
 where ${\mathcal{V}}_{{\mathrm{e}\mathrm{e}}}$ is the (effective) electron\-electron interaction potential. The correspondsing exact\-exchange potential acting on a one\-electron wave functional is defined as
 
-
- $$ {\hat{\mathcal{V}} }_{{\mathrm{X}\mathrm{X}}} ~\phi (x)=-\sum_l n_l^{\uparrow } \phi_l^{\uparrow } (x)\int \phi_l^{\uparrow *} (x^{\prime } ){\mathcal{V}}_{{\mathrm{e}\mathrm{e}}} (x-x^{\prime } )\phi (x^{\prime } )~dx^{\prime } .~~~~~~(2) $$ 
+$$ 
+   {\hat{\mathcal{V}} } _{{\mathrm{XX}}} ~\phi (x) = - \sum _l n _l^{\uparrow } 
+      \phi_l^{\uparrow } (x) \int \phi _l^{\uparrow *} (x^{\prime } ) {\mathcal{V}} _{{\mathrm{ee}}} (x-x^{\prime } )
+      \phi (x^{\prime } )~dx^{\prime } 
+   .~~~~~~(2) 
+$$ 
 
 Self\-interaction correction has no effect on `QMol_DFT_Vx_XX_conv`.
 
