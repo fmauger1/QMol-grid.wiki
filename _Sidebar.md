@@ -16,6 +16,7 @@
 - [`QMol_DFT_Vc_LDA_soft`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vc_LDA_soft)
 <!-- - [`QMol_DFT_Vext`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vext) -->
 <!-- - [`QMol_DFT_Vh_conv`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vh_conv) -->
+<!-- - [`QMol_DFT_Vh_fft`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vh_fft) -->
 
 </details>
 
