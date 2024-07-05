@@ -11,7 +11,7 @@ Local\-density approximation (LDA) Slater\-exchange potential and functional for
 Use `QMol_DFT_Vx_LDA_soft` to describe the LDA Slater exchange potential and functional for soft\-Coulomb \[Javanainen 1988\] electron\-electron interaction potentials of the form
 
 
- $$ {\mathcal{V}}_{{\mathrm{e}\mathrm{e}}} (r)=\frac{Z}{\sqrt{r^2 +a_{\textrm{ee}}^2 }}~~~~~~(1) $$ 
+ $$ {\mathcal{V}} _{{\mathrm{ee}}} (r) = \frac{Z}{\sqrt{r^2 +a _{\textrm{ee}}^2 }} ~~~~~~ (1) $$ 
 
  in [DFT models](./DFT.html). Following standard conventions, the LDA Slater exchange energy functional is
 
