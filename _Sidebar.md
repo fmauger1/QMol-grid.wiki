@@ -39,6 +39,7 @@
 
 <!-- - [`QMol_SE`](https://github.com/fmauger1/QMol-grid/wiki/QMol_SE) -->
 <!-- - [`QMol_SE_eigs`](https://github.com/fmauger1/QMol-grid/wiki/QMol_SE_eigs) -->
+<!-- - [`QMol_SE_eig_basis`](https://github.com/fmauger1/QMol-grid/wiki/QMol_SE_eig_basis) -->
 
 </details>
 
