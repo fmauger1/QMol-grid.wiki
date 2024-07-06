@@ -33,6 +33,12 @@
 
 </details>
 
+<!-- ~~~~~~~~~~~~~~~ Schrödinger equation (SE) ~~~~~~~~~~~~~~~ -->
+<details open>
+<summary><a href="https://github.com/fmauger1/QMol-grid/wiki/SE">Schrödinger equation (SE)</a></summary>
+
+</details>
+
 <!-- ~~~~~~~~~~~~~~~ Tutorials ~~~~~~~~~~~~~~~ -->
 <details>
 <summary><a href="https://github.com/fmauger1/QMol-grid/wiki/Tutorials">Tutorials</a></summary>
