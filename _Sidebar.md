@@ -38,6 +38,7 @@
 <summary><a href="https://github.com/fmauger1/QMol-grid/wiki/SE">Schrödinger equation (SE)</a></summary>
 
 <!-- - [`QMol_SE`](https://github.com/fmauger1/QMol-grid/wiki/QMol_SE) -->
+<!-- - [`QMol_SE_eigs`](https://github.com/fmauger1/QMol-grid/wiki/QMol_SE_eigs) -->
 
 </details>
 
