@@ -43,6 +43,7 @@
 <!-- - [`QMol_SE_profiler`](https://github.com/fmauger1/QMol-grid/wiki/QMol_SE_profiler) -->
 <!-- - [`QMol_SE_V`](https://github.com/fmauger1/QMol-grid/wiki/QMol_SE_V) -->
 <!-- - [`QMol_SE_wfcn`](https://github.com/fmauger1/QMol-grid/wiki/QMol_SE_wfcn) -->
+<!-- - [`QMol_SE_wfcn_basis`](https://github.com/fmauger1/QMol-grid/wiki/QMol_SE_wfcn_basis) -->
 
 </details>
 
