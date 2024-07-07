@@ -65,7 +65,7 @@
 <details open>
 <summary><a href="https://github.com/fmauger1/QMol-grid/wiki/TDSE">Time-dependent Schrödinger equation (TDSE)</a></summary>
 
-<!-- - [`TDSE`](https://github.com/fmauger1/QMol-grid/wiki/TDSE) -->
+<!-- - [`QMol_TDSE_abs_CAP`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE_abs_CAP) -->
 
 </details>
 
