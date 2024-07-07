@@ -134,11 +134,11 @@
 
 
 <!-- ~~~~~~~~~~~~~~~ Documentation ~~~~~~~~~~~~~~~ -->
-[Documentation](https://github.com/fmauger1/QMol-grid/wiki/Documentation)
+$~~$ [Documentation](https://github.com/fmauger1/QMol-grid/wiki/Documentation)
 
 
 <!-- ~~~~~~~~~~~~~~~ Test suite ~~~~~~~~~~~~~~~ -->
-[Test suite](https://github.com/fmauger1/QMol-grid/wiki/Test_suite)
+$~~$ [Test suite](https://github.com/fmauger1/QMol-grid/wiki/Test_suite)
 
 
 
