@@ -27,11 +27,13 @@
 
 </details>
 
+
 <!-- ~~~~~~~~~~~~~~~ Hartree-Fock theory (HF) ~~~~~~~~~~~~~~~ -->
 <details open>
 <summary><a href="https://github.com/fmauger1/QMol-grid/wiki/HF">Hartree-Fock theory (HF)</a></summary>
 
 </details>
+
 
 <!-- ~~~~~~~~~~~~~~~ Schrödinger equation (SE) ~~~~~~~~~~~~~~~ -->
 <details open>
@@ -61,6 +63,7 @@
 
 </details>
 
+
 <!-- ~~~~~~~~~~~~~~~ Time-dependent Schrödinger equation (TDSE) ~~~~~~~~~~~~~~~ -->
 <details open>
 <summary><a href="https://github.com/fmauger1/QMol-grid/wiki/TDSE">Time-dependent Schrödinger equation (TDSE)</a></summary>
@@ -74,6 +77,7 @@
 
 </details>
 
+
 <!-- ~~~~~~~~~~~~~~~ Discretization ~~~~~~~~~~~~~~~ -->
 <details open>
 <summary><a href="https://github.com/fmauger1/QMol-grid/wiki/Discretization">Discretization</a></summary>
@@ -82,6 +86,7 @@
 <!-- - [`QMol_disc_basis`](https://github.com/fmauger1/QMol-grid/wiki/QMol_disc_basis) -->
 
 </details>
+
 
 <!-- ~~~~~~~~~~~~~~~ Pseudopotentials ~~~~~~~~~~~~~~~ -->
 <details open>
@@ -92,6 +97,7 @@
 
 </details>
 
+
 <!-- ~~~~~~~~~~~~~~~ Externalfield ~~~~~~~~~~~~~~~ -->
 <details open>
 <summary><a href="https://github.com/fmauger1/QMol-grid/wiki/External_field">External field</a></summary>
@@ -99,6 +105,7 @@
 <!-- - [`QMol_extField_dipole`](https://github.com/fmauger1/QMol-grid/wiki/QMol_extField_dipole) -->
 
 </details>
+
 
 <!-- ~~~~~~~~~~~~~~~ External components ~~~~~~~~~~~~~~~ -->
 <details open>
@@ -109,6 +116,7 @@
 - [`fourierTool`](https://github.com/fmauger1/QMol-grid/wiki/fourierTool)
 
 </details>
+
 
 <!-- ~~~~~~~~~~~~~~~ Tutorials ~~~~~~~~~~~~~~~ -->
 <details>
@@ -124,5 +132,10 @@
 
 </details>
 
+
 <!-- ~~~~~~~~~~~~~~~ Documentation ~~~~~~~~~~~~~~~ -->
 [Documentation](https://github.com/fmauger1/QMol-grid/wiki/Documentation)
+
+
+<!-- ~~~~~~~~~~~~~~~ Test suite ~~~~~~~~~~~~~~~ -->
+[Test suite](https://github.com/fmauger1/QMol-grid/wiki/Test_suite)
