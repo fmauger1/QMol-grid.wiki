@@ -149,5 +149,6 @@ $~~$ [Test suite](https://github.com/fmauger1/QMol-grid/wiki/Test_suite)
 <!-- - [`QMol_DFT`]`(https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT) -->
 <!-- - [`QMol_doc`](https://github.com/fmauger1/QMol-grid/wiki/QMol_doc) -->
 <!-- - [`QMol_info`](https://github.com/fmauger1/QMol-grid/wiki/QMol_info) -->
+<!-- - [`QMol_SEq`](https://github.com/fmauger1/QMol-grid/wiki/QMol_SEq) -->
 
 </details>
