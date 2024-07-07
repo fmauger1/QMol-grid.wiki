@@ -74,6 +74,14 @@
 
 </details>
 
+<!-- ~~~~~~~~~~~~~~~ Discretization ~~~~~~~~~~~~~~~ -->
+<details open>
+<summary><a href="https://github.com/fmauger1/QMol-grid/wiki/Discretization">Discretization</a></summary>
+
+<!-- - [`QMol_TDSE_abs_CAP`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE_abs_CAP) -->
+
+</details>
+
 <!-- ~~~~~~~~~~~~~~~ Tutorials ~~~~~~~~~~~~~~~ -->
 <details>
 <summary><a href="https://github.com/fmauger1/QMol-grid/wiki/Tutorials">Tutorials</a></summary>
