@@ -57,6 +57,7 @@
 <!-- - [`QMol_TDDFT_SSO_2S`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_SSO_2S) -->
 <!-- - [`QMol_TDDFT_SSO_4BM`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_SSO_4BM) -->
 <!-- - [`QMol_TDDFT_SSO_4FR`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_SSO_4FR) -->
+<!-- - [`QMol_TDDFT_SSO_6BM`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_SSO_6BM) -->
 
 </details>
 
