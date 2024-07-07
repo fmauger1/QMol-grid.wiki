@@ -100,6 +100,14 @@
 
 </details>
 
+<!-- ~~~~~~~~~~~~~~~ External components ~~~~~~~~~~~~~~~ -->
+<details open>
+<summary><a href="https://github.com/fmauger1/QMol-grid/wiki/External_components">External components</a></summary>
+
+<!-- - [`QMol_extField_dipole`](https://github.com/fmauger1/QMol-grid/wiki/QMol_extField_dipole) -->
+
+</details>
+
 <!-- ~~~~~~~~~~~~~~~ Tutorials ~~~~~~~~~~~~~~~ -->
 <details>
 <summary><a href="https://github.com/fmauger1/QMol-grid/wiki/Tutorials">Tutorials</a></summary>
