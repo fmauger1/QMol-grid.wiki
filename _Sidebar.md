@@ -96,7 +96,7 @@
 <details open>
 <summary><a href="https://github.com/fmauger1/QMol-grid/wiki/External_field">External field</a></summary>
 
-<!-- - [`QMol_Va_Gaussian`](https://github.com/fmauger1/QMol-grid/wiki/QMol_Va_Gaussian) -->
+<!-- - [`QMol_extField_dipole`](https://github.com/fmauger1/QMol-grid/wiki/QMol_extField_dipole) -->
 
 </details>
 
