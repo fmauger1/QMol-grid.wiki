@@ -47,6 +47,15 @@
 
 </details>
 
+
+<!-- ~~~~~~~~~~~~~~~ Time-dependent DFT (TDDFT) ~~~~~~~~~~~~~~~ -->
+<details open>
+<summary><a href="https://github.com/fmauger1/QMol-grid/wiki/TDDFT">Time-dependent density-functional theory (TDDFT)</a></summary>
+
+<!-- - [`QMol_SE`](https://github.com/fmauger1/QMol-grid/wiki/QMol_SE) -->
+
+</details>
+
 <!-- ~~~~~~~~~~~~~~~ Tutorials ~~~~~~~~~~~~~~~ -->
 <details>
 <summary><a href="https://github.com/fmauger1/QMol-grid/wiki/Tutorials">Tutorials</a></summary>
