@@ -51,10 +51,16 @@ F = fourierTool.fftGrid(T,N)
 
 ## Scaled Fourier and inverse\-Fourier transforms
 
-Calculate the Fourier and inverse\-Fourier transforms with the proper amplitude scaling. The scaling is calculated for the angular\-frequency transforms (symmetric and unitary). For instance, in one dimension, the Fourier $\mathcal{F}$ and inverse\-Fourier ${\mathcal{F}}^{-1}$ transforms, are respectively given by
+Calculate the Fourier and inverse\-Fourier transforms with the proper amplitude scaling. The scaling is calculated for the angular\-frequency transforms (symmetric and unitary). For instance, in one dimension, the Fourier $`\mathcal{F}`$ and inverse\-Fourier $`{\mathcal{F}}^{-1}`$ transforms, are respectively given by
 
-
- $$ \mathcal{F}\left\lbrack f\right\rbrack \left(\nu \right)=\frac{1}{\sqrt{2\pi }}\int_{-\infty }^{\infty } f(t)~{{\mathrm{e}}}^{-i\nu t} ~dt~~{\mathrm{a}\mathrm{n}\mathrm{d}}~~{\mathcal{F}}^{-1} \left\lbrack f\right\rbrack \left(t\right)=\frac{1}{\sqrt{2\pi }}\int_{-\infty }^{\infty } f(\nu )~{{\mathrm{e}}}^{i\nu t} ~d\nu .~~~~~~(1) $$ 
+$$ 
+   \mathcal{F}\left\lbrack f\right\rbrack \left(\nu \right) = 
+   \frac{1}{\sqrt{2\pi }}\int _{-\infty }^{\infty } f(t)~{{\mathrm{e}}}^{-i\nu t}~dt
+   ~~ ~~ {\mathrm{and}} ~~ ~~
+   {\mathcal{F}}^{-1} \left\lbrack f\right\rbrack \left(t\right) = 
+   \frac{1}{\sqrt{2\pi }}\int _{-\infty }^{\infty } f(\nu )~{{\mathrm{e}}}^{i\nu t}~d\nu 
+   .~~~~~~(1) 
+$$ 
 
 **Warning:** The scaling implicitly assumes that the input signal starts at time $t=0$ . If not, an additional phase shift should be added to the scaling. If one only cares about the amplitude of the Fourier transform \-\- *e.g.*, when looking at the spectral intensity \-\- the phase\-shift scaling can be ignored.
 
