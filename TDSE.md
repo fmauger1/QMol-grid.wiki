@@ -15,20 +15,20 @@ For clarity and streamlined future development of TDSE capabilities in the QMol\
 
 External driving fields provide the explicit time dependence in the Hamiltonian operator
 
--  [`QMol_extField_dipole`](./QMol_extField_dipole.html) is a container class for external driving fields in the dipole approximation 
+-  [`QMol_extField_dipole`](https://github.com/fmauger1/QMol-grid/wiki/QMol_extField_dipole) is a container class for external driving fields in the dipole approximation 
 ## Absorbing boundaries
 
 Absorbing boundaries emulate the exit from the simulation domain of outgoing wave packets near the edges of the simulation domain, therefore avoiding (reducing) reflections on the boundaries
 
--  [`QMol_TDSE_abs_CAP`](./QMol_TDSE_abs_CAP.html) enables absorbing boundaries using a complex absorbing potential (CAP) at the edges of the domain 
--  [`QMol_TDSE_abs_mask`](./QMol_TDSE_abs_mask.html) enables absorbing boundaries using a mask function at the edges of the domain 
+-  [`QMol_TDSE_abs_CAP`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE_abs_CAP) enables absorbing boundaries using a complex absorbing potential (CAP) at the edges of the domain 
+-  [`QMol_TDSE_abs_mask`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE_abs_mask) enables absorbing boundaries using a mask function at the edges of the domain 
 ## Memory profiler
 
 The choice of the Schrödinger\-equation model together with the set of observables to save, and how often, during the TDSE propagation can greatly affect the memory resources required to carry out simulation
 
--  [`QMol_SE_profiler`](./QMol_SE_profiler.html) provides estimates of the memory requirements for a given TDSE simulation 
+-  [`QMol_SE_profiler`](https://github.com/fmauger1/QMol-grid/wiki/QMol_SE_profiler) provides estimates of the memory requirements for a given TDSE simulation 
 
-See the Schrödinger[\-equation documentation](./SE.html) for tips and examples as to how to optimize simulations.
+See the Schrödinger[\-equation documentation](https://github.com/fmauger1/QMol-grid/wiki/SE) for tips and examples as to how to optimize simulations.
 
 ## TDSE propagators
 
@@ -48,20 +48,20 @@ For Schrödinger\-equation models that use a basis\-set discretization scheme
 
 For Schrödinger\-equation models discretized on a gid
 
--  [`QMol_TDSE_SSO_2S`](./QMol_TDSE_SSO_2S.html) implements the 2nd order Strang splitting (*a.k.a.* Verlet) scheme 
--  [`QMol_TDSE_SSO_4BM`](./QMol_TDSE_SSO_4BM.html) implements the 4th order Blanes and Moan optimized scheme 
--  [`QMol_TDSE_SSO_4FR`](./QMol_TDSE_SSO_4FR.html) implements the 4th order Forest\-Ruth symplectic scheme 
--  [`QMol_TDSE_SSO_6BM`](./QMol_TDSE_SSO_6BM.html) implements the 6th order Blanes and Moan optimized scheme 
+-  [`QMol_TDSE_SSO_2S`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE_SSO_2S) implements the 2nd order Strang splitting (*a.k.a.* Verlet) scheme 
+-  [`QMol_TDSE_SSO_4BM`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE_SSO_4BM) implements the 4th order Blanes and Moan optimized scheme 
+-  [`QMol_TDSE_SSO_4FR`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE_SSO_4FR) implements the 4th order Forest\-Ruth symplectic scheme 
+-  [`QMol_TDSE_SSO_6BM`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE_SSO_6BM) implements the 6th order Blanes and Moan optimized scheme 
 
 Symplectic split\-operator TDSE propagators are build from the Hamiltonian description of the dynamics, similarly to the discussion in \[Mauger 2024\].
 
 ### Propagation results
 
-All TDSE propagators in the QMol\-Grid package take a Schrödinger[\-equation model object](./SE.html) as input and evolve it over the user\-specified time interval and action of external driving field(s). During the propagation, they also support on\-the\-fly computation and storage of the following observables:
+All TDSE propagators in the QMol\-Grid package take a Schrödinger[\-equation model object](https://github.com/fmauger1/QMol-grid/wiki/SE) as input and evolve it over the user\-specified time interval and action of external driving field(s). During the propagation, they also support on\-the\-fly computation and storage of the following observables:
 
 
 -  **Dipole, dipole velocity, and dipole acceleration:** Each can individually be enabled and define its own sampling time and provide the signal contribution from (selected) individual wave functions. The dipole velocity and acceleration are self\-consistently computed using analytical formula (*i.e.*, not from taking the time derivative of the dipole). 
--  **Schrödinger****\-equation and wave function energies:** Tracking the Schrödinger\-equation energy can be used as a proxy for evaluating the accuracy of the numerical simulations (since the energy should be conserved). In addition to the total energy, activating the Schrödinger\-equation\-energy feature keeps track of the variations in the kinetic, potential, and autonomization \[Mauger 2024\] components. The instantantous wave function energy is defined as $\left\langle \psi (t)\left|\hat{\mathcal{H}} \right|\psi (t)\right\rangle$ . Both the Schrödinger\-equation and wave\-function energies are directly computed from the Schrödinger\-equation\-object getEnergy method \-\- see the corresponding [documentation page](./SE.html) for details. 
+-  **Schrödinger****\-equation and wave function energies:** Tracking the Schrödinger\-equation energy can be used as a proxy for evaluating the accuracy of the numerical simulations (since the energy should be conserved). In addition to the total energy, activating the Schrödinger\-equation\-energy feature keeps track of the variations in the kinetic, potential, and autonomization \[Mauger 2024\] components. The instantantous wave function energy is defined as $\left\langle \psi (t)\left|\hat{\mathcal{H}} \right|\psi (t)\right\rangle$ . Both the Schrödinger\-equation and wave\-function energies are directly computed from the Schrödinger\-equation\-object getEnergy method \-\- see the corresponding [documentation page](https://github.com/fmauger1/QMol-grid/wiki/SE) for details. 
 -  **Ionization signal:** Keep track of how much density is absorbed on the boundaries in each of the wave\-function channels. 
 -  **Wave functions and projection of the wave functions:** Each can individually be enabled and define its own sampling time. Saving the wave functions is generally discouraged as they generally lead to very large memory requirements; saving the Schrödinger\-equation object into separate MATLAB files or using the installable output functions are recommended, where possible \-\- see below. Alternatively, saving the projection of the wave functions onto a specific basis generally has more tractable memory requirements, to the cost of possibly losing some details of the wave functions and the time to compute the projections. 
 
@@ -102,7 +102,7 @@ GSS = QMol_SE_eigs;
 GSS.computeGroundState(SE);
 ```
 
-Then, we define the external field \-\- ramped up for 2 laser cycles followed by a constant\-amplitude plateau \-\- and TDSE propagator using the [Forest\-Ruth symplectic split\-operator](./QMol_TDSE_SSO_FR.html) scheme
+Then, we define the external field \-\- ramped up for 2 laser cycles followed by a constant\-amplitude plateau \-\- and TDSE propagator using the [Forest\-Ruth symplectic split\-operator](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE_SSO_FR) scheme
 
 ```matlab
 % External field
@@ -223,7 +223,7 @@ w       =   convertLaser.wavelength2frequency(800e-9);
 EField  =   @(t) E0*sin(w*t);
 ```
 
-Finally we propagate the TDSE dynamics using the [Forest\-Ruth symplectic split\-operator](./QMol_TDSE_SSO_FR.html) scheme
+Finally we propagate the TDSE dynamics using the [Forest\-Ruth symplectic split\-operator](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE_SSO_FR) scheme
 
 ```matlab
 % TDSE propagator
@@ -297,7 +297,7 @@ GSS = QMol_SE_eigs;
 GSS.computeGroundState(SE);
 ```
 
-Next, we define the driving potential\-vector field and propagate the TDSE dynamics using the [Forest\-Ruth symplectic split\-operator](./QMol_TDSE_SSO_FR.html) scheme
+Next, we define the driving potential\-vector field and propagate the TDSE dynamics using the [Forest\-Ruth symplectic split\-operator](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE_SSO_FR) scheme
 
 ```matlab
 % External potential-vector field
@@ -377,7 +377,7 @@ GSS = QMol_SE_eigs;
 GSS.computeGroundState(SE);
 ```
 
-Next, we move the "X" atomic center, define the output function handle and propagate the TDSE dynamics using the [Forest\-Ruth symplectic split\-operator](./QMol_TDSE_SSO_FR.html) scheme
+Next, we move the "X" atomic center, define the output function handle and propagate the TDSE dynamics using the [Forest\-Ruth symplectic split\-operator](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE_SSO_FR) scheme
 
 ```matlab
 % Move the X center
@@ -435,7 +435,7 @@ subplot(2,1,2), hold on
 
 # Notes for developers
 
-The [`QMol_TDSE`](./QMol_TDSE.html) abstract class defines the common interface and run\-time documentation for TDSE propagators \-\- see its documentation page for details on how to implement new TDSE propagators. 
+The [`QMol_TDSE`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE) abstract class defines the common interface and run\-time documentation for TDSE propagators \-\- see its documentation page for details on how to implement new TDSE propagators. 
 
 # References
 
