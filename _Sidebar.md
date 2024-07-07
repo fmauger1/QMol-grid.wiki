@@ -106,6 +106,7 @@
 
 - [`convertLaser`](https://github.com/fmauger1/QMol-grid/wiki/convertLaser)
 - [`convertUnit`](https://github.com/fmauger1/QMol-grid/wiki/convertUnit)
+- [`fourierTool`](https://github.com/fmauger1/QMol-grid/wiki/fourierTool)
 
 </details>
 
