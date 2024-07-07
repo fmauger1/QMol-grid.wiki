@@ -92,6 +92,14 @@
 
 </details>
 
+<!-- ~~~~~~~~~~~~~~~ Externalfield ~~~~~~~~~~~~~~~ -->
+<details open>
+<summary><a href="https://github.com/fmauger1/QMol-grid/wiki/External_field">External field</a></summary>
+
+<!-- - [`QMol_Va_Gaussian`](https://github.com/fmauger1/QMol-grid/wiki/QMol_Va_Gaussian) -->
+
+</details>
+
 <!-- ~~~~~~~~~~~~~~~ Tutorials ~~~~~~~~~~~~~~~ -->
 <details>
 <summary><a href="https://github.com/fmauger1/QMol-grid/wiki/Tutorials">Tutorials</a></summary>
