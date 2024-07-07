@@ -29,10 +29,7 @@
 
 
 <!-- ~~~~~~~~~~~~~~~ Hartree-Fock theory (HF) ~~~~~~~~~~~~~~~ -->
-<details open>
-<summary><a href="https://github.com/fmauger1/QMol-grid/wiki/HF">Hartree-Fock theory (HF)</a></summary>
-
-</details>
+$~~$ [Hartree-Fock theory (HF)](https://github.com/fmauger1/QMol-grid/wiki/HF)
 
 
 <!-- ~~~~~~~~~~~~~~~ Schrödinger equation (SE) ~~~~~~~~~~~~~~~ -->
