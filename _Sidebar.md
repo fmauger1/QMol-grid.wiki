@@ -67,6 +67,7 @@
 
 <!-- - [`QMol_TDSE_abs_CAP`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE_abs_CAP) -->
 <!-- - [`QMol_TDSE_abs_mask`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE_abs_mask) -->
+<!-- - [`QMol_TDSE_SSO_2S`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE_SSO_2S) -->
 
 </details>
 
