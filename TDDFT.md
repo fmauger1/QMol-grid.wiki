@@ -3,9 +3,13 @@
 
 The QMol\-grid package uses the Kohn\-Sham formulation of time\-dependent density\-functional theory (TDDFT) \[Kohn 1965, Runge 1984\], where the evolution of the Kohn\-Sham orbitals, in atomic units, is described by the nonlinear system of partial differential equations
 
- $$ i\partial_t \phi_k (x;t)={\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} [\lbrace \phi_k \rbrace_k ;t](x;t)~\phi_k (x;t),~~~~~~(1) $$ 
+$$ 
+   i\partial _t \phi _k (x;t) = 
+   {\hat{\mathcal{H}} } _{{\mathrm{DFT}}} [\lbrace \phi _k \rbrace_k ;t] (x;t)~\phi _k (x;t)
+   , ~~~~~~ (1) 
+$$ 
 
-where the index $k$ labels both the spin and orbital indexes. In the adiabatic (*a.k.a.* local in time) approximation ${\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}}$ is the same [DFT Hamiltonian operator](./DFT.html) as for ground\-state calculations, except for possible added external driving fields. We refer to the corresponding documentation pages for details about how to properly define DFT models an available parameters. All TDDFT propagators in the package equally support spin polarized and spin restricted TDDFT models, both using very similar interfaces to provide a consistent end\-user experience.
+where the index $k$ labels both the spin and orbital indexes. In the adiabatic (*a.k.a.* local in time) approximation ${\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}}$ is the same [DFT Hamiltonian operator](https://github.com/fmauger1/QMol-grid/wiki/DFT) as for ground\-state calculations, except for possible added external driving fields. We refer to the corresponding documentation pages for details about how to properly define DFT models an available parameters. All TDDFT propagators in the package equally support spin polarized and spin restricted TDDFT models, both using very similar interfaces to provide a consistent end\-user experience.
 
 # TDDFT components
 
@@ -15,20 +19,20 @@ For clarity and streamlined future development of TDDFT capabilities in the QMol
 
 External driving fields provide the explicit time dependence in the Hamiltonian operator
 
--  [`QMol_extField_dipole`](./QMol_extField_dipole.html) is a container class for external driving fields in the dipole approximation 
+-  [`QMol_extField_dipole`](https://github.com/fmauger1/QMol-grid/wiki/QMol_extField_dipole) is a container class for external driving fields in the dipole approximation 
 ## Absorbing boundaries
 
 Absorbing boundaries emulate the exit from the simulation domain of outgoing wave packets near the edges of the simulation domain, therefore avoiding (reducing) reflections on the boundaries
 
--  [`QMol_TDDFT_abs_CAP`](./QMol_TDDFT_abs_CAP.html) enables absorbing boundaries using a complex absorbing potential (CAP) at the edges of the domain 
--  [`QMol_TDDFT_abs_mask`](./QMol_TDDFT_abs_mask.html) enables absorbing boundaries using a mask function at the edges of the domain 
+-  [`QMol_TDDFT_abs_CAP`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_abs_CAP) enables absorbing boundaries using a complex absorbing potential (CAP) at the edges of the domain 
+-  [`QMol_TDDFT_abs_mask`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_abs_mask) enables absorbing boundaries using a mask function at the edges of the domain 
 ## Memory profiler
 
 The choice of the DFT model together with the set of observables to save, and how often, during the TDDFT propagation can greatly affect the memory resources required to carry out simulation
 
--  [`QMol_DFT_profiler`](./QMol_DFT_profiler.html) provides estimates of the memory requirements for a given TDDFT simulation 
+-  [`QMol_DFT_profiler`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_profiler) provides estimates of the memory requirements for a given TDDFT simulation 
 
-See the [DFT documentation](./DFT.html) for tips and examples as to how to optimize simulations.
+See the [DFT documentation](https://github.com/fmauger1/QMol-grid/wiki/DFT) for tips and examples as to how to optimize simulations.
 
 ## TDDFT propagators
 
@@ -48,20 +52,20 @@ For DFT models that use a basis\-set discretization scheme
 
 For DFT models discretized on a gid and with local exchange\-correlation potentials (LDA and GGA type).
 
--  [`QMol_TDDFT_SSO_2S`](./QMol_TDDFT_SSO_2S.html) implements the 2nd order Strang splitting (*a.k.a.* Verlet) scheme 
--  [`QMol_TDDFT_SSO_4BM`](./QMol_TDDFT_SSO_4BM.html) implements the 4th order Blanes and Moan optimized scheme 
--  [`QMol_TDDFT_SSO_4FR`](./QMol_TDDFT_SSO_4FR.html) implements the 4th order Forest\-Ruth symplectic scheme 
--  [`QMol_TDDFT_SSO_6BM`](./QMol_TDDFT_SSO_6BM.html) implements the 6th order Blanes and Moan optimized scheme 
+-  [`QMol_TDDFT_SSO_2S`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_SSO_2S) implements the 2nd order Strang splitting (*a.k.a.* Verlet) scheme 
+-  [`QMol_TDDFT_SSO_4BM`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_SSO_4BM) implements the 4th order Blanes and Moan optimized scheme 
+-  [`QMol_TDDFT_SSO_4FR`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_SSO_4FR) implements the 4th order Forest\-Ruth symplectic scheme 
+-  [`QMol_TDDFT_SSO_6BM`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_SSO_6BM) implements the 6th order Blanes and Moan optimized scheme 
 
 Symplectic split\-operator TDDFT propagators are build from the Hamiltonian description of the dynamics and discussed in \[Mauger 2024\] (including a comparison of the performance of the schemes).
 
 ### Propagation results
 
-All TDDFT propagators in the QMol\-Grid package take a spin\-polarized or \-restricted [DFT model object](./DFT.html) as input and evolve it over the user\-specified time interval and action of external driving field(s). During the propagation, they also support on\-the\-fly computation and storage of the following observables:
+All TDDFT propagators in the QMol\-Grid package take a spin\-polarized or \-restricted [DFT model object](https://github.com/fmauger1/QMol-grid/wiki/DFT) as input and evolve it over the user\-specified time interval and action of external driving field(s). During the propagation, they also support on\-the\-fly computation and storage of the following observables:
 
 
 -  **Dipole, dipole velocity, and dipole acceleration:** Each can individually be enabled and define its own sampling time and may provide the signal contribution from individual Kohn\-Sham orbitals in addition to the total result. The dipole velocity and acceleration are self\-consistently computed using analytical formula (*i.e.*, not from taking the time derivative of the dipole). 
--  **DFT and Kohn\-Sham orbital energies:** Tracking the DFT energy can be used a a proxy for evaluating the accuracy of the numerical simulations (since the energy should be conserved). In addition to the total total energy, activating the DFT\-energy feature keeps track of the variations in the kinetic, external, Hartree, exchange\-correlation, external\-field, and autonomization \[Mauger 2024\] components. The instantaneous Kohn\-Sham orbital energy is defined as $\left\langle \phi (t)\left|{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} [\lbrace \phi_k \rbrace_k ;t]\right|\phi (t)\right\rangle$ . Both the DFT and orbital energyes are directly computed from the DFT\-object `getEnergy` method \-\- see the corresponding [documentation page](./DFT.html) for details. 
+-  **DFT and Kohn\-Sham orbital energies:** Tracking the DFT energy can be used a a proxy for evaluating the accuracy of the numerical simulations (since the energy should be conserved). In addition to the total total energy, activating the DFT\-energy feature keeps track of the variations in the kinetic, external, Hartree, exchange\-correlation, external\-field, and autonomization \[Mauger 2024\] components. The instantaneous Kohn\-Sham orbital energy is defined as $\left\langle \phi (t)\left|{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} [\lbrace \phi_k \rbrace_k ;t]\right|\phi (t)\right\rangle$ . Both the DFT and orbital energyes are directly computed from the DFT\-object `getEnergy` method \-\- see the corresponding [documentation page](https://github.com/fmauger1/QMol-grid/wiki/DFT) for details. 
 -  **Ionization signal:** Keep track of how much density is absorbed on the boundaries, optionally resolved by individual Kohn\-Sham orbital channels. 
 -  **Kohn\-Sham orbitals, projection of the orbitals, and one\-body density:** Each can individually be enabled and define its own sampling time. Saving the Kohn\-Sham orbitals or one\-body density is generally discouraged as they generally lead to very large memory requirements; saving the DFT object into separate MATLAB files or using the installable output functions are recommended, where possible \-\- see below. Alternatively, saving the projection of the Kohn\-Sham orbitals onto a specific basis generally uses less memory, at the cost of possibly losing some details of the orbitals and the time to compute the projections. 
 
@@ -107,7 +111,7 @@ SCF     =   QMol_DFT_SCF_Anderson;
 SCF.solveSCF(DFT);
 ```
 
-Then, we define the external field \-\- ramped up for 2 laser cycles followed by a constant\-amplitude plateau \-\- and TDDFT propagator using the [Forest\-Ruth symplectic split\-operator](./QMol_TDDFT_SSO_FR.html) scheme
+Then, we define the external field \-\- ramped up for 2 laser cycles followed by a constant\-amplitude plateau \-\- and TDDFT propagator using the [Forest\-Ruth symplectic split\-operator](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_SSO_FR) scheme
 
 ```matlab
 % External field
@@ -238,7 +242,7 @@ w       =   convertLaser.wavelength2frequency(800e-9);
 EField  =   @(t) E0*sin(w*t);
 ```
 
-Finally we propagate the TDDFT dynamics using the [Forest\-Ruth symplectic split\-operator](./QMol_TDDFT_SSO_FR.html) scheme
+Finally we propagate the TDDFT dynamics using the [Forest\-Ruth symplectic split\-operator](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_SSO_FR) scheme
 
 ```matlab
 % TDDFT propagator
@@ -321,7 +325,7 @@ SCF     =   QMol_DFT_SCF_Anderson;
 SCF.solveSCF(DFT);
 ```
 
-Next, we define the external potential\-vector field and propagate the TDDFT dynamics using the [Forest\-Ruth symplectic split\-operator](./QMol_TDDFT_SSO_FR.html) scheme
+Next, we define the external potential\-vector field and propagate the TDDFT dynamics using the [Forest\-Ruth symplectic split\-operator](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_SSO_FR) scheme
 
 ```matlab
 % External potential-vector field
@@ -410,7 +414,7 @@ SCF     =   QMol_DFT_SCF_Anderson;
 SCF.solveSCF(DFT);
 ```
 
-Next, we alter the electronic structure to emulate the localized ionization (by mixing the highest two orbitals in the down\-spin channel), define the output function handles and propagate the TDDFT dynamics using the [Forest\-Ruth symplectic split\-operator](./QMol_TDDFT_SSO_FR.html) scheme
+Next, we alter the electronic structure to emulate the localized ionization (by mixing the highest two orbitals in the down\-spin channel), define the output function handles and propagate the TDDFT dynamics using the [Forest\-Ruth symplectic split\-operator](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_SSO_FR) scheme
 
 ```matlab
 % Remove core orbital
@@ -470,7 +474,7 @@ subplot(2,1,2), hold on
 
 # Notes for developers
 
-The [`QMol_TDDFT`](./QMol_TDDFT.html) abstract class defines the common interface and run\-time documentation for TDDFT propagators \-\- see its documentation page for details on how to implement new TDDFT propagators. 
+The [`QMol_TDDFT`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT) abstract class defines the common interface and run\-time documentation for TDDFT propagators \-\- see its documentation page for details on how to implement new TDDFT propagators. 
 
 # References
 
