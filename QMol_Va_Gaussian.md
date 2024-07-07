@@ -222,5 +222,5 @@ QMol_test.test('-summary','Va_Gaussian');
 
 The results displayed in this documentation page were generated using version 01.21 of the QMol\-grid package.
 
--  QMol\_Va\_Gaussian was introduced in version 01.00. 
+-  `QMol_Va_Gaussian` was introduced in version 01.00. 
 -  Version 01.10 changed the name of the class from `QMol_Va_exp` 
