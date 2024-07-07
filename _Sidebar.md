@@ -63,7 +63,7 @@
 
 <!-- ~~~~~~~~~~~~~~~ Time-dependent Schrödinger equation (TDSE) ~~~~~~~~~~~~~~~ -->
 <details open>
-<summary><a href="https://github.com/fmauger1/QMol-grid/wiki/SE">Time-dependent Schrödinger equation (TDSE)</a></summary>
+<summary><a href="https://github.com/fmauger1/QMol-grid/wiki/TDSE">Time-dependent Schrödinger equation (TDSE)</a></summary>
 
 <!-- - [`TDSE`](https://github.com/fmauger1/QMol-grid/wiki/TDSE) -->
 
