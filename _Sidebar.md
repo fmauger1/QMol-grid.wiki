@@ -87,11 +87,9 @@
 <details open>
 <summary><a href="https://github.com/fmauger1/QMol-grid/wiki/Pseudopotential">Pseudopotentials</a></summary>
 
-<!-- - [`QMol_disc`](https://github.com/fmauger1/QMol-grid/wiki/QMol_disc) -->
+<!-- - [`QMol_Va_Gaussian`](https://github.com/fmauger1/QMol-grid/wiki/QMol_Va_Gaussian) -->
 
 </details>
-
-https://github.com/fmauger1/QMol-grid/wiki/Pseudopotential
 
 <!-- ~~~~~~~~~~~~~~~ Tutorials ~~~~~~~~~~~~~~~ -->
 <details>
