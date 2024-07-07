@@ -78,7 +78,7 @@
 <details open>
 <summary><a href="https://github.com/fmauger1/QMol-grid/wiki/Discretization">Discretization</a></summary>
 
-<!-- - [`QMol_TDSE_abs_CAP`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE_abs_CAP) -->
+<!-- - [`QMol_disc`](https://github.com/fmauger1/QMol-grid/wiki/QMol_disc) -->
 
 </details>
 
