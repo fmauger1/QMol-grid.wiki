@@ -152,5 +152,6 @@ $~~$ [Test suite](https://github.com/fmauger1/QMol-grid/wiki/Test_suite)
 <!-- - [`QMol_TDSE`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE) -->
 <!-- - [`QMol_TDSE_sympSplitOp`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE_sympSplitOp) -->
 <!-- - [`QMol_test`](https://github.com/fmauger1/QMol-grid/wiki/QMol_test) -->
+<!-- - [`QMol_testInfo`](https://github.com/fmauger1/QMol-grid/wiki/QMol_testInfo) -->
 
 </details>
