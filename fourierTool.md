@@ -62,7 +62,7 @@ $$
    .~~~~~~(1) 
 $$ 
 
-**Warning:** The scaling implicitly assumes that the input signal starts at time $t=0$ . If not, an additional phase shift should be added to the scaling. If one only cares about the amplitude of the Fourier transform \-\- *e.g.*, when looking at the spectral intensity \-\- the phase\-shift scaling can be ignored.
+**Warning:** The scaling implicitly assumes that the input signal starts at time $`t=0`$ . If not, an additional phase shift should be added to the scaling. If one only cares about the amplitude of the Fourier transform \-\- *e.g.*, when looking at the spectral intensity \-\- the phase\-shift scaling can be ignored.
 
 ### `fft`
 
@@ -176,7 +176,7 @@ figure, set(gca,'YScale','log'), hold on
 
 <img src="https://github.com/fmauger1/QMol-grid/assets/116118430/f745d46e-a8eb-42bc-ba6a-d893e14511b6.png" alt="scaled FFT" width="50%">
 
-Check that the scaled Fourier transform satisfies Plancherel theorem $\int_{-\infty }^{\infty } {\left|f(t)\right|}^2 ~dt=\int_{-\infty }^{\infty } {\left|\mathcal{F}[f](\nu )\right|}^2 ~d\nu$ 
+Check that the scaled Fourier transform satisfies Plancherel theorem $`\int _{-\infty }^{\infty } {\left|f(t)\right|}^2 ~dt=\int _{-\infty }^{\infty } {\left|\mathcal{F}[f](\nu )\right|}^2~d\nu`$ 
 
 ```matlab
 sum(abs(S).^2)*(T(2)-T(1)) - sum(abs(Y_scl).^2)*(F(2)-F(1))
