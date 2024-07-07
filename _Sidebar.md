@@ -53,6 +53,7 @@
 <summary><a href="https://github.com/fmauger1/QMol-grid/wiki/TDDFT">Time-dependent density-functional theory (TDDFT)</a></summary>
 
 <!-- - [`QMol_TDDFT_abs_CAP`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_abs_CAP) -->
+<!-- - [`QMol_TDDFT_abs_mask`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_abs_mask) -->
 
 </details>
 
