@@ -79,6 +79,7 @@
 <summary><a href="https://github.com/fmauger1/QMol-grid/wiki/Discretization">Discretization</a></summary>
 
 <!-- - [`QMol_disc`](https://github.com/fmauger1/QMol-grid/wiki/QMol_disc) -->
+<!-- - [`QMol_disc_basis`](https://github.com/fmauger1/QMol-grid/wiki/QMol_disc_basis) -->
 
 </details>
 
