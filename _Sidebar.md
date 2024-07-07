@@ -141,7 +141,6 @@ $~~$ [Documentation](https://github.com/fmauger1/QMol-grid/wiki/Documentation)
 $~~$ [Test suite](https://github.com/fmauger1/QMol-grid/wiki/Test_suite)
 
 
-
 <!-- ~~~~~~~~~~~~~~~ For developers ~~~~~~~~~~~~~~~ -->
 <details>
 <summary><a href="https://github.com/fmauger1/QMol-grid/wiki/for_developers">For developers</a></summary>
