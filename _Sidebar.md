@@ -105,6 +105,7 @@
 <summary><a href="https://github.com/fmauger1/QMol-grid/wiki/External_components">External components</a></summary>
 
 - [`convertLaser`](https://github.com/fmauger1/QMol-grid/wiki/convertLaser)
+- [`convertUnit`](https://github.com/fmauger1/QMol-grid/wiki/convertUnit)
 
 </details>
 
