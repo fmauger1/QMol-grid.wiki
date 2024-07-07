@@ -83,5 +83,5 @@ E0 = convertLaser.intensity2amplitude([1e14,1e15,1e16],[0,0.5,1])
 ```
 # See also
 
-[convertUnit](https://github.com/fmauger1/QMol-grid/wiki/convertUnit) 
+[`convertUnit`](https://github.com/fmauger1/QMol-grid/wiki/convertUnit) 
 
