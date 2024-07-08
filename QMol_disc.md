@@ -92,9 +92,9 @@ Differential\-operator properties are dependent and hold meaningful values only 
 
 Discretization of the gradient operator $\nabla$ in Fourier space `[ vector (default []) ]`
 
--  At initialization, `D` is defined as \texttt{1i\*fourierTool.fftGrid(obj.x).'} 
+-  At initialization, `D` is defined as `1i fourierTool.fftGrid(obj.x).'`
 -  `D` is a column vector with the same number of element as `xspan`. 
--  Compute the gradient of a function F, defined over `xspan` and with with vanishing or periodic boundary consitions, with \texttt{ifft(obj.D.\*fft(f))}. 
+-  Compute the gradient of a function F, defined over `xspan` and with with vanishing or periodic boundary consitions, with `ifft(obj.D.fft(f))`. 
 
 ### `T`
 
@@ -102,7 +102,7 @@ Discretization of the Laplacan operator $-\frac{\Delta }{2}$ in Fourier space `[
 
 -  At initialization, `T` is defined as `-0.5\`*`D``.^2` 
 -  `T` is a column vector with the same number of element as `xspan`. 
--  Compute the Laplacian of a function F, defined over `xspan` and with with vanishing or periodic boundary consitions, with \texttt{ifft(obj.T.\*fft(f))}. 
+-  Compute the Laplacian of a function F, defined over `xspan` and with with vanishing or periodic boundary consitions, with `ifft(obj.T.\*fft(f))`. 
 
 ### `Tv`
 
