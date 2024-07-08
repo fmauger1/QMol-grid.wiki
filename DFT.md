@@ -104,7 +104,7 @@ Exchange\-correlation classes should define the following member properties (wit
 
 Implement run\-time documentation with the follwing interface
 
-```matlab
+```Matlab
 methods (Access=public)
 function ref = showDocumentation(obj)
 %showDocumentation displays the documentation reflecting member property 
@@ -122,7 +122,7 @@ Each exchange\-correlation functional class must implement a run\-time documenta
 
 Additionally, exchange\-correlation functional class should implement an estimator of its memory footprint with the following interface
 
-```matlab
+```Matlab
 methods (Access=public)
 function mem = getMemoryProfile(obj,opt)
 %getMemoryProfile computes and returns an estimate of the total memory
@@ -144,7 +144,7 @@ end
 
 Initialize the class with the following interface
 
-```matlab
+```Matlab
 methods (Access=public)
 function initialize(obj,DFT,SIC)
 %initialize initializes the object
@@ -162,7 +162,7 @@ end
 
 Implicit functionals may require specific initialization of the exchange\-correlation functional object before they can compute the energy, potential, or potential gradient. This is done with
 
-```matlab
+```Matlab
 methods (Access=public)
 function setPotentialKernel(obj)
 %setPotentialKernel sets the kernel to be used for the computation of 
@@ -175,7 +175,7 @@ end
 
 This typically involves storing a local copy of the Kohn\-Sham orbitals of the parent DFT model. If no kernel initialization is required, include the following block in the class definition
 
-```matlab
+```Matlab
 methods (Access=public)
 function setPotentialKernel(~)
 %setPotentialKernel no kernel to set
@@ -188,7 +188,7 @@ end
 
 Compute and return the exchange\-correlation energy with
 
-```matlab
+```Matlab
 methods (Access=public)
 function E = getEnergy(obj,rho)
 %getEnergy returns the exchange-correlation energy
@@ -203,7 +203,7 @@ The `getEnergy` method should support the following computation modes \-\- see o
 
 Get the exchange\-correlation energy for the parent DFT object
 
-```matlab
+```Matlab
 E = obj.getEnergy;
 ```
 
@@ -212,7 +212,7 @@ E = obj.getEnergy;
 
 Get the exchange\-correlation energy for a specific one\-body density
 
-```matlab
+```Matlab
 E = obj.getEnergy(rho);
 ```
 
@@ -223,7 +223,7 @@ E = obj.getEnergy(rho);
 
 Compute and return the exchange\-correlation potential with
 
-```matlab
+```Matlab
 methods (Access=public)
 function E = getPotential(obj,rho)
 %getPotential returns the exchange-correlation potential
@@ -238,7 +238,7 @@ The `getPotential` method should support the following computation modes \-\- se
 
 Get the exchange\-correlation potential for the parent DFT object with either
 
-```matlab
+```Matlab
 V = obj.getPotential;
 V = obj.getPotential([]);
 ```
@@ -251,7 +251,7 @@ V = obj.getPotential([]);
 
 Get the exchange\-correlation potential for a specific one\-body density
 
-```matlab
+```Matlab
 V = obj.getPotential(rho);
 ```
 
@@ -260,7 +260,7 @@ V = obj.getPotential(rho);
 
 Overwrite the exchange\-correlation potential in an existing Kohn\-Sham potential object with any of
 
-```matlab
+```Matlab
 obj.getPotential([],V);         % use parent DFT density
 obj.getPotential([],V,false);
 obj.getPotential(rho,V);        % supply the density
@@ -272,7 +272,7 @@ obj.getPotential(rho,V,false);
 
 Add the exchange\-correlation potential to an existing Kohn\-Sham potential object
 
-```matlab
+```Matlab
 obj.getPotential([],V,true);    % use parent DFT density
 obj.getPotential(rho,V,true);   % supply the density
 ```
@@ -283,7 +283,7 @@ obj.getPotential(rho,V,true);   % supply the density
 
 Compute and return the exchange\-correlation potential gradient with
 
-```matlab
+```Matlab
 methods (Access=public)
 function E = getPotentialDerivative(obj,rho)
 %getPotentialDerivative returns the exchange-correlation potential
@@ -299,7 +299,7 @@ The `getPotentialDerivative` method should support the following computation mod
 
 Get the exchange\-correlation potential gradient for the parent DFT object  with either
 
-```matlab
+```Matlab
 DV = obj.getPotentialDerivative(dim);
 DV = obj.getPotentialDerivative(dim,[]);
 ```
@@ -312,7 +312,7 @@ DV = obj.getPotentialDerivative(dim,[]);
 
 Get the exchange\-correlation potential for a specific one\-body density
 
-```matlab
+```Matlab
 V = obj.getPotentialDerivative(1,rho);
 ```
 
@@ -321,7 +321,7 @@ V = obj.getPotentialDerivative(1,rho);
 
 Overwrite the exchange\-correlation potential gradient in an existing Kohn\-Sham potential gradient object with any of
 
-```matlab
+```Matlab
 obj.getPotentialDerivative(1,[],DV);        % use parent DFT density
 obj.getPotentialDerivative(1,[],DV,false);
 obj.getPotentialDerivative(1,rho,DV);       % supply the density
