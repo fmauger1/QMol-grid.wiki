@@ -100,17 +100,17 @@ Discretization of the gradient operator $\nabla$ in Fourier space `[ vector (def
 
 Discretization of the Laplacan operator $-\frac{\Delta }{2}$ in Fourier space `[ vector (default []) ]`
 
--  At initialization, `T` is defined as `-0.5\`*`D``.^2` 
+-  At initialization, `T` is defined as `-0.5 D.^2` 
 -  `T` is a column vector with the same number of element as `xspan`. 
--  Compute the Laplacian of a function F, defined over `xspan` and with with vanishing or periodic boundary consitions, with `ifft(obj.T.\*fft(f))`. 
+-  Compute the Laplacian of a function `f`, defined over `xspan` and with with vanishing or periodic boundary conditions, with `ifft(obj.T.fft(f))`. 
 
 ### `Tv`
 
 Discretization of the velocity\-gauge Laplacan operator in Fourier space `[ vector (default []) ]`
 
--  `Tv` is independently initialized using the `setTv` method. For a potential vector `A`, Tv is defined as \texttt{0.5\*(\-1i\*}`D``+A).^2`. 
+-  `Tv` is independently initialized using the `setTv` method. For a potential vector `A`, Tv is defined as `0.5(-1i D+A).^2`. 
 -  `Tv` is a column vector with the same number of element as `xspan`. 
--  Compute the velocity\-gauge Laplacian of a function F, defined over `xspan` and with with vanishing or periodic boundary consitions, with \texttt{ifft(obj.Tv.\*fft(f))}. 
+-  Compute the velocity\-gauge Laplacian of a function F, defined over `xspan` and with with vanishing or periodic boundary consitions, with `ifft(obj.Tv.fft(f))`. 
 -  Empty `Tv` indicates that the velocity\-gauge laplacian has not been initialized using the `setTv` method. 
 
 ## Initialization status
@@ -132,13 +132,13 @@ Internally, `QMol_disc` objects keeps track of some properties that are necessar
 
 Discretization stencil `[ scalar (default []) ]` 
 
--  At initialization, `dx` is defined as `xspan``(2)-``xspan``(1)`. 
+-  At initialization, `dx` is defined as `xspan(2)-xspan(1)`. 
 
 ### `basisSize (nV)`
 
 Number of grid points in the domain discretization  `[ positive integer (default []) ]`
 
--  At initialization, `basisSize` is defined as `numel(obj.``xspan``)`. 
+-  At initialization, `basisSize` is defined as `numel(obj.xspan)`. 
 -  `basisSize` is typically used for data preallocation (thus the name). 
 
 ### `QM`
@@ -642,7 +642,7 @@ Hp = obj.DFT_operatorHamiltonian(Vks,p);
 Hp = obj.DFT_operatorHamiltonian(Vks,p,0);
 ```
 
--  `p` and `Hp` are both `numel(``xspan``)-by-1` vectors respectively containing the discretization of the orbital to which the potential should be applied and its result. Vks is a [`QMol_DFT_Vks`](./QMol_DFT_Vks.html) object describing the Kohn\-Sham potential. 
+-  `p` and `Hp` are both `numel(xspan)-by-1` vectors respectively containing the discretization of the orbital to which the potential should be applied and its result. Vks is a [`QMol_DFT_Vks`](./QMol_DFT_Vks.html) object describing the Kohn\-Sham potential. 
 -  `DFT_operatorHamiltonian` automatically detect whether to use the length\- or velocity\-gauge kinetic operator. 
 
 For spin\-polarized models, apply the total, kinetic plus potential, DFT Hamiltonian operator to a wave function respectively with
@@ -654,7 +654,7 @@ Hp = obj.DFT_operatorHamiltonian(Vks,p,false);  % spin down
 Hp = obj.DFT_operatorHamiltonian(Vks,p,false,0);
 ```
 
--  `p` and `Hp` are both `numel(``xspan``)-by-1` vectors respectively containing the discretization of the orbital to which the potential should be applied and its result. Vks is a [`QMol_DFT_Vks`](./QMol_DFT_Vks.html) object describing the Kohn\-Sham potential. 
+-  `p` and `Hp` are both `numel(xspan)-by-1` vectors respectively containing the discretization of the orbital to which the potential should be applied and its result. Vks is a [`QMol_DFT_Vks`](./QMol_DFT_Vks.html) object describing the Kohn\-Sham potential. 
 -  `DFT_operatorHamiltonian` automatically detect whether to use the length\- or velocity\-gauge kinetic operator. 
 
 Enforce symmetric or antisymmetric results respectively with
@@ -680,7 +680,7 @@ Hp = obj.DFT_operatorKinetic(p,0);
 
 -  In the velocity gauge, after setting the Laplacian with `setTv`, numerically computes $\frac{(-i\nabla +A)^2 }{2}\left|\phi \right\rangle$ on the input wave function `p` 
 -  In the length gauge, numerically computes $-\frac{\Delta }{2}\left|\phi \right\rangle$ on the input wave function `p` 
--  `p` and `Hp` are both `numel(``xspan``)-by-1` vectors respectively containing the discretization of the orbital to which the potential should be applied and its result. 
+-  `p` and `Hp` are both `numel(xspan)-by-1` vectors respectively containing the discretization of the orbital to which the potential should be applied and its result. 
 
 Enforce symmetric or antisymmetric results respectively with
 
@@ -717,7 +717,7 @@ Hp = obj.DFT_operatorPotential(Vks,p,false,0);
 ```
 
 -  This computes the action of the entire \-\- including both explicit and implicit components \-\- Kohn\-Sham potential operator described by the `Vks` object on the input wave function `p`. 
--  `p` and `Hp` are both `numel(``xspan``)-by-1` vectors respectively containing the discretization of the orbital to which the potential should be applied and its result. Vks is a [`QMol_DFT_Vks`](./QMol_DFT_Vks.html) object  
+-  `p` and `Hp` are both `numel(xspan)-by-1` vectors respectively containing the discretization of the orbital to which the potential should be applied and its result. Vks is a [`QMol_DFT_Vks`](./QMol_DFT_Vks.html) object  
 -  This method interface is provided to completeness, instead `Hp = Vks.applyPotential(p,true)` and `Hp = Vks.applyPotential(p,false)` are recommended 
 
 Enforce symmetric or antisymmetric results respectively with
@@ -732,7 +732,7 @@ Hp = obj.DFT_operatorPotential(___,-1);
 -  In both cases, the input wave function should match the same symmetry condition, but no check is performed for this (*i.e.*, using symmetry enforced `DFT_operatorPotential` on a wave function that does not match the same symmetry condition will produce erroneous results) 
 -  This is typically used in [ground\-state DFT computations](./DFT.html) with enforced symmetry. 
 
-# Schrodinger\-equation class methods
+# Schrödinger\-equation class methods
 ## Component names (static)
 
 To facilitate housekeeping of a specific domain discretization compared with overloading classes for a different flavors of discretization, `QMol_disc` defines static methods returning the names of the classes that describe wave functions and potentials.
@@ -843,7 +843,7 @@ Generate a random antisymmetric wave function
 p = obj.SE_randomWaveFunction(randStr,-1);
 ```
 
-Random wave functions with a specific symmetry are typically used as a seed for [ground\-state Schrodinger\-equation](./SE.html) computations with enforced symmetry for the solution.
+Random wave functions with a specific symmetry are typically used as a seed for [ground\-state Schrödinger\-equation](./SE.html) computations with enforced symmetry for the solution.
 
 ### `SE_sizeWaveFunction`
 
@@ -859,13 +859,13 @@ s = obj.SE_sizeWaveFunction;
 ## Operators and functionals
 ### `SE_energyKinetic`
 
-Compute the Schrodinger\-equation kinetic energy for the input wave functions
+Compute the Schrödinger\-equation kinetic energy for the input wave functions
 
 ```matlab
 E = obj.SE_energyKinetic(occ,wfcn);
 ```
 
--  The output positive real E corresponds to the numerical evaluations of the Schrodinger\-equation kinetic energy, summed over all the wave functions, defined as $E=\sum_k \langle \psi_k |\hat{\mathcal{T}} |\psi_k \rangle$ .  
+-  The output positive real E corresponds to the numerical evaluations of the Schrödinger\-equation kinetic energy, summed over all the wave functions, defined as $E=\sum_k \langle \psi_k |\hat{\mathcal{T}} |\psi_k \rangle$ .  
 -  `SE_energyKinetic` automatically detect whether to use the length\- or velocity\-gauge kinetic operator $\hat{\mathcal{T}}$ to compute the energy. 
 
 ### `SE_energyWaveFunction`
@@ -876,7 +876,7 @@ Compute the energy of wave functions for a specific potential
 E = obj.SE_energyWaveFunction(V,wfcn);
 ```
 
--  For a wave function $\left|\psi \right\rangle$ , the wave function energy is defined as the real $E=\langle \psi |\hat{\mathcal{H}} |\psi \rangle$ where $\hat{\mathcal{H}}$ is the total Schrodinger\-equation Hamiltonian operator. 
+-  For a wave function $\left|\psi \right\rangle$ , the wave function energy is defined as the real $E=\langle \psi |\hat{\mathcal{H}} |\psi \rangle$ where $\hat{\mathcal{H}}$ is the total Schrödinger\-equation Hamiltonian operator. 
 -  `E` is a `N-by-1` vector containing the energies of each of the `N` wave functions orbitals in the [`QMol_SE_wfcn`](./QMol_SE_wfcn.html) object `wfcn`. 
 -  The input V is a [`QMol_SE_V`](./QMol_SE_V.html) object describing the potential to be used in the Hamiltonian operator 
 
@@ -890,14 +890,14 @@ Additionally compute the errors for the wave functions
 
 ### `SE_operatorHamiltonian`
 
-Apply the total, kinetic plus potential, Schrodinger Hamiltonian operator to a wave function with either
+Apply the total, kinetic plus potential, Schrödinger Hamiltonian operator to a wave function with either
 
 ```matlab
 Hp = obj.SE_operatorHamiltonian(Vks,p);
 Hp = obj.SE_operatorHamiltonian(Vks,p,0);
 ```
 
--  `p` and `Hp` are both `numel(``xspan``)-by-1` vectors respectively containing the discretization of the wave function to which the potential should be applied and its result. V is a [`QMol_SE_V`](./QMol_SE_V.html) object describing the potential. 
+-  `p` and `Hp` are both `numel(xspan)-by-1` vectors respectively containing the discretization of the wave function to which the potential should be applied and its result. V is a [`QMol_SE_V`](./QMol_SE_V.html) object describing the potential. 
 -  `SE_operatorHamiltonian` automatically detect whether to use the length\- or velocity\-gauge kinetic operator. 
 
 Enforce symmetric or antisymmetric results respectively with
@@ -910,7 +910,7 @@ Hp = obj.SE_operatorHamiltonian(___,-1);
 -  The symmetric constraint enforces that `Hp` matches `flip(Hp,1)` withing roundoff error 
 -  The antisymmetric constraint enforces that `Hp` matches \-`flip(Hp,1)` withing roundoff error 
 -  In both cases, the input wave function should match the same symmetry condition, but no check is performed for this (*i.e.*, using symmetry enforced `SE_operatorHamiltonian` on a wave function that does not match the same symmetry condition will produce erroneous results) 
--  This is typically used in [ground\-state Schrodinger\-equation computations](./SE.html) with enforced symmetry. 
+-  This is typically used in [ground\-state Schrödinger\-equation computations](./SE.html) with enforced symmetry. 
 
 ### `SE_operatorKinetic`
 
@@ -923,7 +923,7 @@ Hp = obj.SE_operatorKinetic(p,0);
 
 -  In the velocity gauge, after setting the Laplacian with `setTv`, numerically computes $\frac{(-i\nabla +A)^2 }{2}\left|\psi \right\rangle$ on the input wave function `p` 
 -  In the length gauge, numerically computes $-\frac{\Delta }{2}\left|\psi \right\rangle$ on the input wave function `p` 
--  `p` and `Hp` are both `numel(``xspan``)-by-1` vectors respectively containing the discretization of the wave functions to which the potential should be applied and its result. 
+-  `p` and `Hp` are both `numel(xspan)-by-1` vectors respectively containing the discretization of the wave functions to which the potential should be applied and its result. 
 
 Enforce symmetric or antisymmetric results respectively with
 
@@ -935,7 +935,7 @@ Hp = obj.SE_operatorKinetic(p,-1);
 -  The symmetric constraint enforces that `Hp` matches `flip(Hp,1)` withing roundoff error 
 -  The antisymmetric constraint enforces that `Hp` matches \-`flip(Hp,1)` withing roundoff error 
 -  In both cases, the input wave function should match the same symmetry condition, but no check is performed for this (*i.e.*, using symmetry enforced `SE_operatorKinetic` on a wave function that does not match the same symmetry condition will produce erroneous results) 
--  This is typically used in [ground\-state Schrodinger\-equation computations](./DFT.html) with enforced symmetry. 
+-  This is typically used in [ground\-state Schrödinger\-equation computations](./DFT.html) with enforced symmetry. 
 
 ### `SE_operatorPotential`
 
