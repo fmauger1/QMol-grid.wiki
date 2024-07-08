@@ -151,8 +151,8 @@ Test if two Kohn\-Sham orbitals objects describe the same density
 obj1 == obj2
 ```
 
--  For spin\-restricted objects, it is defined as both objects holding the same number of orbitals and `all(abs(data1.``orbital``-data2.``orbital``) <= eqTol,'all')` 
--  For spin\-polarized objects, it is defined  as both objects holding the same numbers of up\- and down\-spin orbitals and  `all(abs(data1.``orbitalUp``-data2.``orbitalUp``) <= eqTol,'all') && all(abs(data1.``orbitalDown``-data2.``orbitalDown``) <= eqTol,'all')` 
+-  For spin\-restricted objects, it is defined as both objects holding the same number of orbitals and `all(abs(data1.orbital-data2.orbital) <= eqTol,'all')` 
+-  For spin\-polarized objects, it is defined  as both objects holding the same numbers of up\- and down\-spin orbitals and  `all(abs(data1.orbitalUp-data2.orbitalUp) <= eqTol,'all') && all(abs(data1.orbitalDown-data2.orbitalDown) <= eqTol,'all')` 
 -  `eqTol = 1e-10` is a tolerance parameter to account for possible roundoff mismatch between two orbitals objects. 
 -  Any mismatch in the size of the two objects orbitals components or spin\-polarized/restricted returns a `false` result. 
 -  If both Kohn\-SHam orbitals objects have been initialized with a domain\-discretization object. The equality operator also checks that the to orbitals objects have the same domain discretization `obj1.disc == obj2.disc`. 
@@ -164,7 +164,7 @@ Test if two Kohn\-Sham orbitals objects describe different densities
 obj1 ~= obj2
 ```
 
-It is equivalent to  `~(obj1` `==` `obj2)` .
+It is equivalent to  `~(obj1 == obj2)` .
 
 # Examples
 
