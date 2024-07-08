@@ -9,7 +9,7 @@ Use `QMol_Va_softCoulomb` to describe an atomic center with a soft\-Coulomb pseu
 
 $$ V(x)=-\frac{Z}{\sqrt{(x-x _0 )^2 +a^2 }}.~~~~~~(1) $$ 
 
-QMol\_Va\_softCoulomb is a handle class.
+ `QMol\_Va\_softCoulomb` is a handle class.
 
 # Class properties
 ## Potential parameters
