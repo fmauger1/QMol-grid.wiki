@@ -92,7 +92,7 @@ Differential\-operator properties are dependent and hold meaningful values only 
 
 Discretization of the gradient operator $\nabla$ in Fourier space `[ vector (default []) ]`
 
--  At initialization, `D` is defined as `1i fourierTool.fftGrid(obj.x).'`
+-  At initialization, `D` is defined as `1i*fourierTool.fftGrid(obj.x).'`
 -  `D` is a column vector with the same number of element as `xspan`. 
 -  Compute the gradient of a function F, defined over `xspan` and with with vanishing or periodic boundary consitions, with `ifft(obj.D.fft(f))`. 
 
@@ -100,7 +100,7 @@ Discretization of the gradient operator $\nabla$ in Fourier space `[ vector (def
 
 Discretization of the Laplacan operator $-\frac{\Delta }{2}$ in Fourier space `[ vector (default []) ]`
 
--  At initialization, `T` is defined as `-0.5 D.^2` 
+-  At initialization, `T` is defined as `-0.5*D.^2` 
 -  `T` is a column vector with the same number of element as `xspan`. 
 -  Compute the Laplacian of a function `f`, defined over `xspan` and with with vanishing or periodic boundary conditions, with `ifft(obj.T.fft(f))`. 
 
@@ -110,7 +110,7 @@ Discretization of the velocity\-gauge Laplacan operator in Fourier space `[ vect
 
 -  `Tv` is independently initialized using the `setTv` method. For a potential vector `A`, Tv is defined as `0.5(-1i D+A).^2`. 
 -  `Tv` is a column vector with the same number of element as `xspan`. 
--  Compute the velocity\-gauge Laplacian of a function F, defined over `xspan` and with with vanishing or periodic boundary consitions, with `ifft(obj.Tv.fft(f))`. 
+-  Compute the velocity\-gauge Laplacian of a function `f`, defined over `xspan` and with with vanishing or periodic boundary conditions, with `ifft(obj.Tv.fft(f))`. 
 -  Empty `Tv` indicates that the velocity\-gauge laplacian has not been initialized using the `setTv` method. 
 
 ## Initialization status
