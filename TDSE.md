@@ -377,7 +377,7 @@ GSS = QMol_SE_eigs;
 GSS.computeGroundState(SE);
 ```
 
-Next, we move the "X" atomic center, define the output function handle and propagate the TDSE dynamics using the [Forest\-Ruth symplectic split\-operator](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE_SSO_FR) scheme
+Next, we move the "X" atomic center, define the output function handle and propagate the TDSE dynamics using the [Forest\-Ruth symplectic split\-operator](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE_SSO_4FR) scheme
 
 ```matlab
 % Move the X center
