@@ -175,9 +175,9 @@ QMol_test.test('-summary','DFT_eig_basis');
 DFT\-model object  `[ [] (default) |` [`QMol_DFT_spinPol`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_spinPol) `handle object |` [`QMol_DFT_spinRes`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_spinRes) `handle object ]` 
 
 -  This is a copy of the [DFT\-model](https://github.com/fmauger1/QMol-grid/wiki/DFT) handle object passed to `initialize`.  
--  Un\-initialized `QMol_DFT_eigs` objects, *i.e.*, `isInitialized` `== false` , have hempty `DFT.` 
+-  Un\-initialized `QMol_DFT_eigs` objects, *i.e.*, `isInitialized == false` , have empty `DFT.` 
 # Notes
 
 The results displayed in this documentation page were generated using version 01.21 of the QMol\-grid package.
 
--  `QMol_DFT_eig_basis` was intorduced in version 01.00. 
+-  `QMol_DFT_eig_basis` was introduced in version 01.00. 
