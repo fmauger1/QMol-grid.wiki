@@ -596,7 +596,7 @@ The choice of ignoring some (interpolated) input fields is made to ensure the se
 
 For the electric\-field derivative:
 
--  If `externalField``.electricFieldDerivative` is defined as a function handle, then `externalField.electricFieldDerivative` is called when the derivative of the electric field is required. 
+-  If `externalField.electricFieldDerivative` is defined as a function handle, then `externalField.electricFieldDerivative` is called when the derivative of the electric field is required. 
 -  Otherwise the electric\-field derivative is numerically computed from `externalField.electricField` or `externalField.potentialVector`, depending on which field component(s) are being used in the TDSE propagation.  
 
 
