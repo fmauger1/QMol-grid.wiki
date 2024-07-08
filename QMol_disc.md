@@ -907,8 +907,8 @@ Hp = obj.SE_operatorHamiltonian(___,1);
 Hp = obj.SE_operatorHamiltonian(___,-1);
 ```
 
--  The symmetric constraint enforces that `Hp` matches `flip(Hp,1)` withing roundoff error 
--  The antisymmetric constraint enforces that `Hp` matches \-`flip(Hp,1)` withing roundoff error 
+-  The symmetric constraint enforces that `Hp` matches `flip(Hp,1)` within roundoff error 
+-  The antisymmetric constraint enforces that `Hp` matches `-flip(Hp,1)` within roundoff error 
 -  In both cases, the input wave function should match the same symmetry condition, but no check is performed for this (*i.e.*, using symmetry enforced `SE_operatorHamiltonian` on a wave function that does not match the same symmetry condition will produce erroneous results) 
 -  This is typically used in [ground\-state Schrödinger\-equation computations](./SE) with enforced symmetry. 
 
@@ -932,8 +932,8 @@ Hp = obj.SE_operatorKinetic(p,1);
 Hp = obj.SE_operatorKinetic(p,-1);
 ```
 
--  The symmetric constraint enforces that `Hp` matches `flip(Hp,1)` withing roundoff error 
--  The antisymmetric constraint enforces that `Hp` matches \-`flip(Hp,1)` withing roundoff error 
+-  The symmetric constraint enforces that `Hp` matches `flip(Hp,1)` within roundoff error 
+-  The antisymmetric constraint enforces that `Hp` matches `-flip(Hp,1)` within roundoff error 
 -  In both cases, the input wave function should match the same symmetry condition, but no check is performed for this (*i.e.*, using symmetry enforced `SE_operatorKinetic` on a wave function that does not match the same symmetry condition will produce erroneous results) 
 -  This is typically used in [ground\-state Schrödinger\-equation computations](./DFT) with enforced symmetry. 
 
@@ -947,7 +947,7 @@ Hp = obj.SE_operatorPotential(V,p,0);
 ```
 
 -  This computes the action of the potential operator described by the `V` object on the input wave function `p`. 
--  `p` and `Hp` are both `numel(``xspan``)-by-1` vectors respectively containing the discretization of the wave function to which the potential should be applied and its result. V is a [`QMol_SE_V`](./QMol_SE_V) object  
+-  `p` and `Hp` are both `numel(xspan)-by-1` vectors respectively containing the discretization of the wave function to which the potential should be applied and its result. V is a [`QMol_SE_V`](./QMol_SE_V) object  
 
 Enforce symmetric or antisymmetric results respectively with
 
@@ -1100,8 +1100,8 @@ Note that `SE_applySymmetry` is an in\-place function. To provide a universal in
 
 The results displayed in this documentation page were generated using version 01.21 of the QMol\-grid package.
 
--  `QMol_disc` was intorduced in version 01.00 
+-  `QMol_disc` was introduced in version 01.00 
 -  Version 01.10 moved `DFT_getCharge` and `DFT_getDensity` to [`QMol_DFT_density`](./QMol_DFT_density) 
 -  Version 01.10 changed the names of `DFT_orbitalEnergy` to `DFT_energyOrbital` and `DFT_kineticEnergy` to `DFT_energyKinetic` 
 -  `getMemoryProfile` was introduced in version 01.10 
--  Schrodinger\-equation methods were added in version 01.20 
+-  Schrödinger\-equation methods were added in version 01.20 
