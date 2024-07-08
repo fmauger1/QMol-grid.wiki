@@ -8,7 +8,7 @@ Parent class for test\-suite units.
 
 # Description
 
-QMol\_test defines an abstract class handling the suite of unit tests available to the QMol\-grid package.
+`QMol_test` defines an abstract class handling the suite of unit tests available to the QMol\-grid package.
 
 # Class properties
 
