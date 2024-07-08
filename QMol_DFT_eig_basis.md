@@ -41,7 +41,7 @@ Initialize a `QMol_DFT_eig_basis` object and set the `isInitialized` flag to `tr
 obj.initialize(DFT);
 ```
 
--  `DFT` is the [DFT\-model](https://github.com/fmauger1/QMol-grid/wiki/DFT) handle object, *i.e.*, [`QMol_DFT_spinPol`](QMol_DFT_spinPol[.html](https://github.com/fmauger1/QMol-grid/wiki/)) or [`QMol_DFT_spinRes`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_spinRes), that describes the DFT Hamiltonian operator of Eq. (1) 
+-  `DFT` is the [DFT\-model](https://github.com/fmauger1/QMol-grid/wiki/DFT) handle object, *i.e.*, [`QMol_DFT_spinPol`](./QMol_DFT_spinPol) or [`QMol_DFT_spinRes`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_spinRes), that describes the DFT Hamiltonian operator of Eq. (1) 
 ## Run\-time documentation
 ### `showDocumentation`
 
