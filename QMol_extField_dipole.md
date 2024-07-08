@@ -1,7 +1,3 @@
-_**Warning: This page has not been fully converted yet. Links won't work and (some) equations won't show properly.**_
-
-
-
 # `QMol_extField_dipole`
 
 External driving field in the dipole approximation
