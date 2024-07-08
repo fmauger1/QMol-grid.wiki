@@ -1,6 +1,3 @@
-_**Warning: This page has not been fully converted yet. Links won't work and (some) equations won't show properly.**_
-
-
 # `QMol_Va_Gaussian`
 
 Gaussian\-shape pseudopotential
@@ -138,7 +135,7 @@ Get the discretization of the spatial derivative (gradient) of the pseudopotenti
 DV = obj.getPotentialDerivative(1,x);
 ```
 
--  The input `x` can be a scalar, vector, or array of any size and shape. The output D`V` matches the shape of `x` with the element\-wise derivative of the pseudopotential of Eq. (1). 
+-  The input `x` can be a scalar, vector, or array of any size and shape. The output `DV` matches the shape of `x` with the element\-wise derivative of the pseudopotential of Eq. (1). 
 -  Note that the first input `1` is required. This is to provide a uniform signature with higher dimension where the dimension along which the gradient component is applied must be specified 
 ## `Run-time documentation`
 ### `showDocumentation`
