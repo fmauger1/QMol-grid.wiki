@@ -99,7 +99,7 @@ Ex = DFT_1D_LDA_d_eps_x(funDV,rho);
 -  `funDV` is a handle function describing the derivative of the electron\-electron interaction potential for which the exchange\-energy per particle should be computed 
 -  `rho` is a scalar, vector, matrix, or array containing the values of the one\-body density for which the derivative of the exchange\-energy per particle should be computed 
 -  The output `Ex` has the same shape as `rho` and contains the result exchange\-energy per particle 
--  For a given electron\-electron interaction potential ${\mathcal{V}}_{{\mathrm{e}\mathrm{e}}} (r)$ , with derivative  $\partial_r {\mathcal{V}}_{{\mathrm{e}\mathrm{e}}} (r)$ , the exchange\-energy per particle for the 1D LDA Slater exchange is defined as  
+-  For a given electron\-electron interaction potential ${\mathcal{V}}_{{\mathrm{e}\mathrm{e}}}(r)$ , the exchange\-energy per particle for the 1D LDA Slater exchange is defined as  
 
  $$ \partial_{\rho } \varepsilon_{{\mathrm{X}}} (\rho )=\int_0^{\infty } \frac{2\sin^2 u}{\pi \rho^2 u}\partial_r {\mathcal{V}}_{{\mathrm{e}\mathrm{e}}} \left(\frac{2u}{\pi \rho }\right)~du. $$ 
 # Test suite
