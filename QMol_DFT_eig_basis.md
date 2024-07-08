@@ -140,7 +140,7 @@ E =
   -2.018312725404784
 ```
 
-Again, because the eigen\-state computation is performed with the (initial) electronic structure in the DFT object \-\- rather than self consistently \-\- the updated set of Kohn\-Sham orbitals is not an eigen\-state of the DFT Hamiltonian opetrator. We can check this by displaying the orbital energies and errors
+Again, because the eigen\-state computation is performed with the (initial) electronic structure in the DFT object \-\- rather than self consistently \-\- the updated set of Kohn\-Sham orbitals is not an eigen\-state of the DFT Hamiltonian operator. We can check this by displaying the orbital energies and errors
 
 ```matlab
 DFT.showEnergy('orbital');
