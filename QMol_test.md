@@ -31,7 +31,7 @@ Display a section header in the unit test
 obj.showSection('Section name');
 ```
 
-`This displays the line`
+This displays the line
 
 ```
   * Section name
