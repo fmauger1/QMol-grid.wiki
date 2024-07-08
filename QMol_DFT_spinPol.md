@@ -21,7 +21,7 @@ The `QMol_DFT_spinPol` class defines the following public get\-access properties
 Cartesian grid for the domain discretization `[ vector (default []) ]`
 
 -  Before the `QMol_DFT_spinPol` object is `initialize`d, as a substitute for the `discretization` object, `xspan` is used to directly provide the Cartesian grid (all\-increasing, equally\-spaces, vector) for the domain discretization. Upon initializetion, `xspan` is converted into the proper `discretization` object. 
--  After the `QMol_DFT_spinPol` object is `initialize`d, fetches `discretization``.xspan`. 
+-  After the `QMol_DFT_spinPol` object is `initialize`d, fetches `discretization.xspan`. 
 -  Irrespective of the initialization status, `xspan` consistently provides the Cartesian\-grid discretization vector for the DFT model. 
 
 ### `occupation (occ)`
@@ -68,7 +68,7 @@ Whether the DFT\-model object is properly initialized. This is used throughout t
 
 Total number of electrons in the DFT model `[ scalar | vector (default []) ]`
 
--  `totalCharge` is defined as \[`sum(obj.``occupation``{1}),sum(obj.``occupation``{2})]` 
+-  `totalCharge` is defined as `[sum(obj.occupation{1}),sum(obj.occupation{2})]` 
 -  `totalCharge` is set by `initialize`; It is empty when the `isInitialized` flag is `false` 
 ## Constant properties
 ### `isSpinPol (true)`
@@ -299,7 +299,7 @@ Compute the Kohn\-Sham orbital energies and error
 [E,DE] = obj.getEnergy('orbital');
 ```
 
--  For each orbital $`\left|\phi \right\rangle`$ , the orbital energy is defined as the real $`E=\langle \phi |{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} |\phi \rangle`$ and the error is defined as the positive real $`\left\|{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} -E|\phi \rangle \right\|`$ . $`{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}}`$ is the total DFT Hamiltonian operator. 
+-  For each orbital $\left|\phi \right\rangle$ , the orbital energy is defined as the real $E=\langle \phi |{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} |\phi \rangle$ and the error is defined as the positive real $\left\|{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} -E|\phi \rangle \right\|$. ${\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}}$ is the total DFT Hamiltonian operator. 
 -  For spin\-polarized models, `E = {Eup,Edown}` are the orbital energies in the up\- and down\-spin channels, respectively. 
 -  For spin\-polarized models, `DE = {DEup,DEdown}` are the orbital energy errors in the up\- and down\-spin channels, respectively. 
 -  This uses the one\-body density associated with the Kohn\-Sham orbitals and occupation parameters and its corresponding Kohn\-Sham potential (this forces first the computation of both the one\-body density and the Kohn\-Sham potential). 
@@ -337,7 +337,7 @@ obj.showEnergy;
 obj.showEnergy('orbital');
 ```
 
--  The energy and error the same as in getEnergy`.` 
+-  The energy and error the same as in `getEnergy`.
 -  This also forces the computation of the one\-body density and its associated Kohn\-Sham potential. 
 # Examples
 ## Create a spin\-polarized DFT system
