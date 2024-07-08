@@ -209,7 +209,7 @@ legend show
 
 # Test suite
 
-Run the test suite for the class in normal or summary mode respectively with
+Run the test suite for the class in normal or [summary mode](./Test_suite) respectively with
 
 ```matlab
 QMol_test.test('Va_Gaussian');
