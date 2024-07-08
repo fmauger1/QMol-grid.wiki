@@ -11,7 +11,7 @@ External driving field in the dipole approximation
 Use `QMol_extField_dipole` to store the components (electric field, derivative of the electric field, and potential vector) of an external driving field in the dipole approximation. `QMol_extField_dipole` is a handle class.
 
 
-Note: `QMol_extField_dipole` is mainly a container class and it does not check the consistency between the stored electric field, derivative of the electric field, and potential vector. Supplying external\-field component that do not match each other will lead to erroneous calculations, *e.g.*, if used in [TDSE](./TDSE) or [TDDFT](./TDDFT) propagation. For reminder, in the dipole approximation, the electric field and potential vector are related with $E(t)=-\partial_t A(t)$ .
+Note: `QMol_extField_dipole` is mainly a container class and it does not check the consistency between the stored electric field, derivative of the electric field, and potential vector. Supplying external\-field component that do not match each other will lead to erroneous calculations, *e.g.*, if used in [TDSE](https://github.com/fmauger1/QMol-grid/wiki/TDSE) or [TDDFT](https://github.com/fmauger1/QMol-grid/wiki/TDDFT) propagation. For reminder, in the dipole approximation, the electric field and potential vector are related with $E(t)=-\partial_t A(t)$ .
 
 # Class properties
 ## External field
