@@ -108,7 +108,7 @@ Discretization of the Laplacan operator $-\frac{\Delta }{2}$ in Fourier space `[
 
 Discretization of the velocity\-gauge Laplacan operator in Fourier space `[ vector (default []) ]`
 
--  `Tv` is independently initialized using the `setTv` method. For a potential vector `A`, Tv is defined as `0.5(-1i D+A).^2`. 
+-  `Tv` is independently initialized using the `setTv` method. For a potential vector `A`, Tv is defined as `0.5(-1i*D+A).^2`. 
 -  `Tv` is a column vector with the same number of element as `xspan`. 
 -  Compute the velocity\-gauge Laplacian of a function `f`, defined over `xspan` and with with vanishing or periodic boundary conditions, with `ifft(obj.Tv.fft(f))`. 
 -  Empty `Tv` indicates that the velocity\-gauge laplacian has not been initialized using the `setTv` method. 
@@ -292,7 +292,7 @@ Test if two `QMol_disc` objects describe the same domain discretization
 obj1 == obj2
 ```
 
--  This is defined as `all(abs(obj1.``xspan``(:)-obj2.``xspan``(:)) <= eqTol,'all')` 
+-  This is defined as `all(abs(obj1.xspan(:)-obj2.xspan(:)) <= eqTol,'all')` 
 -  `eqTol = 1e-10` is a tolerance parameter to account for possible roundoff mismatch between two domain\-discretization objects. 
 -  Any mismatch in the size of the two domain grids returns a `false` result. 
 -  The equaity test ignores any QMol\-grid theory object specified in `QM`. 
@@ -305,7 +305,7 @@ Test if two `QMol_disc` objects describe different domain discretizations
 obj1 ~= obj2
 ```
 
--  This is equivalent to  `~(obj1` `==` `obj2)` . 
+-  This is equivalent to `~(obj1 == obj2)`. 
 
 # DFT class methods
 ## Component names (static)
