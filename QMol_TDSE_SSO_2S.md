@@ -34,7 +34,7 @@ Whether to display progress of the TDSE calculation as it goes on `[ true (defau
 Time propagation vector `[ vector (default []) ]`
 
 -  In all TDSE propagation simulations, `T(1)` specifies the starting time and `T(end)` the ending time. 
--  In forward time propagation simulations (`timeStep` `> 0` ), time values in `T` must be all increasing, while for backward time propagation (`timeStep` `< 0` ) they must be all decreasing. Time increments in the vector `T` need not be equally spaced. 
+-  In forward time propagation simulations (`timeStep > 0` ), time values in `T` must be all increasing, while for backward time propagation (`timeStep < 0` ) they must be all decreasing. Time increments in the vector `T` need not be equally spaced. 
 -  When `display` is activated, `T` specifies the intermediary times for the time\-propagation progress display. 
 -  `T` is also the default time sampling for saved results that do not define their own. 
 -  Note that the time step used in TDSE propagations is set independently of `T`. 
@@ -65,7 +65,7 @@ Absorber at the edges of the domain `[ [] (default) | mask object | CAP object ]
 External driving field  `[ [] (default) |` [`QMol_extField_dipole`](./QMol_extField_dipole) `object ]` 
 
 -  When performing the TDSE propagation, any `electricField`, `electricFieldDerivative`, or `potentialVector` are repackaged into `externalField`. 
--  If no electric field or potential vector is defined, either through  `externalField,` `electricField`, or `potentialVector`, the TDSE propagation is performed field free. 
+-  If no electric field or potential vector is defined, either through  `externalField`, `electricField`, or `potentialVector`, the TDSE propagation is performed field free. 
 
 ### `externalFieldGauge (EFG)`
 
@@ -111,7 +111,7 @@ Name for the files in which the Schrödinger\-equation objects are saved `[ char
 
 -  The Schrödinger\-equation objects saved at different times are put in separate MATLAB (.mat.) file, with names starting with `saveSEFileName` to which the iteration index is appended. Each file produced also contains a scalar variable `t` with the time information. 
 -  One may specify a location where to create the files by indicating the folder path in `saveSEFileName`. 
--  `saveSEFileName` is irrelevant when `saveSE` `== false` . 
+-  `saveSEFileName` is irrelevant when `saveSE == false` . 
 
 ### `saveSETime (sSET)`
 
@@ -277,7 +277,7 @@ Whether to save the wave functions during the TDSE propagation `[ true | false (
 Index of the wave functions to save `[ [] (default) | index vector | 'all' ]`
 
 -  This is irrelevant if `saveWaveFunction` is `false`. 
--  Empty `saveWaveFunctionIndex` disables saving of the wave functions and is technically equivalent to `saveWaveFunction``= false`. 
+-  Empty `saveWaveFunctionIndex` disables saving of the wave functions and is technically equivalent to `saveWaveFunction = false`. 
 -  Specify the indexes of the wave functions to save in an index vector. 
 -  `'all'` saves all the wave functions. 
 
@@ -361,7 +361,7 @@ Activate the generation of a restart file `[ true | false (default) ]`
 Name for the restart file `[ chracter array (default 'QMolGrid--TDSE--Restart.mat') ]`
 
 -  `saveRestartFileName` must be a valid MATLAB file name ('.mat' extension). 
--  `saveRestartFileName` is irrelevant when `saveRestart` `== false` . 
+-  `saveRestartFileName` is irrelevant when `saveRestart == false` . 
 
 ### `saveRestartTime (sRestT)`
 
@@ -392,7 +392,7 @@ In restart mode, each of the output structure contains a handful of additional f
 
 Result of dipole\-signal calculations during the TDSE propagation `[ [] | structure ]`
 
--  TDSE propagation that does not compute the dipole signal (`saveDipole` `= false` ) leaves `outDipole` empty. Otherwise: 
+-  TDSE propagation that does not compute the dipole signal (`saveDipole = false` ) leaves `outDipole` empty. Otherwise: 
 -  `outDipole.time` defines the precise times at which the dipole signal is computed. 
 -  `outDipole.waveFunction_x` contains the dipole signal for selected wave functions. The indices of the wave functions associated with each of these are included in `outDipole.indexWaveFunction`. 
 
@@ -464,7 +464,7 @@ Projection of the wave functions during the TDSE propagation `[ [] | structure ]
 
 Result of the installable output function of the wave functions `[ [] | structure ]`
 
--  TDSE propagation that does not define an installabe output function (`saveOutputFunction` `= []` ) leaves `outOutputFunction` empty. Otherwise: 
+-  TDSE propagation that does not define an installabe output function (`saveOutputFunction = []` ) leaves `outOutputFunction` empty. Otherwise: 
 -  `outOutputFunction.time` defines the precise times at which the result of the output function is saved. 
 -  `outOutputFunction.result` contains the results of the output function. If the installable function returns a scalar or a column vector, `outOutputFunction.result` is a `N-by-numel(outOutputFunction.time)` matrix with `N` the numer of elements in the output. Otherwise, `outOutputFunction.result` is an `M-by-numel(outOutputFunction.time)` array with `M` the size of the output. 
 -  `outOutputFunction.shape` contains the shape of the output function (`N` or `M`, as defined in the previous bullet point). 
@@ -578,10 +578,10 @@ obj.propagate('restart');
 
 If no specific gauge is specified with `externalFieldGauge`, the gauge is selected following the decision tree:
 
--  Length gauge if `externalField``.electricField` or `electricField` is a function handle, otherwise: 
--  Velocity gauge if `externalField``.potentialVector` or `potentialVector` is a function handle, otherwise: 
--  Length gauge if `externalField``.electricField` or `electricField` is a `griddedInterpolant`, otherwise: 
--  Velocity gauge if `externalField``.potentialVector` or `potentialVector` is a `griddedInterpolant`, otherwise: 
+-  Length gauge if `externalField.electricField` or `electricField` is a function handle, otherwise: 
+-  Velocity gauge if `externalField.potentialVector` or `potentialVector` is a function handle, otherwise: 
+-  Length gauge if `externalField.electricField` or `electricField` is a `griddedInterpolant`, otherwise: 
+-  Velocity gauge if `externalField.potentialVector` or `potentialVector` is a `griddedInterpolant`, otherwise: 
 -  Field free (ignore any input field). 
 
 ### External\-field components used in simulations
@@ -591,7 +591,7 @@ Depending on the types of input, not all provided external\-field may be used in
 -  If both are provided as function handles, then `externalField.electricField` and `externalField.potentialVector` are called whenever the values for the potential vector or electric field are required. Note that the TDSE propagator does not check whether the provided potential vector and electric field are consistent with each other ( $E(t)=-\partial_t A(t)$ ) and providing non\-matching components will likely result in erroneous results. Otherwise, 
 -  If only one of them is provided as a function handle, then both the potential vector and electric field are computed from that same function handle (see below for details on how this is done). Otherwise, 
 -  In the length gauge, if `externalField.electricField` is a `griddedInterpolant` then it is used to compute both the electric field and potential vector, otherwise, `externalField.potentialVector` is used to compute them both. 
--  In the velocity gauge, if `externalField.potentialVector` is a `griddedInterpolant` then it is used to compute both the electric field and potential vector, otherwise, `externalField``.electricField` is used to compute them both. 
+-  In the velocity gauge, if `externalField.potentialVector` is a `griddedInterpolant` then it is used to compute both the electric field and potential vector, otherwise, `externalField.electricField` is used to compute them both. 
 -  If none of the `externalField.electricField` and `externalField.potentialVector` are defined, the TDSE propagation is performed field free irrespective of the choice of `externalFieldGauge` and even if an `externalField.electricFieldDerivative` is defined. 
 
 The choice of ignoring some (interpolated) input fields is made to ensure the self\-consistency of the TDSE dynamics, and associated observables, during the numerical propagation. To force using an interpolated field input, one can encapsulate it into a function handle `@(t) interpolatedField(t)`. 
