@@ -102,7 +102,7 @@ GSS = QMol_SE_eigs;
 GSS.computeGroundState(SE);
 ```
 
-Then, we define the external field \-\- ramped up for 2 laser cycles followed by a constant\-amplitude plateau \-\- and TDSE propagator using the [Forest\-Ruth symplectic split\-operator](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE_SSO_FR) scheme
+Then, we define the external field \-\- ramped up for 2 laser cycles followed by a constant\-amplitude plateau \-\- and TDSE propagator using the [Forest\-Ruth symplectic split\-operator](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE_SSO_4FR) scheme
 
 ```matlab
 % External field
@@ -223,7 +223,7 @@ w       =   convertLaser.wavelength2frequency(800e-9);
 EField  =   @(t) E0*sin(w*t);
 ```
 
-Finally we propagate the TDSE dynamics using the [Forest\-Ruth symplectic split\-operator](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE_SSO_FR) scheme
+Finally we propagate the TDSE dynamics using the [Forest\-Ruth symplectic split\-operator](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE_SSO_4FR) scheme
 
 ```matlab
 % TDSE propagator
@@ -297,7 +297,7 @@ GSS = QMol_SE_eigs;
 GSS.computeGroundState(SE);
 ```
 
-Next, we define the driving potential\-vector field and propagate the TDSE dynamics using the [Forest\-Ruth symplectic split\-operator](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE_SSO_FR) scheme
+Next, we define the driving potential\-vector field and propagate the TDSE dynamics using the [Forest\-Ruth symplectic split\-operator](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE_SSO_4FR) scheme
 
 ```matlab
 % External potential-vector field
