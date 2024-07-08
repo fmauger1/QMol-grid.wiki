@@ -295,7 +295,7 @@ Whether to save the projection of the wave functions onto a specific basis durin
 
 ### `saveWaveFunctionProjectionBasis (sWfcnB)`
 
-Projection basis  `[ [] (default) | matrix basis |` [`QMol_disc_basis`](./QMol_disc_basis.html) `]` 
+Projection basis  `[ [] (default) | matrix basis |` [`QMol_disc_basis`](./QMol_disc_basis) `]` 
 
 -  Empty `saveWaveFunctionProjectionBasis` uses the initial wave functions as the projection basis. 
 -  matrix `saveWaveFunctionProjectionBasis` specifies the projection basis to be used, with the projection vectors specified in each column of the matrix.  
@@ -520,7 +520,7 @@ Initialize a symplectic Strang\-splitting TDSE\-propagator object without alloca
 obj.initialize(SE);
 ```
 
--  `SE` is the [Schrödinger\-equation\-model](./SE.html) handle object, *i.e.*, [`QMol_SE`](./QMol_SE), that describes the Schrödinger\-equation systems to propagate. 
+-  `SE` is the [Schrödinger\-equation\-model](./SE) handle object, *i.e.*, [`QMol_SE`](./QMol_SE), that describes the Schrödinger\-equation systems to propagate. 
 -  For developers: `initialize` also has a specific interface when called from the `propagate` method that initializes the absorbing boundaries (if any) and determines whether the output\-result structures should be initialized too. Overloading classes should avoid redefining `initialize`; If the overloading class needs to perform some initialization (at the beginning of a TDSE propagation or upon restart), overload the `initializeChildren` method instead. 
 
 ## Run\-time documentation
@@ -560,7 +560,7 @@ Propagate the TDSE dynamics starting from a Schrödinger\-equation model object 
 obj.propagate(SE);
 ```
 
--  `SE` is the [Schrödinger\-equation\-model](./SE.html) handle object, *i.e.*, [`QMol_SE`](./QMol_SE), that describes the Schrödinger\-equation systems to propagate. 
+-  `SE` is the [Schrödinger\-equation\-model](./SE) handle object, *i.e.*, [`QMol_SE`](./QMol_SE), that describes the Schrödinger\-equation systems to propagate. 
 -  Neither the TDSE\-propagation `obj` nor the Schrödinger\-equation\-model `SE` objects need be `initialize`d. In all cases both are (re)initialized at the beginning of the TDSE propagation to ensure proper and consistent linkage and setup between them. 
 
 Restart a TDSE propagation.
