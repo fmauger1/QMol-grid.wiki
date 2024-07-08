@@ -186,4 +186,4 @@ QMol_DFT_profiler.showMemoryFootprint(msg,mem,lvl)
 
 The results displayed in this documentation page were generated using version 01.21 of the QMol\-grid package.
 
--  `QMol_DFT_profiler` was intorduced in version 01.10 
+-  `QMol_DFT_profiler` was introduced in version 01.10 
