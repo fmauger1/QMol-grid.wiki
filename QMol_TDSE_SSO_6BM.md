@@ -560,7 +560,7 @@ Propagate the TDSE dynamics starting from a Schrödinger\-equation model object 
 obj.propagate(SE);
 ```
 
--  `SE` is the [Schrödinger\-equation\-model](./SE.html) handle object, *i.e.*, [`QMol_SE`](./QMol_SE), that describes the Schrödinger\-equation systems to propagate. 
+-  `SE` is the [Schrödinger\-equation\-model](./SE) handle object, *i.e.*, [`QMol_SE`](./QMol_SE), that describes the Schrödinger\-equation systems to propagate. 
 -  Neither the TDSE\-propagation `obj` nor the Schrödinger\-equation\-model `SE` objects need be `initialize`d. In all cases both are (re)initialized at the beginning of the TDSE propagation to ensure proper and consistent linkage and setup between them. 
 
 Restart a TDSE propagation.
