@@ -168,8 +168,8 @@ Test if two one\-body density objects describe the same density
 obj1 == obj2
 ```
 
--  For spin\-restricted objects, it is defined as `all(abs(obj1.density-obj2.density``) <= eqTol,'all')` 
--  For spin polarized objects, it is defined as `all(abs(obj1.densityUp-obj2.densityUp``) <= eqTol,'all') && all(abs(obj1.densityDown-obj2.densityDown) <= eqTol,'all')` 
+-  For spin\-restricted objects, it is defined as `all(abs(obj1.density-obj2.density) <= eqTol,'all')` 
+-  For spin polarized objects, it is defined as `all(abs(obj1.densityUp-obj2.densityUp) <= eqTol,'all') && all(abs(obj1.densityDown-obj2.densityDown) <= eqTol,'all')` 
 -  `eqTol = 1e-10` is a tolerance parameter to account for possible roundoff mismatch between two density objects. 
 -  Any mismatch in the size of the two objects density components or spin\-polarized/restricted returns a `false` result. 
 -  If both one\-body density objects have been initialized with a domain\-discretization object. The equality operator also checks that the to density objects have the same domain discretization `obj1.disc == obj2.disc`. 
