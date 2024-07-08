@@ -10,7 +10,7 @@ Gaussian\-shape pseudopotential
 Use `QMol_Va_Gaussian` to describe an atomic center with a Gaussian\-shaped pseudopotential parameterized as
 
 
-$$ V(x)=-V _0 \times \exp \left(-\frac{(x-x _0 )^2 }{2\sigma^2 }\right) .~~~~~~(1) $$ 
+$$ V(x)=-V _0 \ \exp \left(-\frac{(x-x _0 )^2 }{2\sigma^2 }\right) .~~~~~~(1) $$ 
 
 `QMol_Va_Gaussian` is a handle class.
 
