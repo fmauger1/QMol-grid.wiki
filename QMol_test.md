@@ -1,7 +1,3 @@
-_**Warning: This page has not been fully converted yet. Links won't work and (some) equations won't show properly.**_
-
-
-
 # `QMol_test`
 
 Parent class for test\-suite units.
@@ -154,8 +150,8 @@ end
 
 Note that the names for both the new class and its test suite must follow the name convention for the QMol\-grid package:
 
--  For the new class: the name should begin with '`QMol_`' followed by the specific name for the class \-\- in the template above '`className`' to form `QMol_className`. 
--  For its associated test suite: the name should begin with '`QMol_test_`' followed by the same specific name for the class \-\- forming `QMol_test_className` in the template above. 
+-  For the new class: the name should begin with `QMol_` followed by the specific name for the class \-\- in the template above `className` to form `QMol_className`. 
+-  For its associated test suite: the name should begin with `QMol_test_` followed by the same specific name for the class \-\- forming `QMol_test_className` in the template above. 
 # Notes
 -  `QMol_test` was introduced in version 01.00. 
 -  Run\-time documentation features were moved from [`QMol_suite`](./QMol_suite) in version 01.10. 
