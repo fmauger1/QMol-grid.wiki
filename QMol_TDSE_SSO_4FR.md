@@ -1,7 +1,3 @@
-_**Warning: This page has not been fully converted yet. Links won't work and (some) equations won't show properly.**_
-
-
-
 # `QMol_TDSE_SSO_4FR`
 
 Fourth\-order Forest Ruth \[Forest 1990\] symplectic split\-operator scheme for TDSE simulations.
