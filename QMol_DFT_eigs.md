@@ -291,7 +291,7 @@ E =
   -1.978965635739010
 ```
 
-One ore time, the result is not an eigen\-state of the DFT Hamiltonian opetrator:
+One more time, the result is not an eigen\-state of the DFT Hamiltonian operator:
 
 ```matlab
 DFT.showEnergy('orbital');
