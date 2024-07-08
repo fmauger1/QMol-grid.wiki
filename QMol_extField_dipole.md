@@ -181,7 +181,7 @@ EF.getMemoryProfile(true);
 ```
 # Test suite
 
-Run the test suite for the class in normal or [summary mode](./Test_suite.html) respectively with
+Run the test suite for the class in normal or [summary mode](./Test_suite) respectively with
 
 ```matlab
 QMol_test.test('extField_dipole');
@@ -190,7 +190,7 @@ QMol_test.test('-summary','extField_dipole');
 # For developers
 ## Other hidden class properties
 
-For compatibility with time propagators, `QMol_extField_dipole` retains a copy of the domain\-discretization handle provided when the object is `initialize`d. It cannot be edited with the `set` method, nor by any function outisde of the object (except for [`QMol_TDDFT`](./QMol_TDDFT.html) and [`QMol_TDSE`](./QMol_TDSEhtml) classes). Un\-initialized `QMol_extField_dipole` objects, *i.e.*, `isInitialized` `== false` , have hempty `disc.`
+For compatibility with time propagators, `QMol_extField_dipole` retains a copy of the domain\-discretization handle provided when the object is `initialize`d. It cannot be edited with the `set` method, nor by any function outisde of the object (except for [`QMol_TDDFT`](./QMol_TDDFT) and [`QMol_TDSE`](./QMol_TDSE) classes). Un\-initialized `QMol_extField_dipole` objects, *i.e.*, `isInitialized` `== false` , have hempty `disc.`
 
 # Notes
 
