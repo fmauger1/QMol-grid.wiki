@@ -1,6 +1,3 @@
-_**Warning: This page has not been fully converted yet. Links won't work and (some) equations won't show properly.**_
-
-
 # `QMol_TDSE_SSO_2S`
 
 Second\-order Strang splitting (*a.k.a.* Verlet) symplectic split\-operator scheme for TDSE simulations.
