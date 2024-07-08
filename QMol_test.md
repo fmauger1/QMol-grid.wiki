@@ -37,7 +37,7 @@ obj.showSection('Section name');
   * Section name
 ```
 
-Section headers are displayed when [running the test suite in summary mode](./Test_suite.html).
+Section headers are displayed when [running the test suite in summary mode](./Test_suite).
 
 ### `showResult`
 
@@ -47,7 +47,7 @@ Report a successful unit test
 obj.showResult('test name',true);
 ```
 
-If [running the test suite in summary mode](./Test_suite.html) no output is produced; otherwise, this displays the line
+If [running the test suite in summary mode](./Test_suite) no output is produced; otherwise, this displays the line
 
 ```
     > test name                                                       PASS
@@ -62,7 +62,7 @@ Report and unsuccessful unit test
 obj.showResult('test name',false);
 ```
 
-Irrespective of [running the test suite in summary mode](./Test_suite.html) or not, this displays the line 
+Irrespective of [running the test suite in summary mode](./Test_suite) or not, this displays the line 
 
 ```
     > test name                                                      *FAIL
@@ -104,7 +104,7 @@ Ex = DFT_1D_LDA_d_eps_x(funDV,rho);
  $$ \partial_{\rho } \varepsilon_{{\mathrm{X}}} (\rho )=\int_0^{\infty } \frac{2\sin^2 u}{\pi \rho^2 u}\partial_r {\mathcal{V}}_{{\mathrm{e}\mathrm{e}}} \left(\frac{2u}{\pi \rho }\right)~du. $$ 
 # Test suite
 
-For consistency with the rest of the QMol\-grid package, `QMol_test` defines an associated test suite. Run the test suite for the class in normal or [summary mode](./Test_suite.html) respectively with
+For consistency with the rest of the QMol\-grid package, `QMol_test` defines an associated test suite. Run the test suite for the class in normal or [summary mode](./Test_suite) respectively with
 
 ```matlab
 QMol_test.test('test');
@@ -113,7 +113,7 @@ QMol_test.test('-summary','test');
 # For developers
 ### List of unit tests
 
-The available list of unit tests is defined by the `showComponents` method. Internally it is outsourced to the [`QMol_testInfo`](./QMol_testInfo.html) class through its `testList` method; this is where new test units should be added.
+The available list of unit tests is defined by the `showComponents` method. Internally it is outsourced to the [`QMol_testInfo`](./QMol_testInfo) class through its `testList` method; this is where new test units should be added.
 
 ### Creating a test suite for a new class
 
@@ -157,5 +157,5 @@ Note that the names for both the new class and its test suite must follow the na
 -  For the new class: the name should begin with '`QMol_`' followed by the specific name for the class \-\- in the template above '`className`' to form `QMol_className`. 
 -  For its associated test suite: the name should begin with '`QMol_test_`' followed by the same specific name for the class \-\- forming `QMol_test_className` in the template above. 
 # Notes
--  `QMol_test` was intorduced in version 01.00. 
--  Run\-time documentation features were moved from [`QMol_suite`](./QMol_suite.html) in version 01.10. 
+-  `QMol_test` was introduced in version 01.00. 
+-  Run\-time documentation features were moved from [`QMol_suite`](./QMol_suite) in version 01.10. 
