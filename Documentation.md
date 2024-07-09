@@ -8,11 +8,11 @@ The QMol\-grid package provides facilities for run\-time documentation, includin
 
 # Run\-time documentation
 
-Most classes in the QMol\-grid package provide run\-time documentation features providing information about their function as well as the specific values of their parameters (class properties). The specific prototype for acceessing each class' run\-time documentation can vary and we refer to their specific documentation for details. Most often, objects need to have been initialized before the run\-time documentation can be querried.
+Most classes in the QMol\-grid package provide run\-time documentation features providing information about their function as well as the specific values of their parameters (class properties). The specific prototype for accessing each class' run\-time documentation can vary and we refer to their specific documentation for details. Most often, objects need to have been initialized before the run\-time documentation can be queried.
 
 # Component list
 
-DIsplay the list of components in the QMol\-grid package
+Display the list of components in the QMol\-grid package
 
 ```matlab
 QMol_doc.showComponents;
