@@ -1,6 +1,3 @@
-_**Warning: This page has not been fully converted yet. Links won't work and (some) equations won't show properly.**_
-
-
 # `QMol_DFT_Vh_conv`
 
 Hartree potential and functional, computed with an explicit\-convolution scheme, for DFT models.
@@ -172,7 +169,7 @@ V = obj.getPotential([]);
 ```
 
 -  This computes the Hartree potential associated with the Kohn\-Sham orbitals in the parent [DFT model](./DFT). To do so, it first compute the one\-body density $\rho$ associated with the Kohn\-Sham orbitals and their occupation parameters. 
--  The output Kohn\-Sham potential object contains the numerical evaluation of the Hartree potential ${\mathcal{V}}_{{\mathrm{H}}} (x)=\int {\mathcal{V}}_{{\mathrm{e}\mathrm{e}}} (x-x^{\prime } )\rho (x^{\prime } )~dx^{\prime }$. 
+-  The output Kohn\-Sham potential object contains the numerical evaluation of the Hartree potential $`{\mathcal{V}}_{{\mathrm{H}}} (x)=\int {\mathcal{V}}_{{\mathrm{e}\mathrm{e}}} (x-x^{\prime } )\rho (x^{\prime } )~dx^{\prime }`$. 
 -  This creates a new Kohn\-Sham potential object `V` in which the Hartree potential is stored. 
 -  For spin\-restricted models, access the discretization of the Hartree potential with `V.potential`. 
 -  For spin\-restricted models, access the discretization of the Hartree potential with either `V.potentialUp` or `V.potentialDown`. 
@@ -206,7 +203,7 @@ obj.getPotential([],V,true);    % use parent DFT density
 obj.getPotential(rho,V,true);   % supply the density
 ```
 
--  This is formally equivalent to the in\-place addition $\mathcal{V}\gets \mathcal{V}+{\mathcal{V}}_{{\mathrm{H}}}$ . 
+-  This is formally equivalent to the in\-place addition $\mathcal{V}\gets \mathcal{V}+{\mathcal{V}}_{{\mathrm{H}}}$. 
 
 ### `getPotentialDerivative`
 
@@ -218,7 +215,7 @@ DV = obj.getPotentialDerivative(1,[]);
 ```
 
 -  This computes the Hartree potential gradient associated with the Kohn\-Sham orbitals in the parent [DFT model](./DFT). To do so, it first compute the one\-body density $\rho$ associated with the Kohn\-Sham orbitals and their occupation parameters. 
--  The output Kohn\-Sham potential gradient object contains the numerical evaluation of the Hartree potential gradient $\nabla {\mathcal{V}}_{{\mathrm{H}}} (x)=\int {\mathcal{V}}_{{\mathrm{e}\mathrm{e}}} (x-x^{\prime } )\nabla \rho (x^{\prime } )~dx^{\prime }$ . 
+-  The output Kohn\-Sham potential gradient object contains the numerical evaluation of the Hartree potential gradient $`\nabla {\mathcal{V}}_{{\mathrm{H}}} (x)=\int {\mathcal{V}}_{{\mathrm{e}\mathrm{e}}} (x-x^{\prime } )\nabla \rho (x^{\prime } )~dx^{\prime }`$. 
 -  This creates a new Kohn\-Sham potential gradient object `DV` in which the Hartree potential gradient is stored. 
 -  For spin\-restricted models, access the discretization of the Hartree potential gradient with `DV.potentialGradient`. 
 -  For spin\-restricted models, access the discretization of the Hartree potential gradient with either `DV.potentialGradientUp` or `DV.potentialGradientDown`. 
