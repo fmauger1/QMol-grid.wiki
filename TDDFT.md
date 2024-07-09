@@ -50,7 +50,7 @@ For DFT models that use a basis\-set discretization scheme
 -  No basis\-set propagators have been implemented yet 
 ### Symplectic split\-operator propagators
 
-For DFT models discretized on a gid and with local exchange\-correlation potentials (LDA and GGA type).
+For DFT models discretized on a grid and with local exchange\-correlation potentials (LDA and GGA type).
 
 -  [`QMol_TDDFT_SSO_2S`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_SSO_2S) implements the 2nd order Strang splitting (*a.k.a.* Verlet) scheme 
 -  [`QMol_TDDFT_SSO_4BM`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_SSO_4BM) implements the 4th order Blanes and Moan optimized scheme 
@@ -65,7 +65,7 @@ All TDDFT propagators in the QMol\-Grid package take a spin\-polarized or \-rest
 
 
 -  **Dipole, dipole velocity, and dipole acceleration:** Each can individually be enabled and define its own sampling time and may provide the signal contribution from individual Kohn\-Sham orbitals in addition to the total result. The dipole velocity and acceleration are self\-consistently computed using analytical formula (*i.e.*, not from taking the time derivative of the dipole). 
--  **DFT and Kohn\-Sham orbital energies:** Tracking the DFT energy can be used a a proxy for evaluating the accuracy of the numerical simulations (since the energy should be conserved). In addition to the total total energy, activating the DFT\-energy feature keeps track of the variations in the kinetic, external, Hartree, exchange\-correlation, external\-field, and autonomization \[Mauger 2024\] components. The instantaneous Kohn\-Sham orbital energy is defined as $`\left\langle \phi (t)\left|{\hat{\mathcal{H}} } _{{\mathrm{DFT}}} [\lbrace \phi _k \rbrace_k ;t]\right|\phi (t)\right\rangle`$ . Both the DFT and orbital energyes are directly computed from the DFT\-object `getEnergy` method \-\- see the corresponding [documentation page](https://github.com/fmauger1/QMol-grid/wiki/DFT) for details. 
+-  **DFT and Kohn\-Sham orbital energies:** Tracking the DFT energy can be used a a proxy for evaluating the accuracy of the numerical simulations (since the energy should be conserved). In addition to the total total energy, activating the DFT\-energy feature keeps track of the variations in the kinetic, external, Hartree, exchange\-correlation, external\-field, and autonomization \[Mauger 2024\] components. The instantaneous Kohn\-Sham orbital energy is defined as $`\left\langle \phi (t)\left|{\hat{\mathcal{H}} } _{{\mathrm{DFT}}} [\lbrace \phi _k \rbrace_k ;t]\right|\phi (t)\right\rangle`$ . Both the DFT and orbital energies are directly computed from the DFT\-object `getEnergy` method \-\- see the corresponding [documentation page](https://github.com/fmauger1/QMol-grid/wiki/DFT) for details. 
 -  **Ionization signal:** Keep track of how much density is absorbed on the boundaries, optionally resolved by individual Kohn\-Sham orbital channels. 
 -  **Kohn\-Sham orbitals, projection of the orbitals, and one\-body density:** Each can individually be enabled and define its own sampling time. Saving the Kohn\-Sham orbitals or one\-body density is generally discouraged as they generally lead to very large memory requirements; saving the DFT object into separate MATLAB files or using the installable output functions are recommended, where possible \-\- see below. Alternatively, saving the projection of the Kohn\-Sham orbitals onto a specific basis generally uses less memory, at the cost of possibly losing some details of the orbitals and the time to compute the projections. 
 
@@ -75,7 +75,7 @@ Additionally, one can
 
 -  **Add the external\-field information** to each of the requested output results structures. 
 -  **Save the intermediate\-time DF\-model object** into a separate MATLAB file. This is the best option if the intermediate Kohn\-Sham orbitals are required for post\-processing. 
--  **Save the results of installable output functions:** Installable output functions enable on\-the\-fly custom analysis and saving of the TDDFT dynamics. Two types of output functions are supported (i) a function of the one\-body density, where a density object is passed to the function at the requested output times, and (ii) a function of the Kohn\-Sham orbitals, where a copy of the orbital object is passed to the function at the querried times. Each output function can be individually enabled and defined its own sampling time. Enabled output functions must each return a scalar, vector, or array of arbitrary size and shape but must be consistent throughout the propagation (each output function can return an output with a different size or shape). The output results from each function are appended in an array with one extra dimension compared to the output and the last index label the output time. 
+-  **Save the results of installable output functions:** Installable output functions enable on\-the\-fly custom analysis and saving of the TDDFT dynamics. Two types of output functions are supported (i) a function of the one\-body density, where a density object is passed to the function at the requested output times, and (ii) a function of the Kohn\-Sham orbitals, where a copy of the orbital object is passed to the function at the queried times. Each output function can be individually enabled and defined its own sampling time. Enabled output functions must each return a scalar, vector, or array of arbitrary size and shape but must be consistent throughout the propagation (each output function can return an output with a different size or shape). The output results from each function are appended in an array with one extra dimension compared to the output and the last index label the output time. 
 -  **Generate a restart file** from which the propagation can be restarted in case it gets stopped before the end of the propagation. 
 
 All output can individually be enabled and define their own sampling times, which need not be uniformly distributed in time. The respective results are stored in output structure properties in the TDDFT\-propagator object; each of these structures keep a record of the precise time at which the results have been sampled (as these may be slightly different from the requested input \-\- see the respective propagator documentation pages for details).
@@ -147,7 +147,7 @@ TDDFT   =   QMol_TDDFT_SSO_4FR(                                          ...
 TDDFT.propagate(DFT);
 ```
 
-FInally, we plot the HHG spectra computed from the dipole, dipole\-velocity, and dipole\-acceleration signals, and the contributions from the various Kohn\-Sham orbitals
+Finally, we plot the HHG spectra computed from the dipole, dipole\-velocity, and dipole\-acceleration signals, and the contributions from the various Kohn\-Sham orbitals
 
 ```matlab
 % Spectral analysis
