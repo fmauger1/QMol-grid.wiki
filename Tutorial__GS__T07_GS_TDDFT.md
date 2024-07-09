@@ -1,7 +1,7 @@
 
 # Tutorial 6: Time\-dependent density\-functional theory
 
-This tutorial walks through the process of setting up and simulating time\-dependent density\-functional theory (TDDFT) dynamics in an open\-shell one\-dimentional molecular model with 3 atomic centers and 5 active electrons.
+This tutorial walks through the process of setting up and simulating time\-dependent density\-functional theory (TDDFT) dynamics in an open\-shell one\-dimensional molecular model with 3 atomic centers and 5 active electrons.
 
 <a name="beginToc"></a>
 
@@ -270,7 +270,7 @@ At the end of the simulation, the `DFT` object has been updated to contain the K
 
 ## Plotting the result
 
-To conclude this tutorial, we briefly illustrate how to recover calculated observables out of the TDDFT object. Each set of observable is stored in a separate structure property in the `TDDFT` object, which containts (i) the exact time vector at which the quantity has been saved and (ii) the observable itself. In our case, the structure of interest is `TDDFT.outDensity` with the up\- and down\-spin densities respectively stored in the fields `totalUp` and `totalDown`. The densities are matrices with columns corresponding to the successive saved times.
+To conclude this tutorial, we briefly illustrate how to recover calculated observables out of the TDDFT object. Each set of observable is stored in a separate structure property in the `TDDFT` object, which contains (i) the exact time vector at which the quantity has been saved and (ii) the observable itself. In our case, the structure of interest is `TDDFT.outDensity` with the up\- and down\-spin densities respectively stored in the fields `totalUp` and `totalDown`. The densities are matrices with columns corresponding to the successive saved times.
 
 
 To plot the spin density, defined as the difference between the up\- and down\-spin one\-body densities, we use
