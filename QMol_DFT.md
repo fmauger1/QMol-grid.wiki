@@ -16,7 +16,7 @@ The `QMol_DFT` class defines the following public get\-access properties; each c
 
 ### `discretization (disc)`
 
-[Domain discretization](./Discretization.html) object `[ handle object (default []) ]`
+[Domain discretization](./Discretization) object `[ handle object (default []) ]`
 
 ### `occupation (occ)`
 
@@ -86,7 +86,7 @@ Kohn\-Sham potential placeholder `[ density handle object (default []) ]`
 
 Kohn\-Sham potential gradient placeholder `[ density handle object (default []) ]`
 
--  Like for the density, use this placeholder when a local computation of the Kohn\-Sham potentia gradient is required in some computation. 
+-  Like for the density, use this placeholder when a local computation of the Kohn\-Sham potential gradient is required in some computation. 
 -  `DVks` is up for grab by any class in the QMol\-grid package (`Access=?QMol_suite`). One should not assume that it retains meaningful values outside of a given method where it is used. 
 ## Constant properties
 ### `isSpinPol`
@@ -170,7 +170,7 @@ obj.initialize(1);
 To perform the initialization and display the status of the object initialization, without the QMol\-grid package header and footer, 
 
 ```matlab
-obj.initialize(2);  % 2 or any interger larger than 1
+obj.initialize(2);  % 2 or any integer larger than 1
 ```
 ## Run\-time documentation
 ### `getMemoryProfile`
@@ -195,7 +195,7 @@ mem = obj.getMemoryProfile(true);
 
 ### `showDocumentation`
 
-Display the run\-time documentation for the specific configuration of a `QMol_DFT` object, wich must have been `initialize`d beforehand
+Display the run\-time documentation for the specific configuration of a `QMol_DFT` object, which must have been `initialize`d beforehand
 
 ```matlab
 obj.showDocumentation;
@@ -204,7 +204,7 @@ obj.showDocumentation;
 The run\-time documentation performs the following steps
 
 -  Display the QMol\-grid package header (showing the kernel, external component versions) 
--  Call the DFT\-model implementation\-specific run\-time documentation with the propety `showDoc`. 
+-  Call the DFT\-model implementation\-specific run\-time documentation with the property `showDoc`. 
 -  Display the `discretization` (domain discretization) object run\-time documentation 
 -  Display the `HartreePotential` (Hartree functional and potential) object run\-time documentation 
 -  Display the `externalPotential` (external functional and potential) object run\-time documentation 
@@ -234,7 +234,7 @@ obj.getDensity(rho);
 ```
 ### `setPotentialKernel`
 
-Trigger the initialization of the kernels of implicit echange\-correlation potentials/functionals
+Trigger the initialization of the kernels of implicit exchange\-correlation potentials/functionals
 
 ```matlab
 obj.setPotentialKernel;
@@ -309,7 +309,7 @@ Compute the DFT\-component energies with either
 [Etot,Ekin,Eext,Eh,Exc] = obj.getEnergy('DFT');
 ```
 
--  `Etot` is the total (sum of the following components) energy; For spin\-rstricted models `Ekin` is the total kinetic energy and for spin\-polarized ones `Ekin = [Eup, Edown]` is the kinetic energy in the up\- and down\-spin channels, respectively; `Eext` is the external energy; `Eh` is the Hartree energy; `Exc` is the exchange\-correlation energy (summed over all exchange\-correlation functionals). 
+-  `Etot` is the total (sum of the following components) energy; For spin\-restricted models `Ekin` is the total kinetic energy and for spin\-polarized ones `Ekin = [Eup, Edown]` is the kinetic energy in the up\- and down\-spin channels, respectively; `Eext` is the external energy; `Eh` is the Hartree energy; `Exc` is the exchange\-correlation energy (summed over all exchange\-correlation functionals). 
 -  Uses the one\-body density associated with the Kohn\-Sham orbitals and occupation parameters (this forces first the computation of the one\-body density) 
 
 Compute the Kohn\-Sham orbital energies and error
@@ -399,21 +399,21 @@ end
 end
 ```
 
--  If no reference is cited, return `ref = {}` otherwise `ref = {'ref 1','ref 2',___}`, where each of the `ref` corresponds to the bibliographic code for the reference (generally of the form `'name_of_first_author publication_year'`) and is case insensitive \-\- see the [documentation page](./Documentation.html) for a list of citable references. 
+-  If no reference is cited, return `ref = {}` otherwise `ref = {'ref 1','ref 2',___}`, where each of the `ref` corresponds to the bibliographic code for the reference (generally of the form `'name_of_first_author publication_year'`) and is case insensitive \-\- see the [documentation page](./Documentation) for a list of citable references. 
 -  Note that only implementation\-specific properties should be covered here. All properties common to all DFT models (e.g., electronic structure) are handled in the parent `QMol_DFT` class run\-time documentation. 
 # Test suite
 
-For consistency with the rest of the QMol\-grid package, `QMol_DFT` defines an associated test suite. Run the test suite for the class in normal or [summary mode](./Test_suite.html) respectively with
+For consistency with the rest of the QMol\-grid package, `QMol_DFT` defines an associated test suite. Run the test suite for the class in normal or [summary mode](./Test_suite) respectively with
 
 ```matlab
 QMol_test.test('DFT');
 QMol_test.test('-summary','DFT');
 ```
 
-See [`QMol_test`](./QMol_test.html) for details regarding how to create a test suite for new classes.
+See [`QMol_test`](./QMol_test) for details regarding how to create a test suite for new classes.
 
 # Notes
--  `QMol_DFT` was intorduced in version 01.00. 
--  Version 01.10 moved handling of the one\-body density spatial derivatives to [`QMol_DFT_density`](./QMol_DFT_density.html) 
--  Version 01.10 introduced a separate class for the Kohn\-Sham potential gradient [`QMol_DFT_Vks_grad`](./QMol_DFT_Vks_grad.html) 
+-  `QMol_DFT` was introduced in version 01.00. 
+-  Version 01.10 moved handling of the one\-body density spatial derivatives to [`QMol_DFT_density`](./QMol_DFT_density) 
+-  Version 01.10 introduced a separate class for the Kohn\-Sham potential gradient [`QMol_DFT_Vks_grad`](./QMol_DFT_Vks_grad) 
 -  `getMemoryProfile` was introduced in version 01.10 
