@@ -37,7 +37,7 @@ F = fourierTool.fftGrid(T)
 ```
 
 -  The input `T` is assumed to be a Cartesian\-grid vector (all\-increasing, equally spaced components). 
--  The output `F` is the frequency\-grid discretization of Fourier\-fransformed signals sampled over `T` and computed with the MATLAB function `fft`. 
+-  The output `F` is the frequency\-grid discretization of Fourier\-transformed signals sampled over `T` and computed with the MATLAB function `fft`. 
 -  The output `F` is a row vector with the same number of elements and in the input `T`. 
 
 Optionally, specify the number of points to include in the frequency grid as a second argument
@@ -83,7 +83,7 @@ Y = fft(X,dt,n)
 
 -  See MATLAB's native fast\-Fourier\-transform documentation: `Y = fft(X,dt,n)` 
 
-Specify the dimension along wich to perform the Fourier transform
+Specify the dimension along which to perform the Fourier transform
 
 ```matlab
 Y = fft(X,dt,n,dim)
@@ -110,7 +110,7 @@ Y = ifft(X,dt,n)
 
 -  See MATLAB's native inverse\-fast\-Fourier\-transform documentation: `Y = ifft(X,dt,n)` 
 
-Specify the dimension along wich to perform the inverse Fourier transform
+Specify the dimension along which to perform the inverse Fourier transform
 
 ```matlab
 Y = ifft(X,dt,n,dim)
