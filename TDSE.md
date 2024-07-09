@@ -46,7 +46,7 @@ For Schrödinger\-equation models that use a basis\-set discretization scheme
 -  No basis\-set propagators have been implemented yet 
 ### Symplectic split\-operator propagators
 
-For Schrödinger\-equation models discretized on a gid
+For Schrödinger\-equation models discretized on a grid
 
 -  [`QMol_TDSE_SSO_2S`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE_SSO_2S) implements the 2nd order Strang splitting (*a.k.a.* Verlet) scheme 
 -  [`QMol_TDSE_SSO_4BM`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE_SSO_4BM) implements the 4th order Blanes and Moan optimized scheme 
@@ -61,7 +61,7 @@ All TDSE propagators in the QMol\-Grid package take a [Schrödinger-equation mod
 
 
 -  **Dipole, dipole velocity, and dipole acceleration:** Each can individually be enabled and define its own sampling time and provide the signal contribution from (selected) individual wave functions. The dipole velocity and acceleration are self\-consistently computed using analytical formula (*i.e.*, not from taking the time derivative of the dipole). 
--  **Schrödinger-equation and wave function energies:** Tracking the Schrödinger\-equation energy can be used as a proxy for evaluating the accuracy of the numerical simulations (since the energy should be conserved). In addition to the total energy, activating the Schrödinger\-equation\-energy feature keeps track of the variations in the kinetic, potential, and autonomization \[Mauger 2024\] components. The instantantous wave function energy is defined as $`\left\langle \psi (t)\left|\hat{\mathcal{H}} \right|\psi (t)\right\rangle`$ . Both the Schrödinger\-equation and wave\-function energies are directly computed from the Schrödinger\-equation\-object getEnergy method \-\- see the corresponding [documentation page](https://github.com/fmauger1/QMol-grid/wiki/SE) for details. 
+-  **Schrödinger-equation and wave function energies:** Tracking the Schrödinger\-equation energy can be used as a proxy for evaluating the accuracy of the numerical simulations (since the energy should be conserved). In addition to the total energy, activating the Schrödinger\-equation\-energy feature keeps track of the variations in the kinetic, potential, and autonomization \[Mauger 2024\] components. The instantaneous wave function energy is defined as $`\left\langle \psi (t)\left|\hat{\mathcal{H}} \right|\psi (t)\right\rangle`$ . Both the Schrödinger\-equation and wave\-function energies are directly computed from the Schrödinger\-equation\-object getEnergy method \-\- see the corresponding [documentation page](https://github.com/fmauger1/QMol-grid/wiki/SE) for details. 
 -  **Ionization signal:** Keep track of how much density is absorbed on the boundaries in each of the wave\-function channels. 
 -  **Wave functions and projection of the wave functions:** Each can individually be enabled and define its own sampling time. Saving the wave functions is generally discouraged as they generally lead to very large memory requirements; saving the Schrödinger\-equation object into separate MATLAB files or using the installable output functions are recommended, where possible \-\- see below. Alternatively, saving the projection of the wave functions onto a specific basis generally has more tractable memory requirements, to the cost of possibly losing some details of the wave functions and the time to compute the projections. 
 
