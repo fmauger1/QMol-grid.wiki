@@ -7,10 +7,10 @@ Hartree potential and functional, computed with an explicit\-convolution scheme,
 
 # Description
 
-Use `QMol_DFT_Vh_conv` to describe the Hartree potential and Hartree\-energy functional in [DFT models](./DFT.html). To ensure the proper description of the Hartree potential and energy, `QMol_DFT_Vh_conv` uses an explicit convolution scheme over an extended domain, twice as large as that of the DFT's [domain discretization](./QMol_disc.html).
+Use `QMol_DFT_Vh_conv` to describe the Hartree potential and Hartree\-energy functional in [DFT models](./DFT). To ensure the proper description of the Hartree potential and energy, `QMol_DFT_Vh_conv` uses an explicit convolution scheme over an extended domain, twice as large as that of the DFT's [domain discretization](./QMol_disc).
 
 
-The computation of the Hartree potential or energy is computationally expensive. The use of an explicit convolution scheme is virtually always slower than the fast\-Fourier\-tramsform alternative of [`QMol_DFT_Vh_fft`](./QMol_DFT_Vh_fft.html) but does not require any tuning of the extended domain.
+The computation of the Hartree potential or energy is computationally expensive. The use of an explicit convolution scheme is virtually always slower than the fast\-Fourier\-transform alternative of [`QMol_DFT_Vh_fft`](./QMol_DFT_Vh_fft) but does not require any tuning of the extended domain.
 
 
 `QMol_DFT_Vh_conv` supports average\-density self\-interaction correction (ADSIC) \[Legrand 2002\].
@@ -25,7 +25,7 @@ The `QMol_DFT_Vh_conv` class defines the following public get\-access properties
 Electron\-electron interaction potential `[ function handle (default @(x) 1./sqrt(x.^2+2) ) ]`
 
 -  The signature for the (effective) electron\-electron interaction potential should be `V = funV(x)`,  where the output `V` has the same shape as the input vector `x` and contains element\-wise values of the potential at the query points `x`. 
--  Because the computation of the Hartree potential and energy is performed over an (internally handled) extended domain, a user\-defined discretization of the electron\-elctron interaction potential is not supported (only function handle). 
+-  Because the computation of the Hartree potential and energy is performed over an (internally handled) extended domain, a user\-defined discretization of the electron\-electron interaction potential is not supported (only function handle). 
 ## Other properties
 
 These properties cannot be edited with the `set` method.
@@ -97,7 +97,7 @@ Initialize a `QMol_DFT_Vh_conv` object and set the `isInitialized` flag to `true
 obj.initialize(DFT);
 ```
 
--  `DFT` is the [DFT\-model](./DFT.html) handle object, *i.e.*, [`QMol_DFT_spinPol`](./QMol_DFT_spinPol.html) or [`QMol_DFT_spinRes`](./QMol_DFT_spinRes.html), to which the Hartree potential is attached. 
+-  `DFT` is the [DFT\-model](./DFT) handle object, *i.e.*, [`QMol_DFT_spinPol`](./QMol_DFT_spinPol) or [`QMol_DFT_spinRes`](./QMol_DFT_spinRes), to which the Hartree potential is attached. 
 -  To avoid any mismatch in internal properties, `initialize` first `reset` the object before performing the initialization. 
 
 Initialize a `QMol_DFT_Vh_conv` object for a specific flavor of self\-interaction correction (SIC) and set the `isInitialized` flag to `true`.
@@ -149,10 +149,10 @@ Get the Hartree\-functional energy for the parent DFT object.
 E = obj.getEnergy;
 ```
 
--  This computes the Hartree energy associated with the Kohn\-Sham orbitals in the parent [DFT model](./DFT.html). To do so, it first compute the one\-body density associated with the Kohn\-Sham orbitals and their occupation parameters. 
--  The output scalar `E` contains the numerical evaluation of the Hartree energy $E=\frac{1}{2}\int \int \rho (x){\mathcal{V}}_{{\mathrm{e}\mathrm{e}}} (x-x^{\prime } )\rho (x^{\prime } )~dxdx^{\prime }$ , where ${\mathcal{V}}_{{\mathrm{e}\mathrm{e}}}$ is the electron\-electron interaction potential and the one\-body density $\rho$ is computed from the parent [DFT\-model](./DFT.html)'s Kohn\-Sham orbitals. 
--  When ADSIC is enabled, the Hartree energy is scaled by $(N-1)/N$ , where $N$ is the total number of electrons. By definition $N=\int \rho (x)~dx$ but, for efficacy purposes, its value is retrieved from the parent [DFT model](./DFT.html)'s orbital occupation coefficients. 
--  This is equivalent to, but more efficient than, `obj.getEnergy(DFT.getDensity)` with DFT being the same [DFT\-model](./DFT.html) handle object used to `initialize` the external\-potential object. 
+-  This computes the Hartree energy associated with the Kohn\-Sham orbitals in the parent [DFT model](./DFT). To do so, it first compute the one\-body density associated with the Kohn\-Sham orbitals and their occupation parameters. 
+-  The output scalar `E` contains the numerical evaluation of the Hartree energy $`E=\frac{1}{2}\int \int \rho (x){\mathcal{V}}_{{\mathrm{e}\mathrm{e}}} (x-x^{\prime } )\rho (x^{\prime } )~dxdx^{\prime }`$ , where $`{\mathcal{V}}_{{\mathrm{e}\mathrm{e}}}`$ is the electron\-electron interaction potential and the one\-body density $\rho$ is computed from the parent [DFT\-model](./DFT)'s Kohn\-Sham orbitals. 
+-  When ADSIC is enabled, the Hartree energy is scaled by $`(N-1)/N`$ , where $`N`$ is the total number of electrons. By definition $`N=\int \rho (x)~dx`$ but, for efficacy purposes, its value is retrieved from the parent [DFT model](./DFT)'s orbital occupation coefficients. 
+-  This is equivalent to, but more efficient than, `obj.getEnergy(DFT.getDensity)` with DFT being the same [DFT\-model](./DFT) handle object used to `initialize` the external\-potential object. 
 
 Get the Hartree\-functional energy for a specific one\-body density.
 
@@ -160,8 +160,8 @@ Get the Hartree\-functional energy for a specific one\-body density.
 E = obj.getEnergy(rho);
 ```
 
--  Same as above but with using the input [one\-body\-density object](./QMol_DFT_density.html) `rho` in the numerical computation of the energy. 
--  `rho` should be a `QMol_DFT_density` object defined over the same [domain discretization](./QMol_disc.html) as the parent [DFT model](./DFT.html). 
+-  Same as above but with using the input [one\-body\-density object](./QMol_DFT_density) `rho` in the numerical computation of the energy. 
+-  `rho` should be a `QMol_DFT_density` object defined over the same [domain discretization](./QMol_disc) as the parent [DFT model](./DFT). 
 ### `getPotential`
 
 Get the Hartree potential for the parent DFT object with either
@@ -171,8 +171,8 @@ V = obj.getPotential;
 V = obj.getPotential([]);
 ```
 
--  This computes the Hartree potential associated with the Kohn\-Sham orbitals in the parent [DFT model](./DFT.html). To do so, it first compute the one\-body density $\rho$ associated with the Kohn\-Sham orbitals and their occupation parameters. 
--  The output Kohn\-Sham potential object contains the numerical evaluation of the Hartree potential ${\mathcal{V}}_{{\mathrm{H}}} (x)=\int {\mathcal{V}}_{{\mathrm{e}\mathrm{e}}} (x-x^{\prime } )\rho (x^{\prime } )~dx^{\prime }$ . 
+-  This computes the Hartree potential associated with the Kohn\-Sham orbitals in the parent [DFT model](./DFT). To do so, it first compute the one\-body density $\rho$ associated with the Kohn\-Sham orbitals and their occupation parameters. 
+-  The output Kohn\-Sham potential object contains the numerical evaluation of the Hartree potential ${\mathcal{V}}_{{\mathrm{H}}} (x)=\int {\mathcal{V}}_{{\mathrm{e}\mathrm{e}}} (x-x^{\prime } )\rho (x^{\prime } )~dx^{\prime }$. 
 -  This creates a new Kohn\-Sham potential object `V` in which the Hartree potential is stored. 
 -  For spin\-restricted models, access the discretization of the Hartree potential with `V.potential`. 
 -  For spin\-restricted models, access the discretization of the Hartree potential with either `V.potentialUp` or `V.potentialDown`. 
@@ -184,8 +184,8 @@ Get the Hartree potential for a specific one\-body density.
 V = obj.getPotential(rho);
 ```
 
--  Same as above but with using the input [one\-body\-density object](./QMol_DFT_density.html) `rho` in the numerical computation of the potential. 
--  `rho` should be a `QMol_DFT_density` object defined over the same [domain discretization](./QMol_disc.html) as the parent [DFT model](./DFT.html). 
+-  Same as above but with using the input [one\-body\-density object](./QMol_DFT_density) `rho` in the numerical computation of the potential. 
+-  `rho` should be a `QMol_DFT_density` object defined over the same [domain discretization](./QMol_disc) as the parent [DFT model](./DFT). 
 
 Overwrite the Hartree potential in an existing Kohn\-Sham potential object with any of
 
@@ -217,7 +217,7 @@ DV = obj.getPotentialDerivative(1);
 DV = obj.getPotentialDerivative(1,[]);
 ```
 
--  This computes the Hartree potential gradient associated with the Kohn\-Sham orbitals in the parent [DFT model](./DFT.html). To do so, it first compute the one\-body density $\rho$ associated with the Kohn\-Sham orbitals and their occupation parameters. 
+-  This computes the Hartree potential gradient associated with the Kohn\-Sham orbitals in the parent [DFT model](./DFT). To do so, it first compute the one\-body density $\rho$ associated with the Kohn\-Sham orbitals and their occupation parameters. 
 -  The output Kohn\-Sham potential gradient object contains the numerical evaluation of the Hartree potential gradient $\nabla {\mathcal{V}}_{{\mathrm{H}}} (x)=\int {\mathcal{V}}_{{\mathrm{e}\mathrm{e}}} (x-x^{\prime } )\nabla \rho (x^{\prime } )~dx^{\prime }$ . 
 -  This creates a new Kohn\-Sham potential gradient object `DV` in which the Hartree potential gradient is stored. 
 -  For spin\-restricted models, access the discretization of the Hartree potential gradient with `DV.potentialGradient`. 
@@ -231,8 +231,8 @@ Get the Hartree potential for a specific one\-body density.
 V = obj.getPotentialDerivative(1,rho);
 ```
 
--  Same as above but with using the input [one\-body\-density object](./QMol_DFT_density.html) `rho` in the numerical computation of the potential gradient. 
--  `rho` should be a `QMol_DFT_density` object defined over the same [domain discretization](./QMol_disc.html) as the parent [DFT model](./DFT.html). 
+-  Same as above but with using the input [one\-body\-density object](./QMol_DFT_density) `rho` in the numerical computation of the potential gradient. 
+-  `rho` should be a `QMol_DFT_density` object defined over the same [domain discretization](./QMol_disc) as the parent [DFT model](./DFT). 
 
 Overwrite the Hartree potential gradient in an existing Kohn\-Sham potential gradient object with any of
 
@@ -268,7 +268,7 @@ Create a Hartree potential object with default parameters.
 V_H = QMol_DFT_Vh_conv;
 ```
 
-Create a minimal [`DFT`\-model](./DFT.html) object required to `initialize` the Hartree potential class and display the run\-time documentation.
+Create a minimal [`DFT`\-model](./DFT) object required to `initialize` the Hartree potential class and display the run\-time documentation.
 
 ```matlab
 DFT = QMol_DFT_spinRes('discretization',disc);
@@ -323,7 +323,7 @@ legend show
 
 # Test suite
 
-Run the test suite for the class in normal or [summary mode](./Test_suite.html) respectively with
+Run the test suite for the class in normal or [summary mode](./Test_suite) respectively with
 
 ```matlab
 QMol_test.test('DFT_Vh_conv');
@@ -337,11 +337,11 @@ QMol_test.test('-summary','DFT_Vh_conv');
 
 ### `DFT`
 
-DFT\-model object  `[ [] (default) |` [`QMol_DFT_spinPol`](./QMol_DFT_spinPol.html) `handle object |` [`QMol_DFT_spinRes`](./QMol_DFT_spinRes.html) `handle object ]` 
+DFT\-model object  `[ [] (default) |` [`QMol_DFT_spinPol`](./QMol_DFT_spinPol) `handle object |` [`QMol_DFT_spinRes`](./QMol_DFT_spinRes) `handle object ]` 
 
--  This is a copy of the [DFT\-model](./DFT.html) handle object passed to `initialize`.  
--  Un\-initialized `QMol_DFT_Vh_conv` objects, *i.e.*, `isInitialized` `== false` , have empty `DFT.` 
--  For practical reasons, `DFT` is editable by [`QMol_DFT`](./QMol_DFT.html) classes. 
+-  This is a copy of the [DFT\-model](./DFT) handle object passed to `initialize`.  
+-  Un\-initialized `QMol_DFT_Vh_conv` objects, *i.e.*, `isInitialized == false` , have empty `DFT.` 
+-  For practical reasons, `DFT` is editable by [`QMol_DFT`](./QMol_DFT) classes. 
 ### `V`
 
 Discretization of the electron\-electron interaction potential over the extended domain `[ [] (default) | vector ]`
