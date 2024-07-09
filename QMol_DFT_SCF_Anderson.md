@@ -128,7 +128,7 @@ ref = obj.showDocumentation;
 ```
 
 -  The output `ref` is a cell vector containing the list of references to be included in the bibliography. 
-## SCF comptation
+## SCF computation
 ### `solveSCF`
 
 Compute the solution of the SCF problem of Eq. (1) with 
