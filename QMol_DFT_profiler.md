@@ -41,7 +41,7 @@ QMol_DFT_profiler(QM,'time');
 -  *DFT component case:* If `QM` is an external, Hartree, or exchange\-correlation functional object, it must be initialized (with a DFT component \-\- see the respective documentation pages for details). The execution\-time profiling initialized the parent DFT component (`QM.DFT.initialize`). 
 -  *TDDFT propagator case:* no execution time profiling is available for TDDFT propagators. Run an actual TDDFT propagation (over a short time interval) to get an estimate. 
 
-The execution\-time profiling is performed by running each listed operation a certain number of times and retunrs the average elapsed time to do so. The default number of iterations is defined internally based on the dimension of the model. Overwrite this default values and specify the number of iterations `nbIter` with
+The execution\-time profiling is performed by running each listed operation a certain number of times and returns the average elapsed time to do so. The default number of iterations is defined internally based on the dimension of the model. Overwrite this default values and specify the number of iterations `nbIter` with
 
 ```matlab
 QMol_DFT_profiler(QM,'all',nbIter);     % Both memory and time profiling
