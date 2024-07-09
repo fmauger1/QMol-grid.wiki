@@ -376,14 +376,14 @@ QMol_test.test('-summary','DFT_Vc_LDA_soft');
 # For developers
 ## Other hidden class properties
 
-`QMol_DFT_Vc_LDA_soft` defines a handful of additional transient/constant and hidden properties to facilitate and speed up computations. These properties cannot be edited by any function outisde of the object (`SetAccess=private` attribute).
+`QMol_DFT_Vc_LDA_soft` defines a handful of additional transient/constant and hidden properties to facilitate and speed up computations. These properties cannot be edited by any function outside of the object (`SetAccess=private` attribute).
 
 ### `DFT`
 
 DFT\-model object  `[ [] (default) |` [`QMol_DFT_spinPol`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_spinPol) `handle object |` [`QMol_DFT_spinRes`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_spinRes) `handle object ]` 
 
 -  This is a copy of the [DFT\-model](https://github.com/fmauger1/QMol-grid/wiki/DFT) handle object passed to `initialize`.  
--  Un\-initialized `QMol_DFT_Vc_LDA_soft` objects, *i.e.*, `isInitialized` `== false` , have hempty `DFT.` 
+-  Un\-initialized `QMol_DFT_Vc_LDA_soft` objects, *i.e.*, `isInitialized == false` , have empty `DFT.` 
 -  For practical reasons, `DFT` is editable by [`QMol_DFT`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT) classes. 
 ### `SIC`
 
