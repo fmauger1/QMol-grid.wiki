@@ -180,7 +180,7 @@ QMol_test.test('-summary','DFT_orbital');
 ```
 # For developers
 
-`QMol_DFT_orbital` implements a streamlined version of the `clear` all method, since it might be called frequently in [DFT](https://github.com/fmauger1/QMol-grid/wiki/DFT) and [TDDFT](https://github.com/fmauger1/QMol-grid/wiki/TDDFT) computations. If adding properties to the class, the streamlined `clear` all must be updated accirdingly.
+`QMol_DFT_orbital` implements a streamlined version of the `clear` all method, since it might be called frequently in [DFT](https://github.com/fmauger1/QMol-grid/wiki/DFT) and [TDDFT](https://github.com/fmauger1/QMol-grid/wiki/TDDFT) computations. If adding properties to the class, the streamlined `clear` all must be updated accordingly.
 
 
 After initialization, the domain discretization is stored in the transient property `disc`. The current version of `QMol_DFT_orbital` does not use this property; it is implemented for support in future development of the QMol\-grid package. Like for [`QMol_DFT_density`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_density), future versions might remove the transient nature of `disc`.
