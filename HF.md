@@ -98,7 +98,7 @@ Note that the run\-time documentation specifies a spin\-polarized DFT model with
 
 # Ground\-state computation
 
-The DFT ground\-state Anderson scheme implemented in the QMol\-grid package is ill\-equiped for converging systems with implicit exchange functionals like Hartree\-Fock. Thus, ground\-state HF computations can thus be tedious to converge and brute\-force calculations from scratch will often fail. Some strategies to compute ground\-state HF include:
+The DFT ground\-state Anderson scheme implemented in the QMol\-grid package is ill\-equipped for converging systems with implicit exchange functionals like Hartree\-Fock. Thus, ground\-state HF computations can thus be tedious to converge and brute\-force calculations from scratch will often fail. Some strategies to compute ground\-state HF include:
 
 -  Reduce the `mixing` coefficient in the `QMol_DFT_SCF_Anderson` solver, 
 -  Start the ground\-state HF computation from another (converged) ground state using an approximate exchange functional like LDA, and 
