@@ -165,7 +165,7 @@ mem = obj.getMemoryProfile(false);
 ```
 
 -  The object does not need to be `initialize`d for the memory footprint evaluation. 
--  `getMemoryProfile` makes efforts to return the object in the same configuration as before the profiling but small side effects cannot be entirely excluded: all the DFT\-model properties are left unchanged while run\-time properties (for developers) may be altered. Notably, if the object was not initialized (`isInitialized` `= false` ), `getMemoryProfile` `reset`s the object. 
+-  `getMemoryProfile` makes efforts to return the object in the same configuration as before the profiling but small side effects cannot be entirely excluded: all the DFT\-model properties are left unchanged while run\-time properties (for developers) may be altered. Notably, if the object was not initialized (`isInitialized = false` ), `getMemoryProfile` `reset`s the object. 
 -  The estimate includes (1) the domain discretization, (2) Kohn\-Sham orbitals, (3) one body density, (4) Kohn\-Sham potential, (5) Kohn\-Sham potential gradient, (6) External functional, (7) Hartree functional, and (8) exchange\-correlation functional(s). Note that all these components may not be used in actual simulations and the memory estimate tries to be conservative. On the other hand, it only includes the discretization of member components on the domain grid and ignores other (small) properties. 
 -  The output `mem` is the estimated size in bytes. 
 
@@ -299,7 +299,7 @@ Compute the Kohn\-Sham orbital energies and error
 [E,DE] = obj.getEnergy('orbital');
 ```
 
--  For each orbital $\left|\phi \right\rangle$ , the orbital energy is defined as the real $E=\langle \phi |{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} |\phi \rangle$ and the error is defined as the positive real $\left\|{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} -E|\phi \rangle \right\|$. ${\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}}$ is the total DFT Hamiltonian operator. 
+-  For each orbital $`\left|\phi \right\rangle`$ , the orbital energy is defined as the real $`E=\langle \phi |{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} |\phi \rangle`$ and the error is defined as the positive real $`\left\|{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} -E|\phi \rangle \right\|`$. $`{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}}`$ is the total DFT Hamiltonian operator. 
 -  For spin\-polarized models, `E = {Eup,Edown}` are the orbital energies in the up\- and down\-spin channels, respectively. 
 -  For spin\-polarized models, `DE = {DEup,DEdown}` are the orbital energy errors in the up\- and down\-spin channels, respectively. 
 -  This uses the one\-body density associated with the Kohn\-Sham orbitals and occupation parameters and its corresponding Kohn\-Sham potential (this forces first the computation of both the one\-body density and the Kohn\-Sham potential). 
