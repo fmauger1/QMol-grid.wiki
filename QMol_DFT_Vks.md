@@ -1,7 +1,3 @@
-_**Warning: This page has not been fully converted yet. Links won't work and (some) equations won't show properly.**_
-
-
-
 # `QMol_DFT_Vks`
 
 Kohn\-Sham\-potential operator object
@@ -20,21 +16,21 @@ The `QMol_DFT_Vks` class defines the following public get\-access properties; ea
 Discretization of the explicit part of the Kohn\-Sham potential `[ vector (default []) ]`
 
 -  For spin restricted DFT model; irrelevant for spin restricted ones. 
--  Properly allocated `potential` is a `numel(`[`disc`](./QMol_disc.html)`.xspan)-by-1` vector matching the [domain discretization](./Discretization.html) of the associated (TD)DFT model. 
+-  Properly allocated `potential` is a `numel(`[`disc`](./QMol_disc)`.xspan)-by-1` vector matching the [domain discretization](./Discretization) of the associated (TD)DFT model. 
 
 ### `potentialUp (Vup)`
 
 Discretization of the explicit part of the up\-spin channel Kohn\-Sham potential `[ vector (default []) ]`
 
 -  For spin polarized DFT model; irrelevant for spin restricted ones. 
--  Properly allocated `potentialUp` is a `numel(`[`disc`](./QMol_disc.html)`.xspan)-by-1` vector matching the [domain discretization](./Discretization.html) of the associated (TD)DFT model. 
+-  Properly allocated `potentialUp` is a `numel(`[`disc`](./QMol_disc)`.xspan)-by-1` vector matching the [domain discretization](./Discretization) of the associated (TD)DFT model. 
 
 ### `potentialDown (Vdw)`
 
 Discretization of the explicit part of the down\-spin channel Kohn\-Sham potential `[ vector (default []) ]`
 
 -  For spin polarized DFT model; irrelevant for spin restricted ones. 
--  Properly allocated `potentialDown` is a `numel(`[`disc`](./QMol_disc.html)`.xspan)-by-1` vector matching the [domain discretization](./Discretization.html) of the associated (TD)DFT model. 
+-  Properly allocated `potentialDown` is a `numel(`[`disc`](./QMol_disc)`.xspan)-by-1` vector matching the [domain discretization](./Discretization) of the associated (TD)DFT model. 
 
 ### `potentialImplicit (Vimp)`
 
@@ -42,8 +38,8 @@ Implicit components of the Kohn\-Sham potential `[ cell of hangle functions (def
 
 -  For both spin restricted and polarized models, holds the implicit components of the Kohn\-Sham potential. Implicit potential are defined through their action on orbitals instead of the value\-at\-grid\-point their explicit counterparts. 
 -  Each component of `potentialImplicit` contains a handle function describing one implicit\-potential component. 
--  For spin resctricted models, the signature for implicit\-potential components is `Hp = funV(p)`. `p` and `Hp` are both `numel(`[`disc`](./QMol_disc.html)`.xspan)-by-1` vectors respectively containing the discretization of the orbital to which the potential should be applied and its result. 
--  For spin polarized models, the signature for implicit\-potential components is `Hp = funV(p,isUp)`. `p` and `Hp` are both `numel(`[`disc`](./QMol_disc.html)`.xspan)-by-1` vectors respectively containing the discretization of the orbital to which the potential should be applied and its result. The second logical input `isUp` specifies whether applying the up\- (`true`) or down\-spin (`false`) potential operator to the input orbital. 
+-  For spin resctricted models, the signature for implicit\-potential components is `Hp = funV(p)`. `p` and `Hp` are both `numel(`[`disc`](./QMol_disc)`.xspan)-by-1` vectors respectively containing the discretization of the orbital to which the potential should be applied and its result. 
+-  For spin polarized models, the signature for implicit\-potential components is `Hp = funV(p,isUp)`. `p` and `Hp` are both `numel(`[`disc`](./QMol_disc)`.xspan)-by-1` vectors respectively containing the discretization of the orbital to which the potential should be applied and its result. The second logical input `isUp` specifies whether applying the up\- (`true`) or down\-spin (`false`) potential operator to the input orbital. 
 ### `isSpinPol`
 
 Whether the Kohn\-Sham potential is spin polarized (`true`) or spin restricted (`false`). `isSpinPol` is used by other classes to determine whether they should use the `potential` or `potentialUp` and `potentialDown` properties, and the proper interface for any `potentialImplicit` component, in their calculations.
@@ -60,7 +56,7 @@ Whether the Kohn\-Sham\-potential operator object is properly initialized. This 
 
 Flag indicating that `QMol_DFT_Vks` objects are not a discretization over a basis set `[ false ]`
 
--  At run time, `isBasis` can be used to discriminate `QMol_DFT_Vks` objects from [`QMol_DFT_Vks_basis`](./QMol_DFT_Vks_basis.html) (which overloads the class). 
+-  At run time, `isBasis` can be used to discriminate `QMol_DFT_Vks` objects from [`QMol_DFT_Vks_basis`](./QMol_DFT_Vks_basis) (which overloads the class). 
 -  For class development purposes, `isBasis` is technically a static method. Practically, though, it can virtually almost always be treated as a constant property. 
 # Class methods
 ## Creation
@@ -173,7 +169,7 @@ obj.add(V);
 ```
 
 -  This performs the in\-place addition `potential` `=` `potential` `+ V` . 
--  The input `V` should be a `numel(`[`disc`](./QMol_disc.html)`.xspan)-by-1` vector matching the [domain discretization](./Discretization.html) of the associated (TD)DFT model. 
+-  The input `V` should be a `numel(`[`disc`](./QMol_disc)`.xspan)-by-1` vector matching the [domain discretization](./Discretization) of the associated (TD)DFT model. 
 
 For spin polarized DFT models, add the same explicit potential components to both the up\- and down\-spin components of a `QMol_DFT_Vks` object.
 
@@ -182,7 +178,7 @@ obj.add(V);
 ```
 
 -  This performs the in\-place additions `potentialUp` `=` `potentialUp` `+ V`  and `potentialDown` `=` `potentialDown` `+ V` . 
--  The input `V` should be a `numel(`[`disc`](./QMol_disc.html)`.xspan)-by-1` vector matching the [domain discretization](./Discretization.html) of the associated (TD)DFT model. 
+-  The input `V` should be a `numel(`[`disc`](./QMol_disc)`.xspan)-by-1` vector matching the [domain discretization](./Discretization) of the associated (TD)DFT model. 
 
 For spin polarized DFT models, add different explicit potential components to the up\- and down\-spin components of a `QMol_DFT_Vks` object.
 
@@ -191,7 +187,7 @@ obj.add(Vup,Vdown);
 ```
 
 -  This performs the in\-place additions `potentialUp` `=` `potentialUp` `+ Vup`  and `potentialDown` `=` `potentialDown` `+ Vdown` . 
--  The inputs `Vup` and `Vdown` should each be `numel(`[`disc`](./QMol_disc.html)`.xspan)-by-1` vector matching the [domain discretization](./Discretization.html) of the associated (TD)DFT model. 
+-  The inputs `Vup` and `Vdown` should each be `numel(`[`disc`](./QMol_disc)`.xspan)-by-1` vector matching the [domain discretization](./Discretization) of the associated (TD)DFT model. 
 -  Replace any of `Vup` and `Vdown` by scalar `0` to add an explicit potential component solely to the other spin channel. 
 
 For both spin restricted and polarized DFT models, add an implicit potential component to a `QMol_DFT_Vks` object.
@@ -201,8 +197,8 @@ obj.add(funV);
 ```
 
 -  `funV` is a function handle describing the implicit\-potential component (which is then added to the `potentialImplicit` list). 
--  For spin resctricted models, the signature for the input function handle is `Hp = funV(p)`. `p` and `Hp` are both `numel(`[`disc`](./QMol_disc.html)`.xspan)-by-1` vectors respectively containing the discretization of the orbital to which the potential should be applied and its result. 
--  For spin polarized models, the signature for the input function handle is `Hp = funV(p,isUp)`. `p` and `Hp` are both `numel(`[`disc`](./QMol_disc.html)`.xspan)-by-1` vectors respectively containing the discretization of the orbital to which the potential should be applied and its result. The second logical input `isUp` specifies whether applying the up\- (`true`) or down\-spin (`false`) potential operator to the input orbital. 
+-  For spin resctricted models, the signature for the input function handle is `Hp = funV(p)`. `p` and `Hp` are both `numel(`[`disc`](./QMol_disc)`.xspan)-by-1` vectors respectively containing the discretization of the orbital to which the potential should be applied and its result. 
+-  For spin polarized models, the signature for the input function handle is `Hp = funV(p,isUp)`. `p` and `Hp` are both `numel(`[`disc`](./QMol_disc)`.xspan)-by-1` vectors respectively containing the discretization of the orbital to which the potential should be applied and its result. The second logical input `isUp` specifies whether applying the up\- (`true`) or down\-spin (`false`) potential operator to the input orbital. 
 ### `applyPotential`
 
 For spin\-restricted models, apply the potential operator to a wave function.
@@ -212,8 +208,8 @@ Hp = obj.applyPotential(p);
 ```
 
 -  This computes the action of the entire \-\- including both explicit and implicit components \-\- Kohn\-Sham potential operator on the input wave function `p`. All implicit components require the associated functional object to have their potential kernels properly set beforehand (with `setPotentialKernel` \-\- see the functional documentation). `applyPotential` does not perform or check for this initialization. 
--  `p` and `Hp` are both `numel(`[`disc`](./QMol_disc.html)`.xspan)-by-1` vectors respectively containing the discretization of the orbital to which the potential should be applied and its result. 
--  `applyPotential` requires the Kohn\-Sham potential object to have been initialized with a [domain discretization](./Discretization.html). 
+-  `p` and `Hp` are both `numel(`[`disc`](./QMol_disc)`.xspan)-by-1` vectors respectively containing the discretization of the orbital to which the potential should be applied and its result. 
+-  `applyPotential` requires the Kohn\-Sham potential object to have been initialized with a [domain discretization](./Discretization). 
 
 For spin\-polarized models, apply the up\- and down\-spin Kohn\-Sham potential operators to a wave function respectively with
 
@@ -223,15 +219,15 @@ Hp = obj.applyPotential(p,false);
 ```
 
 -  This computes the action of the entire \-\- including both explicit and implicit components \-\- Kohn\-Sham potential operator on the input wave function `p`. All implicit components require the associated functional object to have their potential kernels properly set beforehand (with `setPotentialKernel` \-\- see the functional documentation). `applyPotential` does not perform or check for this initialization. 
--  `p` and `Hp` are both `numel(`[`disc`](./QMol_disc.html)`.xspan)-by-1` vectors respectively containing the discretization of the orbital to which the potential should be applied and its result. 
--  `applyPotential` requires the Kohn\-Sham potential object to have been initialized with a [domain discretization](./Discretization.html). 
+-  `p` and `Hp` are both `numel(`[`disc`](./QMol_disc)`.xspan)-by-1` vectors respectively containing the discretization of the orbital to which the potential should be applied and its result. 
+-  `applyPotential` requires the Kohn\-Sham potential object to have been initialized with a [domain discretization](./Discretization). 
 # Examples
 
-Most users will not use Kohn\-Sham potential objects directly or will get them indirectly, through [DFT](./DFT.html) and [TDDFT](./TDDFT.html) simulations \-\- see their respective documentations for examples.
+Most users will not use Kohn\-Sham potential objects directly or will get them indirectly, through [DFT](./DFT) and [TDDFT](./TDDFT) simulations \-\- see their respective documentations for examples.
 
 # Test suite
 
-Run the test suite for the class in normal or [summary mode](./Test_suite.html) respectively with
+Run the test suite for the class in normal or [summary mode](./Test_suite) respectively with
 
 ```matlab
 QMol_test.test('DFT_Vks');
@@ -239,15 +235,15 @@ QMol_test.test('-summary','DFT_Vks');
 ```
 # For developers
 
-`QMol_DFT_Vks` implements a streamlined version of the `clear` all method, since it might be called frequently in [DFT](./DFT.html) and [TDDFT](./TDDFT.html) computations. If adding properties to the class, the streamlined `clear` all must be updated accordingly.
+`QMol_DFT_Vks` implements a streamlined version of the `clear` all method, since it might be called frequently in [DFT](./DFT) and [TDDFT](./TDDFT) computations. If adding properties to the class, the streamlined `clear` all must be updated accordingly.
 
 
-Unlike the [one\-body density](./QMol_DFT_density.html), Kohn\-Sham potentials generally do not have vanishing or periodic doundary conditions. This makes one\-the\-fly computation of their gradient more challenging. Computation of the potential gradient is handled in the [`QMol_DFT`](./QMol_DFT.html) interface class and stored in a separate [`QMol_DFT_grad_Vks`](./QMol_DFT_grad_Vks.html) object. 
+Unlike the [one\-body density](./QMol_DFT_density), Kohn\-Sham potentials generally do not have vanishing or periodic boundary conditions. This makes one\-the\-fly computation of their gradient more challenging. Computation of the potential gradient is handled in the [`QMol_DFT`](./QMol_DFT) interface class and stored in a separate [`QMol_DFT_grad_Vks`](./QMol_DFT_grad_Vks) object. 
 
 
-`QMol_DFT_Vks` overloads [`QMol_suite`](./QMol_suite.html).
+`QMol_DFT_Vks` overloads [`QMol_suite`](./QMol_suite).
 
 # Notes
 -  `QMol_DFT_Vks` was introduced in version 01.00. 
--  Version 01.10 integrated initialization with a [domain discretization](./Discretization.html) object. 
+-  Version 01.10 integrated initialization with a [domain discretization](./Discretization) object. 
 -  `getMemoryProfile` was introduced in version 01.10. 
