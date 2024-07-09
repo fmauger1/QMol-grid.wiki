@@ -38,7 +38,7 @@ Methods in the QMol\-grid package should always use the short\-name properties, 
 
 A handful of core component provide unified features and support throughout the QMol\-grid package:
 
--  [`QMol_suite`](https://github.com/fmauger1/QMol-grid/wiki/QMol_suite) is the fundation for the QMol\-grid package. Aside from unit tests, all classes (should) derive from it. It is an abstract handle class and provides default `set`, `reset`, `clear`, and constructor. 
+-  [`QMol_suite`](https://github.com/fmauger1/QMol-grid/wiki/QMol_suite) is the foundation for the QMol\-grid package. Aside from unit tests, all classes (should) derive from it. It is an abstract handle class and provides default `set`, `reset`, `clear`, and constructor. 
 # Documentation and references
 
 To be listed in the list of components in the QMol\-grid package (using the command `QMol_doc.showComponents`), classes should include the following methods
