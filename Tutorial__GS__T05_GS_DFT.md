@@ -1,7 +1,7 @@
 
 # Tutorial 5: Density\-functional theory ground state 
 
-This tutorial walks through the process of setting up and calculating the density\-functional theory (DFT) ground state of a close\-shell one\-dimentional molecular model with 3 atomic centers and 6 active electrons.
+This tutorial walks through the process of setting up and calculating the density\-functional theory (DFT) ground state of a close\-shell one\-dimensional molecular model with 3 atomic centers and 6 active electrons.
 
 <a name="beginToc"></a>
 
@@ -36,7 +36,7 @@ where $`{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}}`$ is the DFT ham
 
 $$ \hat{\mathcal{H}}_\mathrm{DFT} = -\frac{\Delta }{2} + \hat{\mathcal{V}} _\mathrm{ext} + \hat{\mathcal{V}} _\mathrm{H} + \hat{\mathcal{V}} _\mathrm{XC} .~~~~~~(2)$$ 
 
-In this tutorial, we illustrate how to use the QMol\-grid package to calculate the DFT ground\-state orbitals of a close\-shell one\-dimentional molecular model with 3 atomic centers and 6 active electrons (thus 3 Kohn\-Sham orbitals). The general workflow is similar to the ground\-state Schrödinger equation calculation of [tutorial 1](https://github.com/fmauger1/QMol-grid/wiki/Tutorial__GS__T01_GS_SE) and we only highlight steps that are specific to the DFT calculation.
+In this tutorial, we illustrate how to use the QMol\-grid package to calculate the DFT ground\-state orbitals of a close\-shell one\-dimensional molecular model with 3 atomic centers and 6 active electrons (thus 3 Kohn\-Sham orbitals). The general workflow is similar to the ground\-state Schrödinger equation calculation of [tutorial 1](https://github.com/fmauger1/QMol-grid/wiki/Tutorial__GS__T01_GS_SE) and we only highlight steps that are specific to the DFT calculation.
 
 # Setting up the DFT system
 ## Molecular model
@@ -150,7 +150,7 @@ yielding (removing the license and funding disclaimers)
     correction (ADSIC) [Legrand 2002].
     V-01.21.000 (06/17/2024)                                     F. Mauger
   * Correlation functional               local-density approximation (LDA)
-    for the one-dimensional (1D) soft-Coulomb electron-electron interation
+    for the one-dimensional (1D) soft-Coulomb electron-electron interaction
     potential Vee(x) = 1 / sqrt( x^2 + 1 ) [Helbig 2011], with an average-
     density self-interaction correction (ADSIC) [Legrand 2002].
     V-01.21.000 (06/17/2024)                                     F. Mauger
@@ -187,7 +187,7 @@ yielding (removing the license and funding disclaimers)
 The first four and last blocks ("External components", "Theory", "Discretization", "Potential", and  "References") are the same as for Schrödinger\-equation models \-\- see [tutorial 1](https://github.com/fmauger1/QMol-grid/wiki/Tutorial__GS__T01_GS_SE).
 
 
-The fifth block ("DFT potential(s)") summarizes the Hartree and varirous exchange\-correlation potentials included in the `DFT` model. 
+The fifth block ("DFT potential(s)") summarizes the Hartree and various exchange\-correlation potentials included in the `DFT` model. 
 
 
 The sixth block ("System model") shows the electronic structure for the DFT model, including the number of electrons (charge) associated with each Kohn\-Sham orbitals. 
@@ -286,7 +286,7 @@ The main difference with ground\-state Schrödinger\-equation calculations is th
 
 # Plotting the result
 
-At the end of the calcultation, the ground\-state Kohn\-Sham orbitals are stored in the input `DFT` object, together with relevant information such as the domain discretization. For instance, solely relying on `DFT`, we can plot the ground\-state Kohn\-Sham molecular orbitals with
+At the end of the calculation, the ground\-state Kohn\-Sham orbitals are stored in the input `DFT` object, together with relevant information such as the domain discretization. For instance, solely relying on `DFT`, we can plot the ground\-state Kohn\-Sham molecular orbitals with
 
 ```matlab
 figure, hold on
