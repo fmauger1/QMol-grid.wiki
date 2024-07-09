@@ -1,6 +1,3 @@
-_**Warning: This page has not been fully converted yet. Links won't work and (some) equations won't show properly.**_
-
-
 # `QMol_DFT`
 
 Parent class for density\-functional theory (DFT) model objects.
@@ -64,8 +61,8 @@ Whether the DFT\-model object is properly initialized. This is used throughout t
 
 Total number of electrons in the DFT model `[ scalar | vector (default []) ]`
 
--  For spin restricted DFT models, this is defined as `sum(obj.``occupation``)` 
--  For spin restricted DFT models, this is defined as \[`sum(obj.``occupation``{1}),sum(obj.``occupation``{2})]` 
+-  For spin restricted DFT models, this is defined as `sum(obj.occupation)` 
+-  For spin restricted DFT models, this is defined as \[`sum(obj.occupation{1}),sum(obj.occupation{2})]` 
 -  `totalCharge` is set by `initialize`; It is empty when the `isInitialized` flag is `false` 
 
 ### rho
@@ -183,7 +180,7 @@ mem = obj.getMemoryProfile(false);
 ```
 
 -  The object does not need to be `initialize`d for the memory footprint evaluation. 
--  `getMemoryProfile` makes efforts to return the object in the same configuration as before the profiling but small side effects cannot be entirely excluded: all the DFT\-model properties are left unchanged while the other properties may be altered. Notably, if the object was not initialized (`isInitialized` `= false` ), `getMemoryProfile` `reset`s the object. 
+-  `getMemoryProfile` makes efforts to return the object in the same configuration as before the profiling but small side effects cannot be entirely excluded: all the DFT\-model properties are left unchanged while the other properties may be altered. Notably, if the object was not initialized (`isInitialized = false` ), `getMemoryProfile` `reset`s the object. 
 -  The estimate includes (1) the domain discretization, (2) Kohn\-Sham orbitals, (3) one body density, (4) Kohn\-Sham potential, (5) Kohn\-Sham potential gradient, (6) External functional, (7) Hartree functional, and (8) exchange\-correlation functional(s). Note that all these components may not be used in actual simulations and the memory estimate tries to be conservative. On the other hand, it only includes the discretization of member components on the domain grid and ignores other (small) properties. 
 -  The output `mem` is the estimated size in bytes. 
 
@@ -318,7 +315,7 @@ Compute the Kohn\-Sham orbital energies and error
 [E,DE] = obj.getEnergy('orbital');
 ```
 
--  For each orbital $\left|\phi \right\rangle$ , the orbital energy is defined as the real $E=\langle \phi |{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} |\phi \rangle$ and the error is defined as the positive real $\left\|{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} -E|\phi \rangle \right\|$ . ${\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}}$ is the total DFT Hamiltonian operator. 
+-  For each orbital $`\left|\phi \right\rangle`$ , the orbital energy is defined as the real $`E=\langle \phi |{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} |\phi \rangle`$ and the error is defined as the positive real $`\left\|{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} -E|\phi \rangle \right\|`$ . $`{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}}`$ is the total DFT Hamiltonian operator. 
 -  For spin\-restricted models, `E` is a vector containing the respective orbital energies 
 -  For spin\-polarized models, `E = {Eup,Edown}` are the orbital energies in the up\- and down\-spin channels, respectively. 
 -  For spin\-restricted models, `DE` is a vector containing the respective orbital errors 
