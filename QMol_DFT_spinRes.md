@@ -68,7 +68,7 @@ Whether the DFT\-model object is properly initialized. This is used throughout t
 
 Total number of electrons in the DFT model `[ scalar | vector (default []) ]`
 
--  `totalCharge` is defined as \[`sum(obj.``occupation``{1}),sum(obj.``occupation``{2})]` 
+-  `totalCharge` is defined as \[`sum(obj.occupation{1}),sum(obj.occupation{2})]` 
 -  `totalCharge` is set by `initialize`; It is empty when the `isInitialized` flag is `false` 
 ## Constant properties
 ### `isSpinPol (false)`
@@ -165,7 +165,7 @@ mem = obj.getMemoryProfile(false);
 ```
 
 -  The object does not need to be `initialize`d for the memory footprint evaluation. 
--  `getMemoryProfile` makes efforts to return the object in the same configuration as before the profiling but small side effects cannot be entirely excluded: all the DFT\-model properties are left unchanged while run\-time properties (for developers) may be altered. Notably, if the object was not initialized (`isInitialized` `= false` ), `getMemoryProfile` `reset`s the object. 
+-  `getMemoryProfile` makes efforts to return the object in the same configuration as before the profiling but small side effects cannot be entirely excluded: all the DFT\-model properties are left unchanged while run\-time properties (for developers) may be altered. Notably, if the object was not initialized (`isInitialized = false` ), `getMemoryProfile` `reset`s the object. 
 -  The estimate includes (1) the domain discretization, (2) Kohn\-Sham orbitals, (3) one body density, (4) Kohn\-Sham potential, (5) Kohn\-Sham potential gradient, (6) External functional, (7) Hartree functional, and (8) exchange\-correlation functional(s). Note that all these components may not be used in actual simulations and the memory estimate tries to be conservative. On the other hand, it only includes the discretization of member components on the domain grid and ignores other (small) properties. 
 -  The output `mem` is the estimated size in bytes. 
 
@@ -337,7 +337,7 @@ obj.showEnergy;
 obj.showEnergy('orbital');
 ```
 
--  The energy and error the same as in getEnergy`.` 
+-  The energy and error the same as in `getEnergy`. 
 -  This also forces the computation of the one\-body density and its associated Kohn\-Sham potential. 
 # Examples
 ## Create a spin\-restricted DFT system
