@@ -1,7 +1,7 @@
 
 # Tutorial 1: Schrödinger\-equation ground state 
 
-This tutorial walks through the process of setting up and calculating the Schrödinger\-equation ground state of a one\-dimentional hydrogen atom model.
+This tutorial walks through the process of setting up and calculating the Schrödinger\-equation ground state of a one\-dimensional hydrogen atom model.
 
 <a name="beginToc"></a>
 
@@ -221,7 +221,7 @@ The last block ("Schrödinger\-equation\-component energies") displays the break
 
 # Plotting the result
 
-At the end of the calcultation, the ground\-state wave function is stored in the input Schrödinger\-equation object `SE`, together with relevant information such as the domain discretization. For instance, solely relying on `SE`, one can plot the ground\-state wave function with
+At the end of the calculation, the ground\-state wave function is stored in the input Schrödinger\-equation object `SE`, together with relevant information such as the domain discretization. For instance, solely relying on `SE`, one can plot the ground\-state wave function with
 
 ```matlab
 figure
