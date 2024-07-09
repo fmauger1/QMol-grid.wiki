@@ -227,7 +227,7 @@ For spin\-restricted density objects, returns the spatial derivative of the one\
 
 ```matlab
 D_rho = obj.getGradient(1,true)
-D_rho = obj.getGradient(1,flase)
+D_rho = obj.getGradient(1,false)
 ```
 
 For spin\-polarized density objects, returns the spatial derivative of the one\-body density contained in the `densityUp` and `densityDown` properties, respectively. The input argument `1` is for consistency with implementation of the density object in higher dimensions and should always be provided \-\- otherwise it will cause an error. `D_rho = obj.getGradient(1,true)` and `D_rho = obj.getGradient(1,false)` are equivalent to, but less efficient than, directly accessing the `D_rhoUp` and `D_rhoDw` properties with `obj.D_rhoUp` and `obj.D_rhoDw`, respectively.
