@@ -76,7 +76,7 @@ Depending on the calculations, one may use various calibration for the extended 
 
 <img src="https://github.com/fmauger1/QMol-grid/assets/116118430/1929cc5d-69f1-4822-8a69-330bac4b6ade.png" alt="extended domain for all densities" width="25%">
 
-To ensure a proper description of the Hartree potential and functional over the entire DFT domain, simply set the ghost domain to (at least) the size of the DFT domain (`ghostLength = DFT.disc.xspan` ) and add the total length occupied by the fall\-off domains (`addFalloffLength` `= true` ).
+To ensure a proper description of the Hartree potential and functional over the entire DFT domain, simply set the ghost domain to (at least) the size of the DFT domain (`ghostLength = DFT.disc.xspan` ) and add the total length occupied by the fall\-off domains (`addFalloffLength = true` ).
 
 ## Accurate Hartree potential over the entire domain for a specific density
 
@@ -330,7 +330,7 @@ V_H = QMol_DFT_Vh_fft(...
         'falloffShape',     'cos^2');
 ```
 
-Create a minimal [`DFT`\-model](./DFT) object required to `initialize` the Hartree potential class and display the run\-time documentation.
+Create a minimal [DFT\-model](./DFT) object required to `initialize` the Hartree potential class and display the run\-time documentation.
 
 ```matlab
 DFT = QMol_DFT_spinRes('discretization',disc);
