@@ -18,7 +18,7 @@ The `QMol_DFT_Vext` class defines the following public get\-access properties; e
 
 Atomic centers in the atomic or molecular model `[ cell (default []) ]`
 
--  `atom = {V1,V2,___}` where each of the `V`s is a compatible atom\-like center ([pseudopotentials](./Pseudopotential.html)). 
+-  `atom = {V1,V2,___}` where each of the `V`s is a compatible atom\-like center ([pseudopotentials](./Pseudopotential)). 
 -  Leave empty to only provide a user\-defined external potential (next). 
 
 ### `externalPotential (Vext)`
@@ -26,7 +26,7 @@ Atomic centers in the atomic or molecular model `[ cell (default []) ]`
 User\-defined external potential `[ [] (default) | function handle | vector ]`
 
 -  Function handle `externalPotential` is the preferred method to supply a user\-defined external potential component. The signature for the function should be `V = funV(x)`,  where the output `V` has the same shape as the input vector `x` and contains element\-wise values of the potential at the query points `x`. 
--  The discretization of the user\-defined external potential component can also be supplied as an N`-by-1` vector, where N is the number of point in the [domain discretization](./QMol_disc.html). This is discouraged as the user\-defined external potential component will not automatically adjust to changes in DFT [domain discretization](./QMol_disc.html), potentially causing errors. 
+-  The discretization of the user\-defined external potential component can also be supplied as an N`-by-1` vector, where N is the number of point in the [domain discretization](./QMol_disc). This is discouraged as the user\-defined external potential component will not automatically adjust to changes in DFT [domain discretization](./QMol_disc), potentially causing errors. 
 -  Leave empty to only provide atomic\-center description of the external potential (previous). 
 
 ### `externalPotentialDerivative (DVext)`
@@ -35,7 +35,7 @@ User\-defined external potential derivative `[ [] (default) | function handle | 
 
 -  For computations that require the derivative (gradient) of the external potential; can be ignored otherwise. The input should correspond to the derivative of the user\-define potential component `externalPotential`. No check is performed for this and `getPotentialDerivative` will produce erroneous results otherwise. 
 -  Function handle `externalPotentialDerivative` is the preferred method to supply a user\-defined external potential derivative component. The signature for the function should be `DV = funDV(x)`,  where the output `DV` has the same shape as the input vector `x` and contains element\-wise values of the potential derivative at the query points `x`. 
--  The discretization of the user\-defined external potential derivative component can also be supplied as an N`-by-1` vector, where N is the number of point in the [domain discretization](./QMol_disc.html). This is discouraged as the user\-defined external potential derivative component will not automatically adjust to changes in DFT [domain discretization](./QMol_disc.html), potentially causing errors. 
+-  The discretization of the user\-defined external potential derivative component can also be supplied as an N`-by-1` vector, where N is the number of point in the [domain discretization](./QMol_disc). This is discouraged as the user\-defined external potential derivative component will not automatically adjust to changes in DFT [domain discretization](./QMol_disc), potentially causing errors. 
 -  If left empty and the potential derivative is required, a finite\-different approximation of the potential derivative from `externalPotential` is used instead. For more accurate results, always provide the `externalPotentialDerivative` associated with `externalPotential` whenever the external\-potential derivative is required. 
 
 ### `diffDx`
@@ -56,7 +56,7 @@ Whether the potential object is properly initialized. This is used throughout th
 Number of atomic centers in the object `[ positive integer (default []) ]`
 
 -  This is defined as `numel(``atom``)`. 
--  Un\-initialized `QMol_DFT_Vext` objects, *i.e.*, `isInitialized` `== false` , have empty `numberAtom`. 
+-  Un\-initialized `QMol_DFT_Vext` objects, *i.e.*, `isInitialized == false` , have empty `numberAtom`. 
 # Class methods
 ## Creation
 ### constructor
@@ -121,7 +121,7 @@ Initialize a `QMol_DFT_Vext` object and set the `isInitialized` flag to `true`.
 obj.initialize(DFT);
 ```
 
--  `DFT` is the [DFT\-model](./DFT.html) handle object, *i.e.*, [`QMol_DFT_spinPol`](./QMol_DFT_spinPol.html) or [`QMol_DFT_spinRes`](./QMol_DFT_spinRes.html), to which the external potential is attached. 
+-  `DFT` is the [DFT\-model](./DFT) handle object, *i.e.*, [`QMol_DFT_spinPol`](./QMol_DFT_spinPol) or [`QMol_DFT_spinRes`](./QMol_DFT_spinRes), to which the external potential is attached. 
 -  To avoid any mismatch in internal properties, `initialize` first `reset` the object before performing the initialization. 
 -  This initializes all the `atom`\-like centers in the object, equivalent to the command `for k = 1:``nbA` `,` `atom``{k}.initialize(DFT); end` 
 ## `Run-time documentation`
@@ -166,10 +166,10 @@ Get the external energy for the parent DFT object.
 E = obj.getEnergy;
 ```
 
--  This computes the external energy associated with the Kohn\-Sham orbitals in the parent [DFT model](./DFT.html). To do so, it first compute the one\-body density associated with the Kohn\-Sham orbitals and their occupation parameters. 
--  For spin\-restricted models, the output scalar `E` contains the numerical evaluation of the external energy $E=\int \rho (x){\mathcal{V}}_{{\mathrm{e}\mathrm{x}\mathrm{t}}} (x)~dx$ , where ${\mathcal{V}}_{{\mathrm{e}\mathrm{x}\mathrm{t}}}$ is the (total) external potential and the one\-body density $\rho$ is computed from the parent [DFT\-model](./DFT.html)'s Kohn\-Sham orbitals. 
--  For spin\-polarized models, the output vector `E = [Eup,Edown]` contains the numerical evaluations of the up\- and down\-spin channel external energies, respectively defined as  $E^{\uparrow } =\int \rho^{\uparrow } (x){\mathcal{V}}_{{\mathrm{e}\mathrm{x}\mathrm{t}}} (x)~dx$ and  $E^{\downarrow } =\int \rho^{\downarrow } (x){\mathcal{V}}_{{\mathrm{e}\mathrm{x}\mathrm{t}}} (x)~dx$ . 
--  This is equivalent to, but more efficient than, to `obj.getEnergy(DFT.getDensity)` with DFT being the same [DFT\-model](./DFT.html) handle object used to `initialize` the external\-potential object. 
+-  This computes the external energy associated with the Kohn\-Sham orbitals in the parent [DFT model](./DFT). To do so, it first compute the one\-body density associated with the Kohn\-Sham orbitals and their occupation parameters. 
+-  For spin\-restricted models, the output scalar `E` contains the numerical evaluation of the external energy $`E=\int \rho (x){\mathcal{V}}_{{\mathrm{e}\mathrm{x}\mathrm{t}}} (x)~dx`$ , where $`{\mathcal{V}}_{{\mathrm{e}\mathrm{x}\mathrm{t}}}`$ is the (total) external potential and the one\-body density $`\rho`$ is computed from the parent [DFT\-model](./DFT)'s Kohn\-Sham orbitals. 
+-  For spin\-polarized models, the output vector `E = [Eup,Edown]` contains the numerical evaluations of the up\- and down\-spin channel external energies, respectively defined as  $`E^{\uparrow } =\int \rho^{\uparrow } (x){\mathcal{V}}_{{\mathrm{e}\mathrm{x}\mathrm{t}}} (x)~dx`$ and  $`E^{\downarrow } =\int \rho^{\downarrow } (x){\mathcal{V}}_{{\mathrm{e}\mathrm{x}\mathrm{t}}} (x)~dx`$ . 
+-  This is equivalent to, but more efficient than, to `obj.getEnergy(DFT.getDensity)` with DFT being the same [DFT\-model](./DFT) handle object used to `initialize` the external\-potential object. 
 
 Get the external energy for a specific one\-body density.
 
@@ -177,8 +177,8 @@ Get the external energy for a specific one\-body density.
 E = obj.getEnergy(rho);
 ```
 
--  Same as above but with using the input [one\-body\-density object](./QMol_DFT_density.html) `rho` in the numerical computation of the energy. 
--  `rho` should be a `QMol_DFT_density` object defined over the same [domain discretization](./QMol_disc.html) as the parent [DFT model](./DFT.html). 
+-  Same as above but with using the input [one\-body\-density object](./QMol_DFT_density) `rho` in the numerical computation of the energy. 
+-  `rho` should be a `QMol_DFT_density` object defined over the same [domain discretization](./QMol_disc) as the parent [DFT model](./DFT). 
 ### `getPotential`
 
 Get the external potential with either
@@ -188,7 +188,7 @@ V = obj.getPotential;
 V = obj.getPotential([]);
 ```
 
--  This creates a new Kohn\-Sham potential object `V` in which the extrenal potential is stored. 
+-  This creates a new Kohn\-Sham potential object `V` in which the external potential is stored. 
 -  For spin\-restricted models, access the discretization of the external potential with `V.potential`. 
 -  For spin\-restricted models, access the discretization of the external potential with either `V.potentialUp` or `V.potentialDown`. 
 -  Note that `getPotential` does not `initialize` the output potential object `V`. 
@@ -220,10 +220,10 @@ DV = obj.getPotentialDerivative(1);
 DV = obj.getPotentialDerivative(1,[]);
 ```
 
--  This creates a new Kohn\-Sham potential gradient object `DV` in which the extrenal potential gradient is stored. 
+-  This creates a new Kohn\-Sham potential gradient object `DV` in which the external potential gradient is stored. 
 -  The first time `getPotentialDerivative` is called, the object stores an internal copy of the derivative. Later call to `getPotentialDerivative` then repeat this internal copy rather than compute again the derivative. The internal copy is erased whenever any of the `set`, `reset`, or `clear` method is called, forcing a new evaluation of the external\-potential derivative the next time `getPotentialDerivative` is called. 
 -  If a functional handle `externalPotential` component is specified but no `externalPotentialDerivative`, the user\-defined external potential component is evaluated numerically using a centered finite difference scheme with the `diffDx` stencil. 
--  If a vector `externalPotential` component is specified but no `externalPotentialDerivative`, the user\-defined external potential component is evaluated numerically using a centered finite difference scheme with the stencil imposed by the DFT [domain discretization](./QMol_disc.html). 
+-  If a vector `externalPotential` component is specified but no `externalPotentialDerivative`, the user\-defined external potential component is evaluated numerically using a centered finite difference scheme with the stencil imposed by the DFT [domain discretization](./QMol_disc). 
 -  For spin\-restricted models, access the discretization of the external potential gradient with `DV.potentialGradient`. 
 -  For spin\-restricted models, access the discretization of the external potential gradient with either `DV.potentialGradientUp` or `DV.potentialGradientDown`. 
 -  Note that `getPotential` does not `initialize` the output potential gradient object `DV`. 
@@ -266,7 +266,7 @@ Va_3 = QMol_Va_softCoulomb('name','X_3','charge',1,'softeningParameter',0.5,'pos
 Vext = QMol_DFT_Vext('atom',{Va_1,Va_2,Va_3},'externalPotential',@(x) .05*x);
 ```
 
-Create a minimal [`DFT`\-model](./DFT.html) object required to `initialize` the external potential class and display the run\-time documentation.
+Create a minimal [`DFT`\-model](./DFT) object required to `initialize` the external potential class and display the run\-time documentation.
 
 ```matlab
 DFT = QMol_DFT_spinRes('discretization',disc);
@@ -328,7 +328,7 @@ legend show
 
 # Test suite
 
-Run the test suite for the class in normal or [summary mode](./Test_suite.html) respectively with
+Run the test suite for the class in normal or [summary mode](./Test_suite) respectively with
 
 ```matlab
 QMol_test.test('DFT_Vext');
@@ -338,29 +338,29 @@ QMol_test.test('-summary','DFT_Vext');
 # For developers
 ## Other hidden class properties
 
-`QMol_DFT_Vext` defines a handful of additional transient and hidden properties to facilitate and speed up computations. These properties cannot be edited with the `set` method, nor by any function outisde of the object (`SetAccess=private` attribute).
+`QMol_DFT_Vext` defines a handful of additional transient and hidden properties to facilitate and speed up computations. These properties cannot be edited with the `set` method, nor by any function outside of the object (`SetAccess=private` attribute).
 
 ### `DFT`
 
-DFT\-model object  `[ [] (default) |` [`QMol_DFT_spinPol`](./QMol_DFT_spinPol.html) `handle object |` [`QMol_DFT_spinRes`](./QMol_DFT_spinRes.html) `handle object ]` 
+DFT\-model object  `[ [] (default) |` [`QMol_DFT_spinPol`](./QMol_DFT_spinPol) `handle object |` [`QMol_DFT_spinRes`](./QMol_DFT_spinRes) `handle object ]` 
 
--  This is a copy of the [DFT\-model](./DFT.html) handle object passed to `initialize`.  
--  Un\-initialized `QMol_DFT_Vext` objects, *i.e.*, `isInitialized` `== false` , have empty `DFT.` 
--  For practical reasons, `DFT` is editable by [`QMol_DFT`](./QMol_DFT.html) classes. 
+-  This is a copy of the [DFT\-model](./DFT) handle object passed to `initialize`.  
+-  Un\-initialized `QMol_DFT_Vext` objects, *i.e.*, `isInitialized == false` , have empty `DFT.` 
+-  For practical reasons, `DFT` is editable by [`QMol_DFT`](./QMol_DFT) classes. 
 ### `V`
 
 Discretization of the total external potential `[ [] (default) | vector ]`
 
--  This is the internal copy of the total \-\- user\-defined + from list of atomic\-like centers \-\- external potential over the [domain discretization](./QMol_disc.html) associated with `DFT``.disc`. 
--  It is computed whith `initialize` after which `V` is a `numel(``DFT``.disc.x)-by-1` vector. 
--  Un\-initialized `QMol_DFT_Vext` objects, *i.e.*, `isInitialized` `== false` , have empty `V.` 
+-  This is the internal copy of the total \-\- user\-defined + from list of atomic\-like centers \-\- external potential over the [domain discretization](./QMol_disc) associated with `DFT.disc`. 
+-  It is computed whith `initialize` after which `V` is a `numel(DFT.disc.x)-by-1` vector. 
+-  Un\-initialized `QMol_DFT_Vext` objects, *i.e.*, `isInitialized == false` , have empty `V`.
 ### `DV`
 
 Discretization of the total external potential gradient `[ [] (default) | vector ]`
 
--  This is the internal copy of the total \-\- user\-defined + from list of atomic\-like centers \-\- external potential gradient over the [domain discretization](./QMol_disc.html) associated with `DFT``.disc`. 
--  It is computed at the first call of `getPotentialDerivative` after which  `DV` is a `numel(``DFT``.disc.x)-by-1` vector. Later call to `getPotentialDerivative` simply access this local copy of the gradient. 
--  Un\-initialized `QMol_DFT_Vext` objects, *i.e.*, `isInitialized` `== false` , have empty `DV.` 
+-  This is the internal copy of the total \-\- user\-defined + from list of atomic\-like centers \-\- external potential gradient over the [domain discretization](./QMol_disc) associated with `DFT``.disc`. 
+-  It is computed at the first call of `getPotentialDerivative` after which  `DV` is a `numel(DFT.disc.x)-by-1` vector. Later call to `getPotentialDerivative` simply access this local copy of the gradient. 
+-  Un\-initialized `QMol_DFT_Vext` objects, *i.e.*, `isInitialized == false` , have empty `DV`. 
 
 ## Run\-time documentation
 
@@ -373,7 +373,7 @@ This is the method in charge of evaluating the potential gradient at the first c
 
 ## Compatible atom\-like center (pseudopotentials) objects
 
-See [`QMol_Vmol`](./QMol_Vmol.html)'s documentation for details on how to define pseudopotentials that are compatible with `QMol_DFT_Vext`.
+See [`QMol_Vmol`](./QMol_Vmol)'s documentation for details on how to define pseudopotentials that are compatible with `QMol_DFT_Vext`.
 
 # Notes
 
