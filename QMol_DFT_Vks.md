@@ -168,7 +168,7 @@ For spin restricted DFT models, add an explicit potential component to a `QMol_D
 obj.add(V);
 ```
 
--  This performs the in\-place addition `potential` `=` `potential` `+ V` . 
+-  This performs the in\-place addition `potential = potential + V` . 
 -  The input `V` should be a `numel(`[`disc`](./QMol_disc)`.xspan)-by-1` vector matching the [domain discretization](./Discretization) of the associated (TD)DFT model. 
 
 For spin polarized DFT models, add the same explicit potential components to both the up\- and down\-spin components of a `QMol_DFT_Vks` object.
@@ -177,7 +177,7 @@ For spin polarized DFT models, add the same explicit potential components to bot
 obj.add(V);
 ```
 
--  This performs the in\-place additions `potentialUp` `=` `potentialUp` `+ V`  and `potentialDown` `=` `potentialDown` `+ V` . 
+-  This performs the in\-place additions `potentialUp = potentialUp + V`  and `potentialDown = potentialDown + V` . 
 -  The input `V` should be a `numel(`[`disc`](./QMol_disc)`.xspan)-by-1` vector matching the [domain discretization](./Discretization) of the associated (TD)DFT model. 
 
 For spin polarized DFT models, add different explicit potential components to the up\- and down\-spin components of a `QMol_DFT_Vks` object.
@@ -186,7 +186,7 @@ For spin polarized DFT models, add different explicit potential components to th
 obj.add(Vup,Vdown);
 ```
 
--  This performs the in\-place additions `potentialUp` `=` `potentialUp` `+ Vup`  and `potentialDown` `=` `potentialDown` `+ Vdown` . 
+-  This performs the in\-place additions `potentialUp = potentialUp + Vup`  and `potentialDown = potentialDown + Vdown` . 
 -  The inputs `Vup` and `Vdown` should each be `numel(`[`disc`](./QMol_disc)`.xspan)-by-1` vector matching the [domain discretization](./Discretization) of the associated (TD)DFT model. 
 -  Replace any of `Vup` and `Vdown` by scalar `0` to add an explicit potential component solely to the other spin channel. 
 
