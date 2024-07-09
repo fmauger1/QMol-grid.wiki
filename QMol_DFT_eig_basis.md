@@ -17,7 +17,7 @@ Most users only create `QMol_DFT_eig_basis` object, with selected class properti
 
 # Class properties
 
-`QMol_DFT_eig_basis` does not define any properties for end users to change. To facilitate simulations,it defines the transient property
+`QMol_DFT_eig_basis` does not define any properties for end users to change. To facilitate simulations, it defines the transient property
 
 ### `isInitialized (isInit)`
 
@@ -45,7 +45,7 @@ obj.initialize(DFT);
 ## Run\-time documentation
 ### `showDocumentation`
 
-Display the run\-time documentation for the specific configuration of a `QMol_DFT_eigs` object, wich must have been `initialize`d beforehand
+Display the run\-time documentation for the specific configuration of a `QMol_DFT_eigs` object, which must have been `initialize`d beforehand
 
 ```matlab
 ref = obj.showDocumentation;
@@ -76,7 +76,7 @@ E = obj.computeEigenstates(Vks);
 # Examples
 ## Simple eigen\-state computation
 
-First we create a spin\-restricred DFT models
+First we create a spin\-restricted DFT models
 
 ```matlab
 % Domain and atomic centers
@@ -168,7 +168,7 @@ QMol_test.test('-summary','DFT_eig_basis');
 # For developers
 ## Other hidden class properties
 
-`QMol_DFT_eig_basis` defines a handful of additional transient and hidden properties to facilitate and speed up computations. These properties cannot be edited by any function outisde of the object (`SetAccess=private` attribute).
+`QMol_DFT_eig_basis` defines a handful of additional transient and hidden properties to facilitate and speed up computations. These properties cannot be edited by any function outside of the object (`SetAccess=private` attribute).
 
 ### `DFT`
 
