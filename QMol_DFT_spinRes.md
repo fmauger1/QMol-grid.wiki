@@ -152,7 +152,7 @@ obj.initialize(1);
 To perform the initialization and display and display the status of the object initialization, without the QMol\-grid package header and footer, 
 
 ```matlab
-obj.initialize(2);  % 2 or any interger larger than 1
+obj.initialize(2);  % 2 or any integer larger than 1
 ```
 ## Run\-time documentation
 ### `getMemoryProfile`
@@ -177,7 +177,7 @@ mem = obj.getMemoryProfile(true);
 
 ### `showDocumentation`
 
-Display the run\-time documentation for the specific configuration of a spin\-restricted `QMol_DFT` object, wich must have been `initialize`d beforehand
+Display the run\-time documentation for the specific configuration of a spin\-restricted `QMol_DFT` object, which must have been `initialize`d beforehand
 
 ```matlab
 obj.showDocumentation;
@@ -215,7 +215,7 @@ obj.getDensity(rho);
 ```
 ### `setPotentialKernel`
 
-Trigger the initialization of the kernels of implicit echange\-correlation potentials/functionals
+Trigger the initialization of the kernels of implicit exchange\-correlation potentials/functionals
 
 ```matlab
 obj.setPotentialKernel;
@@ -405,7 +405,7 @@ yielding
     Interaction pot. = @(x)1./sqrt(x.^2+2) (elec.-elec.)
     V-01.21.000 (06/17/2024)                                     F. Mauger
   * Slater-exchange functional           local-density approximation (LDA)
-    for exponential-potential electron-electron interation [Baker 2015],
+    for exponential-potential electron-electron interaction [Baker 2015],
     parameterized as:
       Vee(x) = 0.707 * exp( - |x| / 5).
     V-01.21.000 (06/17/2024)                                     F. Mauger
@@ -759,7 +759,7 @@ Kohn\-Sham potential placeholder `[ density handle object (default []) ]`
 
 Kohn\-Sham potential gradient placeholder `[ density handle object (default []) ]`
 
--  Like for the density, use this placeholder when a local computation of the Kohn\-Sham potentia gradient is required in some computation. 
+-  Like for the density, use this placeholder when a local computation of the Kohn\-Sham potential gradient is required in some computation. 
 -  `DVks` is up for grab by any class in the QMol\-grid package (`Access=?QMol_suite`). One should not assume that it retains meaningful values outside of a given method where it is used. 
 
 For memory profiling (`getMemoryProfile`), the class also defined the following method (with `(Hidden,Access = ?QMol_DFT)` attributes)
@@ -777,7 +777,7 @@ disc = getDiscCopy(obj);
 
 The results displayed in this documentation page were generated using version 01.21 of the QMol\-grid package.
 
--  `QMol_DFT_spinRes` was intorduced in version 01.00 
+-  `QMol_DFT_spinRes` was introduced in version 01.00 
 -  Version 01.10 moved handling of the one\-body density spatial derivatives to [`QMol_DFT_density`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_density) 
 -  Version 01.10 introduced a separate class for the Kohn\-Sham potential gradient [`QMol_DFT_Vks_grad`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vks_grad) 
 -  `getMemoryProfile` was introduced in version 01.10 
