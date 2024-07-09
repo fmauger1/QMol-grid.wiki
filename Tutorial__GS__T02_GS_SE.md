@@ -34,9 +34,9 @@ In this tutorial, we discuss how users interface with the QMol\-grid package, bo
 
 In the QMol\-grid package, Schrödinger\-equation systems are modeled with the [`QMol_SE`](https://github.com/fmauger1/QMol-grid/wiki/QMol_SE) class, organized like in the following sketch:
 
-<img src="https://github.com/fmauger1/QMol-grid/assets/116118430/2cc02809-fb12-45f1-9922-7499ee2a1cc4.png" alt="Schrodinger-equation class structure" width="50%">
+<img src="https://github.com/fmauger1/QMol-grid/assets/116118430/2cc02809-fb12-45f1-9922-7499ee2a1cc4.png" alt="Schrödinger-equation class structure" width="50%">
 
-Below we give a brief overview of the main properties and methods in Schrödinger equation objects. We refere to the [`QMol_SE`](https://github.com/fmauger1/QMol-grid/wiki/QMol_SE) documentation page for a full description of the object functionalities.
+Below we give a brief overview of the main properties and methods in Schrödinger equation objects. We refer to the [`QMol_SE`](https://github.com/fmauger1/QMol-grid/wiki/QMol_SE) documentation page for a full description of the object functionalities.
 
 ## Class properties
 
@@ -52,7 +52,7 @@ Class methods for Schrödinger\-equation objects can be sorted between 4 main gr
 
 -  The interface methods `set`, `reset`, and `clear` enable users to interact with the model and change the parameters. Those three methods are common to all classes in the QMol\-grid package, all sharing the same signature and action on the object. 
 -  The initialization method `initialize` prepares the object for its use in various calculations. The main purpose of the initialization is to prepare the various internal components of the Schrödinger equation object and linking the different class\-property objects. Ground\-state and time\-propagation features in the QMol\-grid package automatically perform this initialization at the beginning of the calculation, allowing for un\-initialized objects to be used as input. `initialize` is a common method for many classes, albeit with class\-dependent signature.  
--  The run\-time documentation `showDocumentation` displays the input parameters and documentation for the specific implementation of the object. It requires the object to be initialized first \-\- see the [previous tutorial](https://github.com/fmauger1/QMol-grid/wiki/Tutorial__GS__T01_GS_SE). `getMemoryProfile` provides an estimate for the memory requirement for the Schrödinger\-equation objects and all its properties without allocating thet object (*i.e.*, without initializing it). It can be used to benchmard simulations requirements before running anything. 
+-  The run\-time documentation `showDocumentation` displays the input parameters and documentation for the specific implementation of the object. It requires the object to be initialized first \-\- see the [previous tutorial](https://github.com/fmauger1/QMol-grid/wiki/Tutorial__GS__T01_GS_SE). `getMemoryProfile` provides an estimate for the memory requirement for the Schrödinger\-equation objects and all its properties without allocating the object (*i.e.*, without initializing it). It can be used to benchmark simulations requirements before running anything. 
 -  The methods `getEnergy` and `showEnergy` calculate and display the energies of the wave functions or Schrödinger equation objects. 
 
 We give examples using these different methods in the various sections below.
@@ -63,7 +63,7 @@ Like for all classes in the QMol\-grid package, visible member properties for th
 
 ## Creating a Schrödinger\-equation object
 
-The [previous tutorial](https://github.com/fmauger1/QMol-grid/wiki/Tutorial__GS__T01_GS_SE) presents a minimal example where only the required parameters are provided when creating the Schrödinger\-equation object and all the other parameters are left to their default values. Optional parameters can be specified at creation using name\-value pair assigment of the form `QMol_SE('name1',value1,'name2',value2,___)`. Name\-value pairs can be entered in arbitrary order and `name#` is case insensitive. For instance, repeating the example of the [previous tutorial](https://github.com/fmauger1/QMol-grid/wiki/Tutorial__GS__T01_GS_SE) but requesting that two wave functions are included in the Schrödinger\-equation object can be done with
+The [previous tutorial](https://github.com/fmauger1/QMol-grid/wiki/Tutorial__GS__T01_GS_SE) presents a minimal example where only the required parameters are provided when creating the Schrödinger\-equation object and all the other parameters are left to their default values. Optional parameters can be specified at creation using name\-value pair assignment of the form `QMol_SE('name1',value1,'name2',value2,___)`. Name\-value pairs can be entered in arbitrary order and `name#` is case insensitive. For instance, repeating the example of the [previous tutorial](https://github.com/fmauger1/QMol-grid/wiki/Tutorial__GS__T01_GS_SE) but requesting that two wave functions are included in the Schrödinger\-equation object can be done with
 
 ```matlab
 % Create Schrödinger-equation object
