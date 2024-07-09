@@ -42,8 +42,8 @@ What to mix in the SCF iterations `[ density (default) | potential ]`
 
 Convergence criterion `[ 'density' (default) | 'eigenvalues' ]`
 
--  With the `'density'` criterion, the result is considered converged when the $`{\mathcal{L}}^2`$ norm difference in the one\-body density between two consecutive SCF iterations is smaller than `tolerance``\`*`mixing`. 
--  With the `'eigenvalues'` criterion, the result is considered converged when the sum in the absolute\-value difference between the DFT Hamiltonian operator eigenvalues between two consecutive SCF iterations is smaller than `tolerance``\`*`mixing`. 
+-  With the `'density'` criterion, the result is considered converged when the $`{\mathcal{L}}^2`$ norm difference in the one\-body density between two consecutive SCF iterations is smaller than `tolerance*mixing`. 
+-  With the `'eigenvalues'` criterion, the result is considered converged when the sum in the absolute\-value difference between the DFT Hamiltonian operator eigenvalues between two consecutive SCF iterations is smaller than `tolerance*mixing`. 
 ### display (disp)
 
 Whether to display the SCF iteration progress `[ true (default) | false ]`
