@@ -155,7 +155,7 @@ obj1 == obj2
 -  For spin\-polarized objects, it is defined  as both objects holding the same numbers of up\- and down\-spin orbitals and  `all(abs(data1.orbitalUp-data2.orbitalUp) <= eqTol,'all') && all(abs(data1.orbitalDown-data2.orbitalDown) <= eqTol,'all')` 
 -  `eqTol = 1e-10` is a tolerance parameter to account for possible roundoff mismatch between two orbitals objects. 
 -  Any mismatch in the size of the two objects orbitals components or spin\-polarized/restricted returns a `false` result. 
--  If both Kohn\-SHam orbitals objects have been initialized with a domain\-discretization object. The equality operator also checks that the to orbitals objects have the same domain discretization `obj1.disc == obj2.disc`. 
+-  If both Kohn\-Sham orbitals objects have been initialized with a domain\-discretization object. The equality operator also checks that the to orbitals objects have the same domain discretization `obj1.disc == obj2.disc`. 
 ### `ne (~=)`
 
 Test if two Kohn\-Sham orbitals objects describe different densities
@@ -180,7 +180,7 @@ QMol_test.test('-summary','DFT_orbital_basis');
 ```
 # For developers
 
-`QMol_DFT_orbital_basis` implements a streamlined version of the `clear` all method, since it might be called frequently in [DFT](https://github.com/fmauger1/QMol-grid/wiki/DFT) and [TDDFT](https://github.com/fmauger1/QMol-grid/wiki/TDDFT) computations. If adding properties to the class, the streamlined `clear` all must be updated accirdingly.
+`QMol_DFT_orbital_basis` implements a streamlined version of the `clear` all method, since it might be called frequently in [DFT](https://github.com/fmauger1/QMol-grid/wiki/DFT) and [TDDFT](https://github.com/fmauger1/QMol-grid/wiki/TDDFT) computations. If adding properties to the class, the streamlined `clear` all must be updated accordingly.
 
 
 After initialization, the domain discretization is stored in the transient property `disc`. The current version of `QMol_DFT_orbital_basis` does not use this property; it is implemented for support in future development of the QMol\-grid package. Like for [`QMol_DFT_density`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_density), future versions might remove the transient nature of `disc`.
