@@ -185,7 +185,7 @@ It is equivalent to  `~(obj1` `==` `obj2)` .
 
 ## Density gradient
 
-To avoid multiple computations of the same one\-body density gradient, the `QMol_DFT_density` class stores the density gradient the first time it is requested and keeps thack as to when it shoudl be recomputed. For end users, the `D_rho`, `D_rhoUp`, and `D_rhoDw` gradient\-holding properties can be accessed like regular class properties with the guaranty that (i) they match the one\-body density currently held in the object, and (ii) the gradient is computed only when it is needed \-\- *e.g.*, if only the one\-body density is required for computations, the gradient is never computed.
+To avoid multiple computations of the same one\-body density gradient, the `QMol_DFT_density` class stores the density gradient the first time it is requested and keeps track as to when it should be recomputed. For end users, the `D_rho`, `D_rhoUp`, and `D_rhoDw` gradient\-holding properties can be accessed like regular class properties with the guaranty that (i) they match the one\-body density currently held in the object, and (ii) the gradient is computed only when it is needed \-\- *e.g.*, if only the one\-body density is required for computations, the gradient is never computed.
 
 ### `setGradient`
 
@@ -282,7 +282,7 @@ QMol_test.test('-summary','DFT_density');
 ```
 # For developers
 
-`QMol_DFT_density` implements a streamlined version of the `clear` all method, since it might be called frequently in [DFT](https://github.com/fmauger1/QMol-grid/wiki/DFT) and [TDDFT](https://github.com/fmauger1/QMol-grid/wiki/TDDFT) computations. If adding properties to the class, the streamlined `clear` all must be updated accirdingly; likewise QMol\-grid package methods may need update.
+`QMol_DFT_density` implements a streamlined version of the `clear` all method, since it might be called frequently in [DFT](https://github.com/fmauger1/QMol-grid/wiki/DFT) and [TDDFT](https://github.com/fmauger1/QMol-grid/wiki/TDDFT) computations. If adding properties to the class, the streamlined `clear` all must be updated accordingly; likewise QMol\-grid package methods may need update.
 
 
 After initialization, the domain discretization is stored in the transient property `disc` for later use, *e.g.*, in computing the density gradient(s). Future version of the QMol\-grid package might remove the transient nature of `disc`.
