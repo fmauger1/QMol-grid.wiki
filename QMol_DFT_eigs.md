@@ -37,7 +37,7 @@ Maximum number of iterations `[ nonnegative integer (300) ]`
 
 Number of Lanczos basis vectors `[ nonnegative integer (100) ]`
 
--  `SubspaceDimension` must be latger than the number of Kohn\-Sham orbitals 
+-  `SubspaceDimension` must be larger than the number of Kohn\-Sham orbitals 
 -  If `SubspaceDimension` is too large \-\- larger than the effective dimension of the discrete problem \-\- `QMol_DFT_eigs` instead uses the problem's dimension. 
 ### `Display (disp)`
 
@@ -48,8 +48,8 @@ Display diagnostic information `[ true | false (default) ]`
 Symmetry of the eigen states `[ string | [] (default) ]`
 
 -  For problems with a symmetric target, specify the symmetry of the wave functions. This can help converge SCF calculations. 
--  Note that the specified symmetry must be trictly enforced in the discrete problem \-\- *i.e.*, a perfectly symmetric target that is exactly centered in the simulation domain (along the requested symmetry directions). 
--  For 1D models, the syntax of the `Symmetry` option is `'# Sx + # Ax'`, where `#` specifies the umber of symmetric (`Sx`) and antisymmetric (`Ax`) eigen states. If only one state in the specified symmetry subspace is requested, the number `#` can be omitted (`'Sx'` is equivalent to `'1 Sx'`) and if no state is requested, the symmetry can be ignored altogether (`'# Sx'` alone is equivalent to `'# Sx + 0 Ax'`). The two symmetey subgroups can be specified in arbitrary order (`'# Sx + # Ax'` is equivalent to `'# Ax + # Sx'`). The sume of the number of states in each sub group should match the number of Kohn\_sham orbitals in the DFT model. 
+-  Note that the specified symmetry must be strictly enforced in the discrete problem \-\- *i.e.*, a perfectly symmetric target that is exactly centered in the simulation domain (along the requested symmetry directions). 
+-  For 1D models, the syntax of the `Symmetry` option is `'# Sx + # Ax'`, where `#` specifies the umber of symmetric (`Sx`) and antisymmetric (`Ax`) eigen states. If only one state in the specified symmetry subspace is requested, the number `#` can be omitted (`'Sx'` is equivalent to `'1 Sx'`) and if no state is requested, the symmetry can be ignored altogether (`'# Sx'` alone is equivalent to `'# Sx + 0 Ax'`). The two symmetry subgroups can be specified in arbitrary order (`'# Sx + # Ax'` is equivalent to `'# Ax + # Sx'`). The sum of the number of states in each sub group should match the number of Kohn\_sham orbitals in the DFT model. 
 -  For spin\-polarized DFT models, specify the up\- and down\-spin symmetries in a cell `{Symmetry_up, Symmetry_down}` where each of the `Symmetry_up` and `Symmetry_down` strings follow the above\-listed requirements. 
 ## Other properties
 
@@ -127,7 +127,7 @@ obj.initialize(DFT);
 ## Run\-time documentation
 ### `showDocumentation`
 
-Display the run\-time documentation for the specific configuration of a `QMol_DFT_eigs` object, wich must have been `initialize`d beforehand
+Display the run\-time documentation for the specific configuration of a `QMol_DFT_eigs` object, which must have been `initialize`d beforehand
 
 ```matlab
 ref = obj.showDocumentation;
@@ -158,7 +158,7 @@ E = obj.computeEigenstates(Vks);
 # Examples
 ## Simple eigen\-state computation
 
-First we create a spin\-restricred DFT models
+First we create a spin\-restricted DFT models
 
 ```matlab
 % Domain and atomic centers
@@ -215,7 +215,7 @@ E =
   -2.148472642273518
 ```
 
-Again, because the eigen\-state computation is performed with the (initial) electronic structure in the DFT object \-\- rather than self consistently \-\- the updated set of Kohn\-Sham orbitals is not an eigen\-state of the DFT Hamiltonian opetrator. We can check this by displaying the orbital energies and errors
+Again, because the eigen\-state computation is performed with the (initial) electronic structure in the DFT object \-\- rather than self consistently \-\- the updated set of Kohn\-Sham orbitals is not an eigen\-state of the DFT Hamiltonian operator. We can check this by displaying the orbital energies and errors
 
 ```matlab
 DFT.showEnergy('orbital');
@@ -264,7 +264,7 @@ eigSt.initialize(DFT);
 eigSt.showDocumentation;
 ```
 
-yielding (note the added symmetry information as comapred to above)
+yielding (note the added symmetry information as compared to above)
 
 ```
   * Eigen-state solver for DFT Hamiltonians           MATLAB eigs function
@@ -319,7 +319,7 @@ QMol_test.test('-summary','DFT_eigs');
 # For developers
 ## Other hidden class properties
 
-`QMol_DFT_eigs` defines a handful of additional transient and hidden properties to facilitate and speed up computations. These properties cannot be edited with the `set` method, nor by any function outisde of the object (`SetAccess=private` attribute).
+`QMol_DFT_eigs` defines a handful of additional transient and hidden properties to facilitate and speed up computations. These properties cannot be edited with the `set` method, nor by any function outside of the object (`SetAccess=private` attribute).
 
 ### `DFT`
 
