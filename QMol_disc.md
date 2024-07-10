@@ -701,7 +701,7 @@ Hp = obj.DFT_operatorPotential(Vks,p,0);
 ```
 
 -  This computes the action of the entire, including both explicit and implicit components, Kohn\-Sham potential operator described by the `Vks` object on the input wave function `p`. 
--  `p` and `Hp` are both `numel(``xspan``)-by-1` vectors respectively containing the discretization of the orbital to which the potential should be applied and its result. `Vks` is a [`QMol_DFT_Vks`](./QMol_DFT_Vks) object  
+-  `p` and `Hp` are both `numel(xspan)-by-1` vectors respectively containing the discretization of the orbital to which the potential should be applied and its result. `Vks` is a [`QMol_DFT_Vks`](./QMol_DFT_Vks) object  
 -  This method interface is provided to completeness, instead `Hp = Vks.applyPotential(p)` is recommended 
 
 For spin\-polarized models, apply the up\- and down\-spin Kohn\-Sham potential operators to a wave function respectively with
@@ -883,7 +883,7 @@ Additionally compute the errors for the wave functions
 [E,DE] = obj.SE_energyWaveFunction(Vks,wfcn);
 ```
 
--  For a wave function $\left|\psi \right\rangle$ , the error is defined as the positive real $\left\|\hat{\mathcal{H}} -E|\psi \rangle \right\|$ with the wave function energy $E$ defined as above. 
+-  For a wave function $\left|\psi \right\rangle$ , the error is defined as the positive real $\left\|(\hat{\mathcal{H}} -E)|\psi \rangle \right\|$ with the wave function energy $E$ defined as above. 
 
 ### `SE_operatorHamiltonian`
 
