@@ -1373,7 +1373,7 @@ end
 
 ### `saveRestartChildren`
 
-Save implementation\-specific info needed for retartd to the `restart` structure
+Save implementation\-specific info needed for restarting a TDSE calculation to the `restart` structure
 
 ```matlab
 methods (Access=protected)
