@@ -1,7 +1,3 @@
-_**Warning: This page has not been fully converted yet. Links won't work and (some) equations won't show properly.**_
-
-
-
 # `QMol_DFT_Vx_XX_conv`
 
 Exact exchange (XX) potential and functional.
@@ -20,7 +16,7 @@ $$
    , ~~~~~~ (1) 
 $$ 
 
-where ${\mathcal{V}}_{{\mathrm{e}\mathrm{e}}}$ is the (effective) electron\-electron interaction potential. The correspondsing exact\-exchange potential acting on a one\-electron wave functional is defined as
+where ${\mathcal{V}}_{{\mathrm{e}\mathrm{e}}}$ is the (effective) electron\-electron interaction potential. The corresponding exact\-exchange potential acting on a one\-electron wave functional is defined as
 
 $$ 
    {\hat{\mathcal{V}} } _{{\mathrm{XX}}} ~\phi (x) = - \sum _l n _l^{\uparrow } 
@@ -75,7 +71,7 @@ obj = QMol_DFT_Vx_XX_conv(name1,value1,name2,value2,___);
 ## Changing class properties
 ### `set`
 
-Update the `name` properties of an exact\-echange object to the specified `value`. Several `name-value` pairs can be specified consecutively. Suitable `name` is any of the electron\-interaction potential model and is case insensitive.
+Update the `name` properties of an exact\-exchange object to the specified `value`. Several `name-value` pairs can be specified consecutively. Suitable `name` is any of the electron\-interaction potential model and is case insensitive.
 
 ```matlab
 obj.set(name1,value1);
@@ -119,7 +115,7 @@ Initialize a `QMol_DFT_Vx_XX_conv` object and set the `isInitialized` flag to `t
 obj.initialize(DFT);
 ```
 
--  `DFT` is the [DFT\-model](./DFT.html) handle object, *i.e.*, [`QMol_DFT_spinPol`](./QMol_DFT_spinPol.html) or [`QMol_DFT_spinRes`](./QMol_DFT_spinRes.html), to which the LDA Slater exchange functional is attached. 
+-  `DFT` is the [DFT\-model](./DFT) handle object, *i.e.*, [`QMol_DFT_spinPol`](./QMol_DFT_spinPol) or [`QMol_DFT_spinRes`](./QMol_DFT_spinRes), to which the LDA Slater exchange functional is attached. 
 -  To avoid any mismatch in internal properties, `initialize` first `reset` the object before performing the initialization. 
 ## `Run-time documentation`
 ### `getMemoryProfile`
@@ -163,7 +159,7 @@ Hp = obj.applyPotential(p);
 ```
 
 -  **Note:** The exact\-exchange object must have its potential kernel properly set beforehand with `setPotentialKernel`. `applyPotential` does not perform or check for this initialization. 
--  `p` and `Hp` are both `numel(`[`disc`](./QMol_disc.html)`.xspan)-by-1` vectors respectively containing the discretization of the orbital to which the potential should be applied and its result. 
+-  `p` and `Hp` are both `numel(`[`disc`](./QMol_disc)`.xspan)-by-1` vectors respectively containing the discretization of the orbital to which the potential should be applied and its result. 
 
 For spin\-polarized models, apply the up\- and down\-spin exact\-exchange potential operators to a wave function, as in Eq. (2), respectively with
 
@@ -173,7 +169,7 @@ Hp = obj.applyPotential(p,false);
 ```
 
 -  **Note:** The exact\-exchange object must have its potential kernel properly set beforehand with `setPotentialKernel`. `applyPotential` does not perform or check for this initialization. 
--  `p` and `Hp` are both `numel(`[`disc`](./QMol_disc.html)`.xspan)-by-1` vectors respectively containing the discretization of the orbital to which the potential should be applied and its result. 
+-  `p` and `Hp` are both `numel(`[`disc`](./QMol_disc)`.xspan)-by-1` vectors respectively containing the discretization of the orbital to which the potential should be applied and its result. 
 
 ### `applyPotentialDerivative`
 
@@ -190,7 +186,7 @@ DVp = obj.applyPotentialDerivative(opt,p,false);    % Spin polarized, up-spin co
 
 -  **Note:** The exact\-exchange object must have its potential kernel properly set beforehand with `setPotentialKernel`. `applyPotentialDerivative` does not perform or check for this initialization. 
 -  `opt` is a character array specifying the type of calculation to be performed (see next). The type and shape of the output `DVp` is dictated by this option. 
--  `p` is a `numel(`[`disc`](./QMol_disc.html)`.xspan)-by-1` vector containing the discretization of the orbital to which the potential should be applied. 
+-  `p` is a `numel(`[`disc`](./QMol_disc)`.xspan)-by-1` vector containing the discretization of the orbital to which the potential should be applied. 
 -  For spin\-polarized models only, the third argument specify whether the up\- (`true`) or down\-spin (`false`) exact\-exchange potential derivative should be used. 
 
 **`opt = 'dipacc'`** computes the unweighted dipole\-acceleration contribution from the input orbital, defined as
@@ -207,13 +203,13 @@ Get the exact\-energy of Eq. (1) for the parent DFT object.
 E = obj.getEnergy;
 ```
 
--  This computes the exchange energy associated with the Kohn\-Sham orbitals in the parent [DFT model](./DFT.html).  
+-  This computes the exchange energy associated with the Kohn\-Sham orbitals in the parent [DFT model](./DFT).  
 -  The output scalar `E` contains the numerical evaluation of the exchange energy of Eq. (2).  
--  This is equivalent to, but more efficient than, `obj.getEnergy(DFT.getDensity)` with `DFT` being the same [DFT\-model](./DFT.html) handle object used to `initialize` the external\-potential object. 
+-  This is equivalent to, but more efficient than, `obj.getEnergy(DFT.getDensity)` with `DFT` being the same [DFT\-model](./DFT) handle object used to `initialize` the external\-potential object. 
 
 ### `getPotential`
 
-Get the exact\-exachange potential for the parent DFT object.
+Get the exact\-exchange potential for the parent DFT object.
 
 ```matlab
 V = obj.getPotential;
@@ -254,7 +250,7 @@ DV = obj.getPotentialDerivative(1);
 -  Note that `getPotentialDerivative` does not `initialize` the output potential gradient object `DV`. 
 -  Note that the first input `1` is required. This is to provide a uniform signature with higher dimension where the dimension along which the gradient component is considered must be specified. 
 
-Overwrite the exact\-exchage potential gradient in an existing Kohn\-Sham potential gradient object with any of
+Overwrite the exact\-exchange potential gradient in an existing Kohn\-Sham potential gradient object with any of
 
 ```matlab
 obj.getPotentialDerivative(1,[],DV);
@@ -282,7 +278,7 @@ Set the kernel for the `applyPotential`, and `applyPotentialDerivative` methods.
 obj.setPotentialKernel;
 ```
 
--  This creates a local copy of the parent [DFT model](./DFT.html) (used to `initialize` the object), which is temporarilly stored in the object. This copy is then used to when computing the action of the exact\-exchange potential (`applyPotential`) or the action its derivative (`applyPotentialDerivative`) onto one\-electron wave functions. 
+-  This creates a local copy of the parent [DFT model](./DFT) (used to `initialize` the object), which is temporarily stored in the object. This copy is then used to when computing the action of the exact\-exchange potential (`applyPotential`) or the action its derivative (`applyPotentialDerivative`) onto one\-electron wave functions. 
 -  This local copy is required because, *e.g.*, after applying the action of the exact\-exchange potential onto a Kohn\-Sham orbital with Eq. (2) the exact\-exchange potential operator is changed, which is often not the intended feature inside SCF or propagation intermediate steps. 
 # Examples
 
@@ -298,7 +294,7 @@ Create an exact\-exchange functional object with default parameters.
 V_X = QMol_DFT_Vx_XX_conv;
 ```
 
-Create a minimal [`DFT`\-model](./DFT.html) object required to `initialize` the exchange functional class and display the run\-time documentation.
+Create a minimal [`DFT`\-model](./DFT) object required to `initialize` the exchange functional class and display the run\-time documentation.
 
 ```matlab
 DFT = QMol_DFT_spinRes('discretization',disc,'occupation',[1 1 1]);
@@ -373,7 +369,7 @@ legend show
 
 # Test suite
 
-Run the test suite for the class in normal or [summary mode](./Test_suite.html) respectively with
+Run the test suite for the class in normal or [summary mode](./Test_suite) respectively with
 
 ```matlab
 QMol_test.test('DFT_Vx_XX_conv');
@@ -383,15 +379,15 @@ QMol_test.test('-summary','DFT_Vx_XX_conv');
 # For developers
 ## Other hidden class properties
 
-`QMol_DFT_Vx_XX_conv` defines a handful of additional transient/constant and hidden properties to facilitate and speed up computations. These properties cannot be edited with the `set` method, nor by any function outisde of the object (`SetAccess=private` attribute).
+`QMol_DFT_Vx_XX_conv` defines a handful of additional transient/constant and hidden properties to facilitate and speed up computations. These properties cannot be edited with the `set` method, nor by any function outside of the object (`SetAccess=private` attribute).
 
 ### `DFT`
 
-DFT\-model object  `[ [] (default) |` [`QMol_DFT_spinPol`](./QMol_DFT_spinPol.html) `handle object |` [`QMol_DFT_spinRes`](./QMol_DFT_spinRes.html) `handle object ]` 
+DFT\-model object  `[ [] (default) |` [`QMol_DFT_spinPol`](./QMol_DFT_spinPol) `handle object |` [`QMol_DFT_spinRes`](./QMol_DFT_spinRes) `handle object ]` 
 
--  This is a copy of the [DFT\-model](./DFT.html) handle object passed to `initialize`.  
--  Un\-initialized `QMol_DFT_Vx_XX_conv` objects, *i.e.*, `isInitialized` `== false` , have empty `DFT.` 
--  For practical reasons, `DFT` is editable by [`QMol_DFT`](./QMol_DFT.html) classes. 
+-  This is a copy of the [DFT\-model](./DFT) handle object passed to `initialize`.  
+-  Un\-initialized `QMol_DFT_Vx_XX_conv` objects, *i.e.*, `isInitialized == false` , have empty `DFT`. 
+-  For practical reasons, `DFT` is editable by [`QMol_DFT`](./QMol_DFT) classes. 
 ### KSO
 
 For spin\-restricted models, Kohn\-Sham orbital kernel `[ [] (default) | numel(DFT.disc.x))-by-numel(DFT.occ) matrix]`
@@ -436,7 +432,7 @@ The exact\-exchange energy of Eq. (1) is defined from Kohn\-Sham orbitals, not f
 E = obj.getEnergy(rho);
 ```
 
--  The one\-body density object `rho` is ignored and the exact\-exchange energy is computed like in `E = obj.``getEnergy``()`; i.e., using the Kohn\-Sham orbitals in the parent [DFT model](./DFT.html). 
+-  The one\-body density object `rho` is ignored and the exact\-exchange energy is computed like in `E = obj.getEnergy()`; i.e., using the Kohn\-Sham orbitals in the parent [DFT model](./DFT). 
 ### `getPotential`
 
 The exact\-exchange potential of Eq. (2) is defined from Kohn\-Sham orbitals, not from the one\-body density as is common in DFT functionals. To provide a common interface with other DFT functional objects, the `getPotential` method supports passing a one\-body density object argument.
@@ -447,7 +443,7 @@ obj.getPotential(rho,V);        % use existing potential object
 obj.getPotential(rho,V,false);
 ```
 
--  The one\-body density object `rho` is ignored and the exact\-exchange potential is returned like in `V = obj.``getPotential``()`. 
+-  The one\-body density object `rho` is ignored and the exact\-exchange potential is returned like in `V = obj.getPotential()`. 
 
 ### `getPotentialDerivative`
 
@@ -459,7 +455,7 @@ obj.getPotentialDerivative(1,rho,DV);       % use existing potential object
 obj.getPotentialDerivative(1,rho,DV,false);
 ```
 
--  The one\-body density object `rho` is ignored and the exact\-exchange potential is returned like in `DV = obj.``getPotentialDerivative``()`. 
+-  The one\-body density object `rho` is ignored and the exact\-exchange potential is returned like in `DV = obj.getPotentialDerivative()`. 
 # References
 
 \[Baker 2015\] T.E. Baker, E.M. Stoudenmire, L.O. Wagner, K. Burke, and S.R. White, "One\-dimensional mimicking of electronic structure: The case for exponentials," Physical Review B 91, 235141 (2015).
