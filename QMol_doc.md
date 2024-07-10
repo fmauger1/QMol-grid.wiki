@@ -1,6 +1,3 @@
-_**Warning: This page has not been fully converted yet. Links won't work and (some) equations won't show properly.**_
-
-
 # `QMol_doc`
 
 Parent documentation class.
@@ -62,7 +59,7 @@ QMol_doc.showFooter;
 ```
 ### showVersion
 
-Display formated version, last\-modified date, and author information
+Display formatted version, last\-modified date, and author information
 
 ```matlab
 QMol_doc.showVersion('00.00.000','00/00/0000','Author');
@@ -100,11 +97,11 @@ Display the list of selected bibliographic references
 QMol_doc.showBibliography({'ref1','ref2',___})
 ```
 
-The input cell vector contains the list of bibliographic codes for the references to be cited. Codes are case insensitive and can be repeated. The `showBibliography` automatically sort them aphabetically and removes duplicates to produce a condensed list of references. The list of citable references and their associated codes is available [here](./Documentation.html).
+The input cell vector contains the list of bibliographic codes for the references to be cited. Codes are case insensitive and can be repeated. The `showBibliography` automatically sort them alphabetically and removes duplicates to produce a condensed list of references. The list of citable references and their associated codes is available [here](./Documentation).
 
 # Test suite
 
-For consistency with the rest of the QMol\-grid package, `QMol_doc` defines an associated test suite. Run the test suite for the class in normal or [summary mode](./Test_suite.html) respectively with
+For consistency with the rest of the QMol\-grid package, `QMol_doc` defines an associated test suite. Run the test suite for the class in normal or [summary mode](./Test_suite) respectively with
 
 ```matlab
 QMol_test.test('doc');
@@ -137,5 +134,5 @@ Note that the specific name of the run\-time documentation method might not be `
 The list of kernel components is not automatically generated and one need to add the relevant entry in the `showComponents` method.
 
 # Notes
--  `QMol_doc` was intorduced in version 01.00. 
--  Run\-time documentation features were moved from [`QMol_suite`](./QMol_suite.html) in version 01.10. 
+-  `QMol_doc` was introduced in version 01.00. 
+-  Run\-time documentation features were moved from [`QMol_suite`](./QMol_suite) in version 01.10. 
