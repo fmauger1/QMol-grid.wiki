@@ -137,7 +137,7 @@ yielding (removing the license and funding disclaimers)
     Interaction pot. = @(x)1./sqrt(x.^2+2) (elec.-elec.)
     V-01.21.000 (06/17/2024)                                     F. Mauger
   * Slater-exchange functional           local-density approximation (LDA)
-    for a one-dimensional (1D) soft-Coulomb electron-electron interation
+    for a one-dimensional (1D) soft-Coulomb electron-electron interaction
     potential, of the form
         Vee(x) = -1 / sqrt( x^2 + 1.41^2 )
     The LDA Slater exchange is approximated by the scaled energy-per-
@@ -148,12 +148,12 @@ yielding (removing the license and funding disclaimers)
     parameters alpha, beta, gamma and m are obtained by fit against the
     exact LDA exchange potential, with average-density self-interaction
     correction (ADSIC) [Legrand 2002].
-    V-01.21.000 (06/17/2024)                                     F. Mauger
+    V-01.21.001 (07/10/2024)                                     F. Mauger
   * Correlation functional               local-density approximation (LDA)
-    for the one-dimensional (1D) soft-Coulomb electron-electron interaction
-    potential Vee(x) = 1 / sqrt( x^2 + 1 ) [Helbig 2011], with an average-
-    density self-interaction correction (ADSIC) [Legrand 2002].
-    V-01.21.000 (06/17/2024)                                     F. Mauger
+    for a one-dimensional (1D) soft-Coulomb electron-electron interaction
+    potential of the form Vee(x) = 1 / sqrt( x^2 + 1 ) [Helbig 2011], with
+    an average-density self-interaction correction (ADSIC) [Legrand 2002].
+    V-01.21.001 (07/10/2024)                                     F. Mauger
 
 === System model =========================================================
   * Electronic structure                                Kohn-Sham orbitals
