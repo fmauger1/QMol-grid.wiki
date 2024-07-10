@@ -242,19 +242,19 @@ For internal use `QMol_DFT_Vks_basis` defines additional transient properties. T
 Matrix representation of the explicit part of the Kohn\-Sham potential `[ square matrix (default []) ]`
 
 -  `mV` is computed at the initialization of the object 
--  It is defined as `mV(k,l) = sum(conj(disc.v(:,k)).\*obj.V.\*disc.v(:,l))\*disc.dx`
+-  It is defined as `mV(k,l) = sum(conj(disc.v(:,k)).*obj.V.*disc.v(:,l))*disc.dx`
 ### `mVup`
 
 Matrix representation of the explicit part of the spin\-up channel Kohn\-Sham potential `[ square matrix (default []) ]`
 
 -  `mVup` is computed at the initialization of the object 
--  It is defined as `mVup(k,l) = sum(conj(disc.v(:,k)).\*obj.Vup.\*disc.v(:,l))\*disc.dx`
+-  It is defined as `mVup(k,l) = sum(conj(disc.v(:,k)).*obj.Vup.*disc.v(:,l))*disc.dx`
 ### `mVdw`
 
 Matrix representation of the explicit part of the spin\-down channel Kohn\-Sham potential `[ square matrix (default []) ]`
 
 -  `mVdw` is computed at the initialization of the object 
--  It is defined as `mVdw(k,l) = sum(conj(disc.v(:,k)).\*obj.Vdw.\*disc.v(:,l))\*disc.dx`
+-  It is defined as `mVdw(k,l) = sum(conj(disc.v(:,k)).*obj.Vdw.*disc.v(:,l))*disc.dx`
 # Notes
 -  `QMol_DFT_Vks_basis` was introduced in version 01.00 
 -  Version 01.10 integrated initialization with a [domain discretization](./Discretization) object 
