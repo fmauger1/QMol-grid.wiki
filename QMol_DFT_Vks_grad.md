@@ -1,7 +1,3 @@
-_**Warning: This page has not been fully converted yet. Links won't work and (some) equations won't show properly.**_
-
-
-
 # `QMol_DFT_Vks_grad`
 
 Kohn\-Sham\-potential gradient operator object.
@@ -20,30 +16,30 @@ The `QMol_DFT_Vks` class defines the following public get\-access properties; ea
 Discretization of the explicit part of the Kohn\-Sham potential gradient `[ vector (default []) ]`
 
 -  For spin restricted DFT model; irrelevant for spin restricted ones. 
--  Properly allocated `potentialGradient` is a `numel(`[`disc`](./QMol_disc.html)`.xspan)-by-1` vector matching the [domain discretization](./Discretization.html) of the associated (TD)DFT model. 
+-  Properly allocated `potentialGradient` is a `numel(`[`disc`](./QMol_disc)`.xspan)-by-1` vector matching the [domain discretization](./Discretization) of the associated (TD)DFT model. 
 
 ### `potentialGradientUp (DVup)`
 
 Discretization of the explicit part of the up\-spin channel Kohn\-Sham potential gradient `[ vector (default []) ]`
 
 -  For spin polarized DFT model; irrelevant for spin restricted ones. 
--  Properly allocated `potentialGradientUp` is a `numel(`[`disc`](./QMol_disc.html)`.xspan)-by-1` vector matching the [domain discretization](./Discretization.html) of the associated (TD)DFT model. 
+-  Properly allocated `potentialGradientUp` is a `numel(`[`disc`](./QMol_disc)`.xspan)-by-1` vector matching the [domain discretization](./Discretization) of the associated (TD)DFT model. 
 
 ### `potentialGradientDown (DVdw)`
 
 Discretization of the explicit part of the down\-spin channel Kohn\-Sham potential gradient `[ vector (default []) ]`
 
 -  For spin polarized DFT model; irrelevant for spin restricted ones. 
--  Properly allocated `potentialGradientDown` is a `numel(`[`disc`](./QMol_disc.html)`.xspan)-by-1` vector matching the [domain discretization](./Discretization.html) of the associated (TD)DFT model. 
+-  Properly allocated `potentialGradientDown` is a `numel(`[`disc`](./QMol_disc)`.xspan)-by-1` vector matching the [domain discretization](./Discretization) of the associated (TD)DFT model. 
 
 ### `potentialGradientImplicit (DVimp)`
 
-Implicit components of the Kohn\-Sham potential gradient `[ cell of hangle functions (default {}) ]` 
+Implicit components of the Kohn\-Sham potential gradient `[ cell of handle functions (default {}) ]` 
 
 -  For both spin restricted and polarized models, holds the implicit components of the Kohn\-Sham potential gradient. Implicit potential are defined through their action on orbitals instead of the value\-at\-grid\-point their explicit counterparts. 
 -  Each component of `potentialGradientImplicit` contains a handle function describing one implicit\-potential gradient component. 
--  For spin resctricted models, the signature for implicit\-potential gradient components is `Hp = funV(p)`. `p` and `Hp` are both `numel(`[`disc`](./QMol_disc.html)`.xspan)-by-1` vectors respectively containing the discretization of the orbital to which the potential gradient should be applied and its result. 
--  For spin polarized models, the signature for implicit\-potential gradient components is `Hp = funV(p,isUp)`. `p` and `Hp` are both `numel(`[`disc`](./QMol_disc.html)`.xspan)-by-1` vectors respectively containing the discretization of the orbital to which the potential gradient should be applied and its result. The second logical input `isUp` specifies whether applying the up\- (`true`) or down\-spin (`false`) potential gradient operator to the input orbital. 
+-  For spin resctricted models, the signature for implicit\-potential gradient components is `Hp = funV(p)`. `p` and `Hp` are both `numel(`[`disc`](./QMol_disc)`.xspan)-by-1` vectors respectively containing the discretization of the orbital to which the potential gradient should be applied and its result. 
+-  For spin polarized models, the signature for implicit\-potential gradient components is `Hp = funV(p,isUp)`. `p` and `Hp` are both `numel(`[`disc`](./QMol_disc)`.xspan)-by-1` vectors respectively containing the discretization of the orbital to which the potential gradient should be applied and its result. The second logical input `isUp` specifies whether applying the up\- (`true`) or down\-spin (`false`) potential gradient operator to the input orbital. 
 ### `isSpinPol`
 
 Whether the Kohn\-Sham potential gradient is spin polarized (`true`) or spin restricted (`false`). `isSpinPol` is used by other classes to determine whether they should use the `potentialGradient` or `potentialGradientUp` and `potentialGradientDown` properties, and the proper interface for any `potentialGradientImplicit` component, in their calculations.
@@ -166,9 +162,9 @@ For spin restricted DFT models, add an explicit potential gradient component to 
 obj.add(1,DV);
 ```
 
--  This performs the in\-place addition `potentialGradient` `=` `potentialGradient` `+ DV` . 
--  The input `DV` should be a `numel(`[`disc`](./QMol_disc.html)`.xspan)-by-1` vector matching the [domain discretization](./Discretization.html) of the associated (TD)DFT model. 
--  Note that the first input `1` is required. This is to provide a nuiform signature with higher dimension where the dimension along which the gradient component is provided must be specified. 
+-  This performs the in\-place addition `potentialGradient = potentialGradient + DV` . 
+-  The input `DV` should be a `numel(`[`disc`](./QMol_disc)`.xspan)-by-1` vector matching the [domain discretization](./Discretization) of the associated (TD)DFT model. 
+-  Note that the first input `1` is required. This is to provide a uniform signature with higher dimension where the dimension along which the gradient component is provided must be specified. 
 
 For spin polarized DFT models, add the same explicit potential gradient components to both the up\- and down\-spin components of a `QMol_DFT_Vks_grad` object.
 
@@ -176,8 +172,8 @@ For spin polarized DFT models, add the same explicit potential gradient componen
 obj.add(1,DV);
 ```
 
--  This performs the in\-place additions `potentialGradientUp` `=` `potentialGradientUp` `+ DV`  and `potentialGradientDown` `=` `potentialGradientDown` `+ DV` . 
--  The input D`V` should be a `numel(`[`disc`](./QMol_disc.html)`.xspan)-by-1` vector matching the [domain discretization](./Discretization.html) of the associated (TD)DFT model. 
+-  This performs the in\-place additions `potentialGradientUp = potentialGradientUp + DV`  and `potentialGradientDown = potentialGradientDown + DV`. 
+-  The input `DV` should be a `numel(`[`disc`](./QMol_disc)`.xspan)-by-1` vector matching the [domain discretization](./Discretization) of the associated (TD)DFT model. 
 -  Note that the first input `1` is required. This is to provide a uniform signature with higher dimension where the dimension along which the gradient component is provided must be specified. 
 
 For spin polarized DFT models, add different explicit potential gradient components to the up\- and down\-spin components of a `QMol_DFT_Vks_grad` object.
@@ -186,8 +182,8 @@ For spin polarized DFT models, add different explicit potential gradient compone
 obj.add(1,DVup,DVdown);
 ```
 
--  This performs the in\-place additions `potentialGradientUp` `=` `potentialGradientUp` `+ DVup`  and `potentialGradientDown` `=` `potentialGradientDown` `+ DVdown` . 
--  The inputs `DVup` and `DVdown` should each be `numel(`[`disc`](./QMol_disc.html)`.xspan)-by-1` vector matching the [domain discretization](./Discretization.html) of the associated (TD)DFT model. 
+-  This performs the in\-place additions `potentialGradientUp = potentialGradientUp + DVup`  and `potentialGradientDown = potentialGradientDown + DVdown`. 
+-  The inputs `DVup` and `DVdown` should each be `numel(`[`disc`](./QMol_disc)`.xspan)-by-1` vector matching the [domain discretization](./Discretization) of the associated (TD)DFT model. 
 -  Replace any of `DVup` and `DVdown` by scalar `0` to add an explicit potential gradient component solely to the other spin channel. 
 -  Note that the first input `1` is required. This is to provide a uniform signature with higher dimension where the dimension along which the gradient component is provided must be specified. 
 
@@ -198,8 +194,8 @@ obj.add(1,funDV);
 ```
 
 -  `funDV` is a function handle describing the implicit\-potential gradient component (which is then added to the `potentialGradientImplicit` list). 
--  For spin resctricted models, the signature for the input function handle is `Hp = funDV(p)`. `p` and `Hp` are both `numel(`[`disc`](./QMol_disc.html)`.xspan)-by-1` vectors respectively containing the discretization of the orbital to which the potential gradient should be applied and its result. 
--  For spin polarized models, the signature for the input function handle is `Hp = funDV(p,isUp)`. `p` and `Hp` are both `numel(`[`disc`](./QMol_disc.html)`.xspan)-by-1` vectors respectively containing the discretization of the orbital to which the potential gradient should be applied and its result. The second logical input `isUp` specifies whether applying the up\- (`true`) or down\-spin (`false`) potential operator to the input orbital. 
+-  For spin restricted models, the signature for the input function handle is `Hp = funDV(p)`. `p` and `Hp` are both `numel(`[`disc`](./QMol_disc)`.xspan)-by-1` vectors respectively containing the discretization of the orbital to which the potential gradient should be applied and its result. 
+-  For spin polarized models, the signature for the input function handle is `Hp = funDV(p,isUp)`. `p` and `Hp` are both `numel(`[`disc`](./QMol_disc)`.xspan)-by-1` vectors respectively containing the discretization of the orbital to which the potential gradient should be applied and its result. The second logical input `isUp` specifies whether applying the up\- (`true`) or down\-spin (`false`) potential operator to the input orbital. 
 -  Note that the first input `1` is required. This is to provide a uniform signature with higher dimension where the dimension along which the gradient component is provided must be specified. 
 ### `applyPotential`
 
@@ -210,8 +206,8 @@ Hp = obj.applyPotentialGradient(1,p);
 ```
 
 -  This computes the action of the entire \-\- including both explicit and implicit components \-\- Kohn\-Sham potential gradient operator on the input wave function `p`. All implicit components require the associated functional object to have their potential kernels properly set beforehand (with `setPotentialKernel` \-\- see the functional documentation). `applyPotential` does not perform or check for this initialization. 
--  `p` and `Hp` are both `numel(`[`disc`](./QMol_disc.html)`.xspan)-by-1` vectors respectively containing the discretization of the orbital to which the potential gradient should be applied and its result. 
--  `applyPotentialGradient` requires the Kohn\-Sham potential gradient object to have been initialized with a [domain discretization](./Discretization.html). 
+-  `p` and `Hp` are both `numel(`[`disc`](./QMol_disc)`.xspan)-by-1` vectors respectively containing the discretization of the orbital to which the potential gradient should be applied and its result. 
+-  `applyPotentialGradient` requires the Kohn\-Sham potential gradient object to have been initialized with a [domain discretization](./Discretization). 
 -  Note that the first input `1` is required. This is to provide a uniform signature with higher dimension where the dimension along which the gradient component is applied must be specified. 
 
 For spin\-polarized models, apply the up\- and down\-spin Kohn\-Sham potential gradient operators to a wave function respectively with
@@ -222,16 +218,16 @@ Hp = obj.applyPotentialGradient(1,p,false);
 ```
 
 -  This computes the action of the entire \-\- including both explicit and implicit components \-\- Kohn\-Sham potential gradient operator on the input wave function `p`. All implicit components require the associated functional object to have their potential kernels properly set beforehand (with `setPotentialKernel` \-\- see the functional documentation). `applyPotential` does not perform or check for this initialization. 
--  `p` and `Hp` are both `numel(`[`disc`](./QMol_disc.html)`.xspan)-by-1` vectors respectively containing the discretization of the orbital to which the potential gradient should be applied and its result. 
--  `applyPotentialGradient` requires the Kohn\-Sham potential object to have been initialized with a [domain discretization](./Discretization.html). 
+-  `p` and `Hp` are both `numel(`[`disc`](./QMol_disc)`.xspan)-by-1` vectors respectively containing the discretization of the orbital to which the potential gradient should be applied and its result. 
+-  `applyPotentialGradient` requires the Kohn\-Sham potential object to have been initialized with a [domain discretization](./Discretization). 
 -  Note that the first input `1` is required. This is to provide a uniform signature with higher dimension where the dimension along which the gradient component is applied must be specified. 
 # Examples
 
-Most users will not use Kohn\-Sham potential gradient objects directly or will get them indirectly, through [DFT](./DFT.html) and [TDDFT](./TDDFT.html) simulations \-\- see their respective documentations for examples.
+Most users will not use Kohn\-Sham potential gradient objects directly or will get them indirectly, through [DFT](./DFT) and [TDDFT](./TDDFT) simulations \-\- see their respective documentations for examples.
 
 # Test suite
 
-Run the test suite for the class in normal or [summary mode](./Test_suite.html) respectively with
+Run the test suite for the class in normal or [summary mode](./Test_suite) respectively with
 
 ```matlab
 QMol_test.test('DFT_Vks_grad');
@@ -239,10 +235,10 @@ QMol_test.test('-summary','DFT_Vks_grad');
 ```
 # For developers
 
-`QMol_DFT_Vks_grad` implements a streamlined version of the `clear` all method, since it might be called frequently in [DFT](./DFT.html) and [TDDFT](./TDDFT.html) computations. If adding properties to the class, the streamlined `clear` all must be updated accordingly.
+`QMol_DFT_Vks_grad` implements a streamlined version of the `clear` all method, since it might be called frequently in [DFT](./DFT) and [TDDFT](./TDDFT) computations. If adding properties to the class, the streamlined `clear` all must be updated accordingly.
 
 
-`QMol_DFT_Vks_grad` overloads [`QMol_suite`](./QMol_suite.html).
+`QMol_DFT_Vks_grad` overloads [`QMol_suite`](./QMol_suite).
 
 # Notes
 -  `QMol_DFT_Vks_grad` was introduced in version 01.10. 
