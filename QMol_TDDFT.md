@@ -1,7 +1,3 @@
-_**Warning: This page has not been fully converted yet. Links won't work and (some) equations won't show properly.**_
-
-
-
 # `QMol_TDDFT`
 
 Parent class for time\-dependent density\-functional theory (TDDFT) model objects.
@@ -11,7 +7,7 @@ Parent class for time\-dependent density\-functional theory (TDDFT) model object
 `QMol_TDDFT` defines an abstract class for the time propagation of DFT models. It is designed to be agnostic of (i) the model dimension, (ii) the chosen discretization (Cartesian grid or basis), and (ii) spin polarized or restricted configuration. These are to be handled by the specific TDDFT\-implementation classes and their components.
 
 
-`QMol_TDDFT` defines many peoperties and methods. Here we only document the ones visible to end users and implementation\-specific overloading classes (public or protected access attributes). We provide a quick overview of the requirements of implementation\-specific classes for defining actual TDDFT propagation schemes.
+`QMol_TDDFT` defines many properties and methods. Here we only document the ones visible to end users and implementation\-specific overloading classes (public or protected access attributes). We provide a quick overview of the requirements of implementation\-specific classes for defining actual TDDFT propagation schemes.
 
 <a name="beginToc"></a>
 
@@ -62,7 +58,7 @@ Parent class for time\-dependent density\-functional theory (TDDFT) model object
  
 &emsp;[Additional optional methods to overload](#additional-optional-methods-to-overload)
  
-[Bourdary absorber](#bourdary-absorber)
+[Boundary absorber](#boundary-absorber)
  
 &emsp;[Mask function](#mask-function)
  
@@ -80,12 +76,12 @@ Parent class for time\-dependent density\-functional theory (TDDFT) model object
 
 Whether to display progress of the TDDFT calculations as they go on `[ true (default) | false ]`
 
-### `time (T)`
+### `time (T)` 
 
 Time propagation vector `[ vector (default []) ]`
 
 -  In all TDDFT propagation simulations `T(1)` specifies the starting time and `T(end)` the ending time. 
--  In forward time propagation simulations (`timeStep` `> 0` ) time values in `T` must be all increasing, while for backward time propagation (`timeStep` `< 0` ) they must be all decreasing. Time increments in the vector `T` need not be equally spaced. 
+-  In forward time propagation simulations (`timeStep > 0` ) time values in `T` must be all increasing, while for backward time propagation (`timeStep < 0` ) they must be all decreasing. Time increments in the vector `T` need not be equally spaced. 
 -  When `display` is activated, `T` specifies the intermediary times for the time\-propagation progress display. 
 -  `T` is also the default time sampling for saved results that do not define their own. 
 -  Note that the time step used in TDDFT propagations is set independently of `T`. 
@@ -94,16 +90,16 @@ Time propagation vector `[ vector (default []) ]`
 
 Time step used for the time propagation  `[ scalar (default 0.01) ]` 
 
--  Positive (resp. negative) `timeStep` define forward (resp. ackward) time propagation. 
+-  Positive (resp. negative) `timeStep` define forward (resp. backward) time propagation. 
 
 ### `absorbingBoundary (ABC)`
 
 Absorber at the edges of the domain `[ [] (default) | mask object | CAP object ]`
 
 -  The boundary absorber aims at eliminating outgoing wave packets from the discretization domain and avoid spurious reflections at the edges of the domain. 
--  Empty `absorbingBoundary` does not implement any absorbing boundary method and any part of the wave packet reaching the edges of the domain will be reflected (or articifially reappears on the other side of the domain through periodic effects). 
+-  Empty `absorbingBoundary` does not implement any absorbing boundary method and any part of the wave packet reaching the edges of the domain will be reflected (or artificially reappears on the other side of the domain through periodic effects). 
 -  Mask absorbers are applied at the end of each propagation step. They are the easiest to use and implement but are first order, irrespective of the order of the time propagation scheme. See below for details on the required interface for absorbing mask classes. 
--  Complex absorbing potentials (CAPs) are integrated within the propagation scheme, as an imaginary potential term that causes exponential decay of the wave packet at the edges.Under the rihgt circumstances, CAPs can preserve the order of the propagation schemes. See below for details on the required interface for CAP classes. 
+-  Complex absorbing potentials (CAPs) are integrated within the propagation scheme, as an imaginary potential term that causes exponential decay of the wave packet at the edges.Under the right circumstances, CAPs can preserve the order of the propagation schemes. See below for details on the required interface for CAP classes. 
 
 ### `externalField (EF)`
 
@@ -114,7 +110,7 @@ External driving field `[ [] (default) | field object ]`
 
 ## Save the DFT object into individual files
 
-During the time propagation, copies of the DFT object can be saved in separate MATLAB files.
+During the time propagation, copies of the DFT object can be saved in separate MATLAB files. 
 
 ### `saveDFT (sDFT)`
 
@@ -122,19 +118,19 @@ Activate saving the DFT object into separate files `[ true | false (default) ]`
 
 ### `saveDFTFileName (sDFTF)`
 
-Name for the files in which the DFT objects are saved `[ chracter array (default 'QMolGrid--TDDFT--DFT') ]`
+Name for the files in which the DFT objects are saved `[ character array (default 'QMolGrid--TDDFT--DFT') ]`
 
 -  The DFT objects saved at different times are put in separate MATLAB (.mat.) file, with names starting with `saveDFTFileName` to which the iteration index is appended. Each file produced also contains a scalar variable `t` with the time information. 
 -  One may specify a location where to create the files by indicating the folder path in `saveDFTFileName` 
--  `saveDFTFileName` is irrelevant when `saveDFT` `== false`  
+-  `saveDFTFileName` is irrelevant when `saveDFT == false`  
 
 ### `saveDFTTime (sDFTT)`
 
 Times at which to save the DFT object into a file `[ [] (default) | positive scalar | negative integer | vector | 'all' ]`
 
 -  Empty `saveDFTTime` uses the same values as in `time` for when to save the DFT object into MATLAB files. 
--  A positive scalar specifies the sampling time step when to save the DFT object into MATLAB files. For forward time propagation, it is equivalent to time`(1):saveDFTTime:`time`(end)`, and for backward ones to time`(1):-saveDFTTime:`time`(end)`. 
--  A negative integer specifies the number of propagation time steps between saves. For forward time propagation, it is equivalent to time`(1):abs(saveDFTTime)\`*`timeStep``:`time`(end)`, and for backward ones to time`(1):-abs(saveDFTTime)\`*`timeStep``:`time`(end)`. 
+-  A positive scalar specifies the sampling time step when to save the DFT object into MATLAB files. For forward time propagation, it is equivalent to `time(1):saveDFTTime:time(end)`, and for backward ones to `time(1):-saveDFTTime:time(end)`. 
+-  A negative integer specifies the number of propagation time steps between saves. For forward time propagation, it is equivalent to `time(1):abs(saveDFTTime)*timeStep:time(end)`, and for backward ones to `time(1):-abs(saveDFTTime)*timeStep:time(end)`. 
 -  A vector provides user\-defined times at which to save the DFT object to a MATLAB file. 
 -  `'all'` saves the DFT object into a MATLAB file after every time step. Warning: this is slow and may result in a very large number of file and/or large disk usage. 
 -  See the note on how intermediate time saving is performed during the TDDFT propagation below. 
@@ -159,8 +155,8 @@ Index of the Kohn\-Sham orbitals for which to compute the orbital\-resolved dipo
 Times at which to compute and save the dipole signal `[ [] (default) | positive scalar | negative integer | vector | 'all' ]`
 
 -  Empty `saveDipoleTime` uses the same values as in `time` for when to compute and save the dipole signal. 
--  A positive scalar specifies the sampling time step between successive computations of the dipole signal. For forward time propagation, it is equivalent to time`(1):saveDipoleTime:`time`(end)`, and for backward ones to time`(1):-saveDipoleTime:`time`(end)`. 
--  A negative integer specifies the number of propagation time steps between dipole\-signal computations. For forward time propagation, it is equivalent to time`(1):abs(saveDipoleTime)\`*`timeStep``:`time`(end)`, and for backward ones to time`(1):-abs(saveDipoleTime)\`*`timeStep``:`time`(end)`. 
+-  A positive scalar specifies the sampling time step between successive computations of the dipole signal. For forward time propagation, it is equivalent to `time(1):saveDipoleTime:time(end)`, and for backward ones to `time(1):-saveDipoleTime:time(end)`. 
+-  A negative integer specifies the number of propagation time steps between dipole\-signal computations. For forward time propagation, it is equivalent to `time(1):abs(saveDipoleTime)*timeStep:time(end)`, and for backward ones to `time(1):-abs(saveDipoleTime)*timeStep:time(end)`. 
 -  A vector provides user\-defined times at which to compute and save the dipole signal. 
 -  `'all'` computes and saves the dipole signal after every time step. Warning: this is may be slow. 
 -  See the note on how intermediate time saving is performed during the TDDFT propagation below. 
@@ -184,8 +180,8 @@ Index of the Kohn\-Sham orbitals for which to compute the orbital\-resolved dipo
 Times at which to compute and save the dipole velocity signal `[ 'dipole' (default) | positive scalar | negative integer | vector | 'all' ]`
 
 -  `'dipole'` `saveDipoleVelocityTime` uses the same times as for `saveDipoleTime`  
--  A positive scalar specifies the sampling time step between successive computations of the dipole velocity signal. For forward time propagation, it is equivalent to time`(1):saveDipoleVelocityTime:`time`(end)`, and for backward ones to time`(1):-saveDipoleVelocityTime:`time`(end)`. 
--  A negative integer specifies the number of propagation time steps between dipole\-velocity\-signal computations. For forward time propagation, it is equivalent to time`(1):abs(saveDipoleVelocityTime)\`*`timeStep``:`time`(end)`, and for backward ones to time`(1):-abs(saveDipoleVelocityTime)\`*`timeStep``:`time`(end)`. 
+-  A positive scalar specifies the sampling time step between successive computations of the dipole velocity signal. For forward time propagation, it is equivalent to `time(1):saveDipoleVelocityTime:time(end)`, and for backward ones to `time(1):-saveDipoleVelocityTime:time(end)`. 
+-  A negative integer specifies the number of propagation time steps between dipole\-velocity\-signal computations. For forward time propagation, it is equivalent to `time(1):abs(saveDipoleVelocityTime)*timeStep:time(end)`, and for backward ones to `time(1):-abs(saveDipoleVelocityTime)*timeStep:time(end)`. 
 -  A vector provides user\-defined times at which to compute and save the dipole velocity signal. 
 -  `'all'` computes and saves the dipole velocity signal after every time step. Warning: this is may be slow. 
 -  See the note on how intermediate time saving is performed during the TDDFT propagation below. 
@@ -209,8 +205,8 @@ Index of the Kohn\-Sham orbitals for which to compute the orbital\-resolved dipo
 Times at which to compute and save the dipole acceleration signal `[ 'dipole' (default) | positive scalar | negative integer | vector | 'all' ]`
 
 -  `'dipole'` `saveDipoleAccelerationTime` uses the same times as for `saveDipoleTime`  
--  A positive scalar specifies the sampling time step between successive computations of the dipole acceleration signal. For forward time propagation, it is equivalent to time`(1):saveDipoleAccelerationTime:`time`(end)`, and for backward ones to time`(1):-saveDipoleAccelerationTime:`time`(end)`. 
--  A negative integer specifies the number of propagation time steps between dipole\-acceleration\-signal computations. For forward time propagation, it is equivalent to time`(1):abs(saveDipoleAccelerationTime)\`*`timeStep``:`time`(end)`, and for backward ones to time`(1):-abs(saveDipoleAccelerationTime)\`*`timeStep``:`time`(end)`. 
+-  A positive scalar specifies the sampling time step between successive computations of the dipole acceleration signal. For forward time propagation, it is equivalent to `time(1):saveDipoleAccelerationTime:time(end)`, and for backward ones to `time(1):-saveDipoleAccelerationTime:time(end)`. 
+-  A negative integer specifies the number of propagation time steps between dipole\-acceleration\-signal computations. For forward time propagation, it is equivalent to `time(1):abs(saveDipoleAccelerationTime)*timeStep:time(end)`, and for backward ones to `time(1):-abs(saveDipoleAccelerationTime)*timeStep:time(end)`. 
 -  A vector provides user\-defined times at which to compute and save the dipole acceleration signal. 
 -  `'all'` computes and saves the dipole acceleration signal after every time step. Warning: this is may be slow. 
 -  See the note on how intermediate time saving is performed during the TDDFT propagation below. 
@@ -225,8 +221,8 @@ Whether to track the DFT energy during the TDDFT propagation `[ true | false (de
 Times at which to compute and save the DFT energy `[ [] (default) | positive scalar | negative integer | vector | 'all' ]`
 
 -  Empty `saveEnergyDFTTime` uses the same values as in `time` for when to compute and save the DFT energy 
--  A positive scalar specifies the sampling time step between successive computations of the DFT energy. For forward time propagation, it is equivalent to time`(1):saveEnergyDFTTime:`time`(end)`, and for backward ones to time`(1):-saveEnergyDFTTime:`time`(end)`. 
--  A negative integer specifies the number of propagation time steps between DFT\-energy computations. For forward time propagation, it is equivalent to time`(1):abs(saveEnergyDFTTime)\`*`timeStep``:`time`(end)`, and for backward ones to time`(1):-abs(saveEnergyDFTTime)\`*`timeStep``:`time`(end)`. 
+-  A positive scalar specifies the sampling time step between successive computations of the DFT energy. For forward time propagation, it is equivalent to `time(1):saveEnergyDFTTime:time(end)`, and for backward ones to `time(1):-saveEnergyDFTTime:time(end)`. 
+-  A negative integer specifies the number of propagation time steps between DFT\-energy computations. For forward time propagation, it is equivalent to `time(1):abs(saveEnergyDFTTime)*timeStep:time(end)`, and for backward ones to `time(1):-abs(saveEnergyDFTTime)*timeStep:time(end)`. 
 -  A vector provides user\-defined times at which to compute and save the DFT energy. 
 -  `'all'` computes and saves the DFT energy after every time step. Warning: this is may be slow. 
 -  See the note on how intermediate time saving is performed during the TDDFT propagation below. 
@@ -239,10 +235,10 @@ Whether to track the orbital energies during the TDDFT propagation `[ true | fal
 
 Times at which to compute and save the Kohn\-Sham orbital energies `[ [] (default) | positive scalar | negative integer | vector | 'all' ]`
 
--  For a Kohn\-Sham orbital $|\phi \rangle$ , the orbital energy is defined as $\langle \phi |{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} |\phi \rangle$ with ${\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}}$ the DFT Hamiltonian operator. 
+-  For a Kohn\-Sham orbital $`|\phi \rangle`$, the orbital energy is defined as $`\langle \phi |{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} |\phi \rangle$ with ${\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}}`$ the DFT Hamiltonian operator. 
 -  Empty `saveEnergyOrbitalTime` uses the same values as in `time` for when to compute and save the Kohn\-Sham orbital energies 
--  A positive scalar specifies the sampling time step between successive computations of the Kohn\-Sham orbital energies. For forward time propagation, it is equivalent to time`(1):saveEnergyOrbitalTime:`time`(end)`, and for backward ones to time`(1):-saveEnergyOrbitalTime:`time`(end)`. 
--  A negative integer specifies the number of propagation time steps between Kohn\-Sham\-orbital\-energy computations. For forward time propagation, it is equivalent to time`(1):abs(saveEnergyOrbitalTime)\`*`timeStep``:`time`(end)`, and for backward ones to time`(1):-abs(saveEnergyOrbitalTime)\`*`timeStep``:`time`(end)`. 
+-  A positive scalar specifies the sampling time step between successive computations of the Kohn\-Sham orbital energies. For forward time propagation, it is equivalent to `time(1):saveEnergyOrbitalTime:time(end)`, and for backward ones to `time(1):-saveEnergyOrbitalTime:time(end)`. 
+-  A negative integer specifies the number of propagation time steps between Kohn\-Sham\-orbital\-energy computations. For forward time propagation, it is equivalent to `time(1):abs(saveEnergyOrbitalTime)*timeStep:time(end)`, and for backward ones to `time(1):-abs(saveEnergyOrbitalTime)*timeStep:time(end)`. 
 -  A vector provides user\-defined times at which to compute and save the Kohn\-Sham\-orbital energies. 
 -  `'all'` computes and saves the Kohn\-Sham orbital energies after every time step. Warning: this is may be slow. 
 -  See the note on how intermediate time saving is performed during the TDDFT propagation below. 
@@ -278,15 +274,15 @@ Index of the Kohn\-Sham orbitals for which to compute the orbital\-resolved ioni
 Times at which to compute and save the ionization signal `[ [] (default) | positive scalar | negative integer | vector | 'all' ]`
 
 -  Empty `saveIonizationTime` uses the same values as in `time` for when to compute and save the ionization signal. 
--  A positive scalar specifies the sampling time step between successive computations of the ionization signal. For forward time propagation, it is equivalent to time`(1):saveIonizationTime:`time`(end)`, and for backward ones to time`(1):-saveIonizationTime:`time`(end)`. 
--  A negative integer specifies the number of propagation time steps between ionization\-signal computations. For forward time propagation, it is equivalent to time`(1):abs(saveIonizationTime)\`*`timeStep``:`time`(end)`, and for backward ones to time`(1):-abs(saveIonizationTime)\`*`timeStep``:`time`(end)`. 
+-  A positive scalar specifies the sampling time step between successive computations of the ionization signal. For forward time propagation, it is equivalent to `time(1):saveIonizationTime:time(end)`, and for backward ones to `time(1):-saveIonizationTime:time(end)`. 
+-  A negative integer specifies the number of propagation time steps between ionization\-signal computations. For forward time propagation, it is equivalent to `time(1):abs(saveIonizationTime)*timeStep:time(end)`, and for backward ones to `time(1):-abs(saveIonizationTime)*timeStep:time(end)`. 
 -  A vector provides user\-defined times at which to compute and save the ionization signal. 
 -  `'all'` computes and saves the ionization signal after every time step. Warning: this is may be slow. 
 -  See the note on how intermediate time saving is performed during the TDDFT propagation below. 
 
 ## Save the Kohn\-Sham orbitals (projection) and one\-body density
 
-Warning: The memory requirements for saving the orbitals or density throughout the TDDFT propagation may grow very fast and trigger an error (if MATLAB runs out of memory). Instead, if the full orbital/one\-body density is required consider saving the DFT object in separate files, or if only the result of a specify calculation on the orbital/one\-body density is required consider consider using installabe output functions.
+Warning: The memory requirements for saving the orbitals or density throughout the TDDFT propagation may grow very fast and trigger an error (if MATLAB runs out of memory). Instead, if the full orbital/one\-body density is required consider saving the DFT object in separate files, or if only the result of a specify calculation on the orbital/one\-body density is required consider consider using installable output functions.
 
 ### `saveDensity (sRho)`
 
@@ -296,9 +292,9 @@ Whether to save the one\-body density during the TDDFT propagation `[ true | fal
 
 Times at which to save the one\-body density `[ [] (default) | positive scalar | negative integer | vector | 'all' ]`
 
--  Empty `saveDensityTime` uses the same values as in `time` for when to save the one\-body density. 
--  A positive scalar specifies the sampling time step between successive saving of the one\-body density. For forward time propagation, it is equivalent to time`(1):saveDensityTime:`time`(end)`, and for backward ones to time`(1):-saveDensityTime:`time`(end)`. 
--  A negative integer specifies the number of propagation time steps between saving the one\-body density. For forward time propagation, it is equivalent to time`(1):abs(saveDensityTime)\`*`timeStep``:`time`(end)`, and for backward ones to time`(1):-abs(saveDensityTime)\`*`timeStep``:`time`(end)`. 
+-  Empty `saveDensityTime` uses the same values as in `time` for when to save the one\-body density.  
+-  A positive scalar specifies the sampling time step between successive saving of the one\-body density. For forward time propagation, it is equivalent to `time(1):saveDensityTime:time(end)`, and for backward ones to `time(1):-saveDensityTime:time(end)`. 
+-  A negative integer specifies the number of propagation time steps between saving the one\-body density. For forward time propagation, it is equivalent to `time(1):abs(saveDensityTime)*timeStep:time(end)`, and for backward ones to `time(1):-abs(saveDensityTime)*timeStep:time(end)`. 
 -  A vector provides user\-defined times at which to save the one\-body density. 
 -  `'all'` saves the one\-body density after every time step. Warning: generally discouraged as it likely results in very large memory requirements or cause an out\-of\-memory error \-\- see the warning above. 
 -  See the note on how intermediate time saving is performed during the TDDFT propagation below. 
@@ -312,7 +308,7 @@ Whether to save the Kohn\-Sham orbitals during the TDDFT propagation `[ true | f
 Index of the Kohn\-Sham orbitals to save `[ [] (default) | index vector | cell | 'all' ]`
 
 -  This is irrelevant if `saveOrbital` is `false` 
--  Empty `saveOrbitalIndex` disables saving of the Kohn\-Sham orbitals and is technically equivalent to  `saveOrbital` `= false` 
+-  Empty `saveOrbitalIndex` disables saving of the Kohn\-Sham orbitals and is technically equivalent to  `saveOrbital = false` 
 -  For spin restricted models, specify the indexes of the orbitals to save 
 -  For spin polarized models, combine the up\- and down\-spin channel orbital indexes in a cell of the form `{ind_up,ind_down}` 
 -  `'all'` saves all the Kohn\-Sham orbitals 
@@ -322,8 +318,8 @@ Index of the Kohn\-Sham orbitals to save `[ [] (default) | index vector | cell |
 Times at which to save the Kohn\-Sham orbitals `[ [] (default) | positive scalar | negative integer | vector | 'all' ]`
 
 -  Empty `saveOrbitalTime` uses the same values as in `time` for when to save the Kohn\-Sham orbitals. 
--  A positive scalar specifies the sampling time step between successive saving of the Kohn\-Sham orbitals. For forward time propagation, it is equivalent to time`(1):saveOrbitalTime:`time`(end)`, and for backward ones to time`(1):-saveOrbitalTime:`time`(end)`. 
--  A negative integer specifies the number of propagation time steps between saving Kohn\-Sham orbitals. For forward time propagation, it is equivalent to time`(1):abs(saveOrbitalTime)\`*`timeStep``:`time`(end)`, and for backward ones to time`(1):-abs(saveOrbitalTime)\`*`timeStep``:`time`(end)`. 
+-  A positive scalar specifies the sampling time step between successive saving of the Kohn\-Sham orbitals. For forward time propagation, it is equivalent to `time(1):saveOrbitalTime:time(end)`, and for backward ones to `time(1):-saveOrbitalTime:time(end)`. 
+-  A negative integer specifies the number of propagation time steps between saving Kohn\-Sham orbitals. For forward time propagation, it is equivalent to `time(1):abs(saveOrbitalTime)*timeStep:time(end)`, and for backward ones to `time(1):-abs(saveOrbitalTime)*timeStep:time(end)`. 
 -  A vector provides user\-defined times at which to save the Kohn\-Sham orbitals. 
 -  `'all'` saves the Kohn\-Sham orbitals after every time step. Warning: generally discouraged as it likely results in very large memory requirements or cause an out\-of\-memory error \-\- see the warning above. 
 -  See the note on how intermediate time saving is performed during the TDDFT propagation below. 
@@ -344,7 +340,7 @@ Projection basis `[ [] (default) | basis ]`
 Index of the Kohn\-Sham orbitals for which to perform the projection `[ [] (default) | index vector | cell | 'all' ]`
 
 -  This is irrelevant if `saveOrbitalProjectionBasis` is `false` 
--  Empty `saveOrbitalProjectionIndex` disables saving of the Kohn\-Sham orbitals and is technically equivalent to `saveOrbitalProjectionBasis` `= false` 
+-  Empty `saveOrbitalProjectionIndex` disables saving of the Kohn\-Sham orbitals and is technically equivalent to `saveOrbitalProjectionBasis = false` 
 -  For spin restricted models, specify the indexes of the orbitals for which to perform the projection 
 -  For spin polarized models, combine the up\- and down\-spin channel orbital indexes in a cell of the form `{ind_up,ind_down}` 
 -  `'all'` saves the projection for all the Kohn\-Sham orbitals 
@@ -354,8 +350,8 @@ Index of the Kohn\-Sham orbitals for which to perform the projection `[ [] (defa
 Times at which to save the projection of the Kohn\-Sham orbitals `[ [] (default) | positive scalar | negative integer | vector | 'all' ]`
 
 -  Empty `saveOrbitalProjectionTime` uses the same values as in `time` for when to save the projection of the Kohn\-Sham orbitals. 
--  A positive scalar specifies the sampling time step between successive saving of the Kohn\-Sham orbitals' projection. For forward time propagation, it is equivalent to time`(1):saveOrbitalProjectionTime:`time`(end)`, and for backward ones to time`(1):-saveOrbitalProjectionTime:`time`(end)`. 
--  A negative integer specifies the number of propagation time steps between saving Kohn\-Sham orbitals' projection. For forward time propagation, it is equivalent to time`(1):abs(saveOrbitalProjectionTime)\`*`timeStep``:`time`(end)`, and for backward ones to time`(1):-abs(saveOrbitalProjectionTime)\`*`timeStep``:`time`(end)`. 
+-  A positive scalar specifies the sampling time step between successive saving of the Kohn\-Sham orbitals' projection. For forward time propagation, it is equivalent to `time(1):saveOrbitalProjectionTime:time(end)`, and for backward ones to `time(1):-saveOrbitalProjectionTime:time(end)`. 
+-  A negative integer specifies the number of propagation time steps between saving Kohn\-Sham orbitals' projection. For forward time propagation, it is equivalent to `time(1):abs(saveOrbitalProjectionTime)*timeStep:time(end)`, and for backward ones to `time(1):-abs(saveOrbitalProjectionTime)*timeStep:time(end)`. 
 -  A vector provides user\-defined times at which to save the Kohn\-Sham orbitals' projection. 
 -  `'all'` saves the Kohn\-Sham orbitals' projection after every time step. Warning: this may be slow. 
 -  See the note on how intermediate time saving is performed during the TDDFT propagation below. 
@@ -366,15 +362,15 @@ Times at which to save the projection of the Kohn\-Sham orbitals `[ [] (default)
 Installable output function of the one\-body density `[ [] (default) | function handle ]`
 
 -  Leave empty to disable the feature 
--  Provide a function handle to enable the feature. The signature for the function is `fun(rho,t)` where `rho` is a one\-body density object and `t` is the time (scalar). The functiona handle may return an array of arbitrary size and shape, but must return at least a scalar. 
+-  Provide a function handle to enable the feature. The signature for the function is `fun(rho,t)` where `rho` is a one\-body density object and `t` is the time (scalar). The functional handle may return an array of arbitrary size and shape, but must return at least a scalar. 
 
 ### `saveOutputFunctionDensityTime (sFRhoT)`
 
 Times at which to evaluate and save the installable output function of the one\-body density `[ [] (default) | positive scalar | negative integer | vector | 'all' ]`
 
 -  Empty `saveOutputFunctionDensityTime` uses the same values as in `time` for when to evaluate and save the output function. 
--  A positive scalar specifies the sampling time step between successive evaluation and saving of the output function. For forward time propagation, it is equivalent to time`(1):saveOutputFunctionDensityTime:`time`(end)`, and for backward ones to time`(1):-saveOutputFunctionDensityTime:`time`(end)`. 
--  A negative integer specifies the number of propagation time steps between evaluations and saving of the output function. For forward time propagation, it is equivalent to time`(1):abs(saveOutputFunctionDensityTime)\`*`timeStep``:`time`(end)`, and for backward ones to time`(1):-abs(saveOutputFunctionDensityTime)\`*`timeStep``:`time`(end)`. 
+-  A positive scalar specifies the sampling time step between successive evaluation and saving of the output function. For forward time propagation, it is equivalent to `time(1):saveOutputFunctionDensityTime:time(end)`, and for backward ones to `time(1):-saveOutputFunctionDensityTime:time(end)`. 
+-  A negative integer specifies the number of propagation time steps between evaluations and saving of the output function. For forward time propagation, it is equivalent to `time(1):abs(saveOutputFunctionDensityTime)*timeStep:time(end)`, and for backward ones to `time(1):-abs(saveOutputFunctionDensityTime)*timeStep:time(end)`. 
 -  A vector provides user\-defined times at which to evaluate and save the output function. 
 -  `'all'` evaluates and saves the output function after every time step. Warning: this may be slow. 
 -  See the note on how intermediate time saving is performed during the TDDFT propagation below. 
@@ -384,7 +380,7 @@ Times at which to evaluate and save the installable output function of the one\-
 Installable output function of the Kohn\-Sham orbitals `[ [] (default) | function handle ]`
 
 -  Leave empty to disable the feature 
--  Provide a function handle to enable the feature. The signature for the function is `fun(KSO,t)` where `KSO` is a Kohn\-Sham orbital object and `t` is the time (scalar). The functiona handle may return an array of arbitrary size and shape, but must return at least a scalar. 
+-  Provide a function handle to enable the feature. The signature for the function is `fun(KSO,t)` where `KSO` is a Kohn\-Sham orbital object and `t` is the time (scalar). The functional handle may return an array of arbitrary size and shape, but must return at least a scalar. 
 -  Warning: The DFT model Kohn\-Sham orbitals are passed by reference to the output function. Thus modifying the Kohn\-Sham orbitals in the output function will also modify them for the DFT model (and thus TDDFT propagation) and will likely result in erroneous results or produce an error. 
 
 ### `saveOutputFunctionOrbitalTime (sFKSOT)`
@@ -392,8 +388,8 @@ Installable output function of the Kohn\-Sham orbitals `[ [] (default) | functio
 Times at which to evaluate and save the installable output function of the Kohn\-Sham orbitals `[ [] (default) | positive scalar | negative integer | vector | 'all' ]`
 
 -  Empty `saveOutputFunctionOrbitalTime` uses the same values as in `time` for when to evaluate and save the output function. 
--  A positive scalar specifies the sampling time step between successive evaluation and saving of the output function. For forward time propagation, it is equivalent to time`(1):saveOutputFunctionOrbitalTime:`time`(end)`, and for backward ones to time`(1):-saveOutputFunctionOrbitalTime:`time`(end)`. 
--  A negative integer specifies the number of propagation time steps between evaluations and saving of the output function. For forward time propagation, it is equivalent to time`(1):abs(saveOutputFunctionOrbitalTime)\`*`timeStep``:`time`(end)`, and for backward ones to time`(1):-abs(saveOutputFunctionOrbitalTime)\`*`timeStep``:`time`(end)`. 
+-  A positive scalar specifies the sampling time step between successive evaluation and saving of the output function. For forward time propagation, it is equivalent to `time(1):saveOutputFunctionOrbitalTime:time(end)`, and for backward ones to `time(1):-saveOutputFunctionOrbitalTime:time(end)`. 
+-  A negative integer specifies the number of propagation time steps between evaluations and saving of the output function. For forward time propagation, it is equivalent to `time(1):abs(saveOutputFunctionOrbitalTime)*timeStep:time(end)`, and for backward ones to `time(1):-abs(saveOutputFunctionOrbitalTime)*timeStep:time(end)`. 
 -  A vector provides user\-defined times at which to evaluate and save the output function. 
 -  `'all'` evaluates and saves the output function after every time step. Warning: this may be slow. 
 -  See the note on how intermediate time saving is performed during the TDDFT propagation below. 
@@ -408,18 +404,18 @@ Activate the generation of a restart file `[ true | false (default) ]`
 
 ### `saveRestartFileName (sRestF)`
 
-Name for the restart file `[ chracter array (default 'QMolGrid--TDDFT--Restart.mat') ]`
+Name for the restart file `[ character array (default 'QMolGrid--TDDFT--Restart.mat') ]`
 
 -  `saveDFTFileName` must be a valid MATLAB file name ('.mat' extension). 
--  `saveDFTFileName` is irrelevant when `saveRestart` `== false`  
+-  `saveDFTFileName` is irrelevant when `saveRestart == false`  
 
 ### `saveRestartTime (sRestT)`
 
 Times at which to generate or update the restart file `[ [] (default) | positive scalar | negative integer | vector | 'all' ]`
 
 -  Empty `saveRestartTime` uses the same values as in `time` for when to generate and update the restart file. 
--  A positive scalar specifies the sampling time step when to generate and update the restart file. For forward time propagation, it is equivalent to time`(1):saveRestartTime:`time`(end)`, and for backward ones to time`(1):-saveRestartTime:`time`(end)`. 
--  A negative integer specifies the number of propagation time steps between the generation and update of the restart file. For forward time propagation, it is equivalent to time`(1):abs(saveRestartTime)\`*`timeStep``:`time`(end)`, and for backward ones to time`(1):-abs(saveRestartTime)\`*`timeStep``:`time`(end)`. 
+-  A positive scalar specifies the sampling time step when to generate and update the restart file. For forward time propagation, it is equivalent to `time(1):saveRestartTime:time(end)`, and for backward ones to `time(1):-saveRestartTime:time(end)`. 
+-  A negative integer specifies the number of propagation time steps between the generation and update of the restart file. For forward time propagation, it is equivalent to `time(1):abs(saveRestartTime)*timeStep:time(end)`, and for backward ones to `time(1):-abs(saveRestartTime)*timeStep:time(end)`. 
 -  A vector provides user\-defined times at which to generate and update the restart file. 
 -  `'all'` generates and updates the restart file after each time step. Warning: this is very slow and is strongly discouraged. 
 -  Note: In all cases no restart file is generated for the initial time and final propagation time\-step. 
@@ -427,7 +423,7 @@ Times at which to generate or update the restart file `[ [] (default) | positive
 
 ## Output results
 
-During a TDDFT propagation, the results of on\-the\-fly calculations are strored in structures in the `QMol_TDDFT` object. Note that `QMol_TDDFT` does not interpolate its time propagation to fit user\-supplied sample times, Insatead, the results are saved at the closest propagation time steps, excluding duplicate times. This may result in sampled times that are different, or have a different (smaller) number of elements, than the ones specified above. Notably, using a sampling time that is not a multiple of the propagation time step may result in uneven saved time sampling. The actual times at with output are saved is included in each of the output structure.
+During a TDDFT propagation, the results of on\-the\-fly calculations are stored in structures in the `QMol_TDDFT` object. Note that `QMol_TDDFT` does not interpolate its time propagation to fit user\-supplied sample times. Instead, the results are saved at the closest propagation time steps, excluding duplicate times. This may result in sampled times that are different, or have a different (smaller) number of elements, than the ones specified above. Notably, using a sampling time that is not a multiple of the propagation time step may result in uneven saved time sampling. The actual times at with output are saved is included in each of the output structure.
 
 
 In restart mode, each output structure in the `QMol_TDDFT` object contains the fields `ind` and `n`, respectively with the propagation time indexes at which to save the associated results and the next index in `ind` at which saving should be performed. These two fields are removed from each output structure upon completion of the TDDFT propagation.
@@ -442,7 +438,7 @@ Support for saving the DFT object into individual MATLAB files during propagatio
 
 Result of dipole\-signal calculations during the TDDFT propagation `[ [] | structure ]`
 
--  TDDFT propagation that do not compute the dipole signal (`saveDipole` `= false` ) leave `outDipole` empty. Otherwise 
+-  TDDFT propagation that do not compute the dipole signal (`saveDipole = false` ) leave `outDipole` empty. Otherwise 
 -  `outDipole.time` defines the precise times at which the dipole signal is computed 
 -  `outDipole.total` contains the corresponding total dipole signal and, for spin\-polarized DFT models, `outDipole.totalUp` and `outDipole.totalDown` contain the total dipole signal in the up\- and down\-spin channels respectively, Each successive row contains the dipole signal in the x, y, and z directions, respectively. 
 -  Orbital\-resolved dipole signals are stored in `outDipole.orbital_x`, `outDipole.orbital_y`, `outDipole.orbital_z`, `outDipole.orbitalUp_x`, `outDipole.orbitalUp_y`, `outDipole.orbitalUp_z`, `outDipole.orbitalDown_x`, `outDipole.orbitalDown_y`, and `outDipole.orbitalDown_z`. The indexes of the orbitals associated with each of these are included in `outDipole.indexOrbital`, `outDipole.indexOrbitalUp`, and `outDipole.indexOrbitalDown` 
@@ -452,7 +448,7 @@ Result of dipole\-signal calculations during the TDDFT propagation `[ [] | struc
 
 Result of dipole\-velocity\-signal calculations during the TDDFT propagation `[ [] | structure ]`
 
--  TDDFT propagation that do not compute the dipole signal (`saveDipoleVelocity` `= false` ) leave `outDipoleVelocity` empty. Otherwise 
+-  TDDFT propagation that do not compute the dipole signal (`saveDipoleVelocity = false` ) leave `outDipoleVelocity` empty. Otherwise 
 -  `outDipole.time` defines the precise times at which the dipole velocity signal is computed 
 -  `outDipoleVelocity.total` contains the corresponding total dipole velocity signal and, for spin\-polarized DFT models, `outDipoleVelocity.totalUp` and `outDipoleVelocity.totalDown` contain the total dipole velocity signal in the up\- and down\-spin channels respectively, Each successive row contains the dipole velocity signal in the x, y, and z directions, respectively. 
 -  Orbital\-resolved dipole velocity signals are stored in `outDipoleVelocity.orbital_x`, `outDipoleVelocity.orbital_y`, `outDipoleVelocity.orbital_z`, `outDipoleVelocity.orbitalUp_x`, `outDipoleVelocity.orbitalUp_y`, `outDipoleVelocity.orbitalUp_z`, `outDipoleVelocity.orbitalDown_x`, `outDipoleVelocity.orbitalDown_y`, and `outDipoleVelocity.orbitalDown_z`. The indexes of the orbitals associated with each of these are included in `outDipole.indexOrbital`, `outDipole.indexOrbitalUp`, and `outDipole.indexOrbitalDown` 
@@ -462,7 +458,7 @@ Result of dipole\-velocity\-signal calculations during the TDDFT propagation `[ 
 
 Result of dipole\-acceleration\-signal calculations during the TDDFT propagation `[ [] | structure ]`
 
--  TDDFT propagation that do not compute the dipole signal (`saveDipoleAcceleration` `= false` ) leave `outDipoleAcceleration` empty. Otherwise 
+-  TDDFT propagation that do not compute the dipole signal (`saveDipoleAcceleration = false` ) leave `outDipoleAcceleration` empty. Otherwise 
 -  `outDipoleAcceleration.time` defines the precise times at which the dipole acceleration signal is computed 
 -  `outDipoleAcceleration.total` contains the corresponding total dipole acceleration signal and, for spin\-polarized DFT models, `outDipoleAcceleration.totalUp` and `outDipoleAcceleration.totalDown` contain the total dipole acceleration signal in the up\- and down\-spin channels respectively, Each successive row contains the dipole acceleration signal in the x, y, and z directions, respectively. 
 -  Orbital\-resolved dipole velocity signals are stored in `outDipoleAcceleration.orbital_x`, `outDipoleAcceleration.orbital_y`, `outDipoleAcceleration.orbital_z`, `outDipoleAcceleration.orbitalUp_x`, `outDipoleAcceleration.orbitalUp_y`, `outDipoleAcceleration.orbitalUp_z`, `outDipoleAcceleration.orbitalDown_x`, `outDipoleAcceleration.orbitalDown_y`, and `outDipoleAcceleration.orbitalDown_z`. The indexes of the orbitals associated with each of these are included in `outDipole.indexOrbital`, `outDipole.indexOrbitalUp`, and `outDipole.indexOrbitalDown` 
@@ -472,7 +468,7 @@ Result of dipole\-acceleration\-signal calculations during the TDDFT propagation
 
 Result of the DFT\-energy calculations during the TDDFT propagation `[ [] | structure ]`
 
--  TDDFT propagation that do track the DFT energy (`saveEnergyDFT` `= false` ) leave `outEnergyDFT` empty. Otherwise 
+-  TDDFT propagation that do track the DFT energy (`saveEnergyDFT = false` ) leave `outEnergyDFT` empty. Otherwise 
 -  `outEnergyDFT.time` defines the precise times at which the DFT energies are computed 
 -  `outEnergyDFT.total` contains the total DFT energy, which should be constant (within the precision of the propagation scheme) 
 -  `outEnergyDFT.kinetic` contains the kinetic\-energy component. For spin\-polarized models each the two rows contain the up\- and down\-spin kinetic energy components, respectively 
@@ -487,8 +483,8 @@ Result of the DFT\-energy calculations during the TDDFT propagation `[ [] | stru
 
 Result of the Kohn\-Sham\-orbital\-energy calculations during the TDDFT propagation `[ [] | structure ]`
 
--  TDDFT propagation that do track the DFT energy (`saveEnergyOrbital` `= false` ) leave `outEnergyDFT` empty. Otherwise 
--  For a Kohn\-Sham orbital $|\phi \rangle$ , the orbital energy is defined as $\langle \phi |{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} |\phi \rangle$ with ${\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}}$ the DFT Hamiltonian operator. 
+-  TDDFT propagation that do track the DFT energy (`saveEnergyOrbital = false` ) leave `outEnergyDFT` empty. Otherwise 
+-  For a Kohn\-Sham orbital $`|\phi \rangle`$, the orbital energy is defined as $`\langle \phi |{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} |\phi \rangle`$ with $`{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}}`$ the DFT Hamiltonian operator. 
 -  `outEnergyOrbital.time` defines the precise times at which the Kohn\-Sham\-orbital energies are computed 
 -  For spin\-restricted models, each row of `outEnergyOrbital.orbital` contains the energies of the corresponding Kohn\-Sham orbital 
 -  For spin\-polarized models, each row of `outEnergyOrbital.orbitalUp` and `outEnergyOrbital.orbitalDown` contains the energies of the corresponding Kohn\-Sham orbital for the up\- and down\-spin channels, respectively. 
@@ -498,7 +494,7 @@ Result of the Kohn\-Sham\-orbital\-energy calculations during the TDDFT propagat
 
 Result of the ionization calculations during the TDDFT propagation `[ [] | structure ]`
 
--  TDDFT propagation that do track ionization (`saveIonization` `= false` ) leave `outIonization` empty. Otherwise 
+-  TDDFT propagation that do track ionization (`saveIonization = false` ) leave `outIonization` empty. Otherwise 
 -  `outIonization.time` defines the precise times at which the ionization is computed 
 -  `outIonization.total` contains the total ionization 
 -  For spin\-polarized models, `outIonization.totalUp` and `outIonization.totalDown` contain the total ionization for the up\- and down\-spin channels, respectively. 
@@ -509,7 +505,7 @@ Result of the ionization calculations during the TDDFT propagation `[ [] | struc
 
 One\-body densities during the TDDFT propagation `[ [] | structure ]`
 
--  TDDFT propagation that do not save the one\-body density (`saveDensity` `= false` ) leave `outDensity` empty. Otherwise 
+-  TDDFT propagation that do not save the one\-body density (`saveDensity = false` ) leave `outDensity` empty. Otherwise 
 -  The specific shape of the saved one\-body densities is implementation dependent \-\- see the corresponding documentation for details. At minimum, each implementation defines 
 -  `outDensity.time` defines the precise times at which the one\-body density is saved 
 -  `outDensity.total` contains the corresponding one\-body densities and, for spin\-polarized DFT models, `outDensity.totalUp` and `outDensity.totalDown` contain the one\-body densities in the up\- and down\-spin channels respectively. 
@@ -519,7 +515,7 @@ One\-body densities during the TDDFT propagation `[ [] | structure ]`
 
 Kohn\-Sham orbitals during the TDDFT propagation `[ [] | structure ]`
 
--  TDDFT propagation that do not save the Kohn\-Sham orbitals (`saveOrbital` `= false` ) leave `outOrbital` empty. Otherwise 
+-  TDDFT propagation that do not save the Kohn\-Sham orbitals (`saveOrbital = false` ) leave `outOrbital` empty. Otherwise 
 -  The specific shape of the saved Kohn\-Sham orbitals is implementation dependent \-\- see the corresponding documentation for details. At minimum, each implementation defines 
 -  `outOrbital.time` defines the precise times at which the one\-body density is saved 
 -  For spin\-restricted models, `outOrbital.orbital` contains the saved Kohn\-Sham orbitals and `outOrbital.indexOrbital` the corresponding orbital indexes 
@@ -530,7 +526,7 @@ Kohn\-Sham orbitals during the TDDFT propagation `[ [] | structure ]`
 
 Projection of the Kohn\-Sham orbitals during the TDDFT propagation `[ [] | structure ]`
 
--  TDDFT propagation that do not save the projection of the Kohn\-Sham orbitals (`saveOrbitalProjection` `= false` ) leave `outOrbitalProjection` empty. Otherwise 
+-  TDDFT propagation that do not save the projection of the Kohn\-Sham orbitals (`saveOrbitalProjection = false` ) leave `outOrbitalProjection` empty. Otherwise 
 -  The specific shape of the saved Kohn\-Sham orbitals' projection is implementation dependent \-\- see the corresponding documentation for details. At minimum, each implementation defines 
 -  `outOrbitalProjection.time` defines the precise times at which the one\-body density is saved 
 -  For spin\-restricted models, `outOrbitalProjection.orbital` contains the saved Kohn\-Sham orbitals' projection and `outOrbitalProjection.indexOrbital` the corresponding orbital indexes 
@@ -542,18 +538,18 @@ Projection of the Kohn\-Sham orbitals during the TDDFT propagation `[ [] | struc
 
 Result of the installable output function of the one\-body density `[ [] | structure ]`
 
--  TDDFT propagation that do not define an installabe output function of the density (`saveOutputFunctionDensity` `= []` ) leave `outOutputFunctionDensity` empty. Otherwise 
+-  TDDFT propagation that do not define an installable output function of the density (`saveOutputFunctionDensity` `= []` ) leave `outOutputFunctionDensity` empty. Otherwise 
 -  `outOutputFunctionDensity.time` defines the precise times at which the result of the output function is saved 
--  `outOutputFunctionDensity.result` contains the results of the output functions. If the installable function returns a scalar or a column vector, `outOutputFunctionDensity.result` is a `N-by-numel(outOutputFunctionDensity.time)` matrix with `N` the numer of elements in the output. Otherwise, `outOutputFunctionDensity.result` is an `M-by-numel(outOutputFunctionDensity.time)` array with `M` the size of the output. 
+-  `outOutputFunctionDensity.result` contains the results of the output functions. If the installable function returns a scalar or a column vector, `outOutputFunctionDensity.result` is a `N-by-numel(outOutputFunctionDensity.time)` matrix with `N` the number of elements in the output. Otherwise, `outOutputFunctionDensity.result` is an `M-by-numel(outOutputFunctionDensity.time)` array with `M` the size of the output. 
 -  `outOutputFunctionDensity.shape` contains the shape of the output function (`N` or `M`, as defined in the previous bullet point). 
 
 ### `outOutputFunctionOrbital (oFKSO)`
 
 Result of the installable output function of the Kohn\-Sham orbitals `[ [] | structure ]`
 
--  TDDFT propagation that do not define an installabe output function of the orbitals (`saveOutputFunctionOrbital` `= []` ) leave `outOutputFunctionOrbital` empty. Otherwise 
+-  TDDFT propagation that do not define an installable output function of the orbitals (`saveOutputFunctionOrbital` `= []` ) leave `outOutputFunctionOrbital` empty. Otherwise 
 -  `outOutputFunctionOrbital.time` defines the precise times at which the result of the output function is saved 
--  `outOutputFunctionOrbital.result` contains the results of the output functions. If the installable function returns a scalar or a column vector, `outOutputFunctionOrbital.result` is a `N-by-numel(outOutputFunctionOrbital.time)` matrix with `N` the numer of elements in the output. Otherwise, `outOutputFunctionOrbital.result` is an `M-by-numel(outOutputFunctionOrbital.time)` array with `M` the size of the output. 
+-  `outOutputFunctionOrbital.result` contains the results of the output functions. If the installable function returns a scalar or a column vector, `outOutputFunctionOrbital.result` is a `N-by-numel(outOutputFunctionOrbital.time)` matrix with `N` the number of elements in the output. Otherwise, `outOutputFunctionOrbital.result` is an `M-by-numel(outOutputFunctionOrbital.time)` array with `M` the size of the output. 
 -  `outOutputFunctionOrbital.shape` contains the shape of the output function (`N` or `M`, as defined in the previous bullet point). 
 
 ### `outRestart (oRest)`
@@ -564,25 +560,25 @@ Support for enabling restart of the TDDFT propagation `[ [] (default) | structur
 
 ## Other hidden class properties
 
-`QMol_TDDFT` defines a handful of additional hidden properties used for the time propagation. These properties cannot be edited with the `set` method, nor by any function outisde of the object (`SetAccess=protected` attribute).
+`QMol_TDDFT` defines a handful of additional hidden properties used for the time propagation. These properties cannot be edited with the `set` method, nor by any function outside of the object (`SetAccess=protected` attribute).
 
 ### `DFT`
 
-DFT\-model object  `[ [] (default) |` [`QMol_DFT_spinPol`](./QMol_DFT_spinPol.html) `handle object |` [`QMol_DFT_spinRes`](./QMol_DFT_spinRes.html) `handle object ]` 
+DFT\-model object  `[ [] (default) |` [`QMol_DFT_spinPol`](./QMol_DFT_spinPol) `handle object |` [`QMol_DFT_spinRes`](./QMol_DFT_spinRes) `handle object ]` 
 
--  This is a copy of the [DFT\-model](./DFT.html) handle object passed to `initialize`.  
+-  This is a copy of the [DFT\-model](./DFT) handle object passed to `initialize`.  
 
 ### `tspan`
 
 Propagation time vector `[ [] (default) | vector ]` 
 
--  After the class is `initialize`d, it is defined as `uniquetol([obj.``T``(1):obj.``dt``:obj.``T``(end), obj.``T``(end)],1e-10,'DataScale',1)` 
+-  After the class is `initialize`d, it is defined as `uniquetol([obj.T(1):obj.dt:obj.T(end), obj.T(end)],1e-10,'DataScale',1)` 
 
 ### `iref`
 
 Indexes of `tspan` matching the input time vector `T` `[ [] (default) | index vector ]`
 
--  After the class is `initialize`d, it is defined as `getOutputIndex``(``T``)` 
+-  After the class is `initialize`d, it is defined as `getOutputIndex(T)` 
 
 ### `restart`
 
@@ -638,7 +634,7 @@ This is the common `clear` method available to all classes throughout the QMol\-
 
 ## Initializing the object
 
-`QMol_TDDFT` defines a main `initialize` interface (with public access attribute) and a suite of individual initaialization properties (with protected access attributes) for each of the output results.
+`QMol_TDDFT` defines a main `initialize` interface (with public access attribute) and a suite of individual initialization properties (with protected access attributes) for each of the output results.
 
 ### `initialize`
 
@@ -648,7 +644,7 @@ Initialize a TDDFT\-model object without allocating the output\-result structure
 obj.initialize(DFT);
 ```
 
--  `DFT` is the [DFT\-model](./DFT.html) handle object, *i.e.*, [`QMol_DFT_spinPol`](./QMol_DFT_spinPol.html) or [`QMol_DFT_spinRes`](./QMol_DFT_spinRes.html), that describes the DFT systems to propagate. 
+-  `DFT` is the [DFT\-model](./DFT) handle object, *i.e.*, [`QMol_DFT_spinPol`](./QMol_DFT_spinPol) or [`QMol_DFT_spinRes`](./QMol_DFT_spinRes), that describes the DFT systems to propagate. 
 -  For developers: `initialize` also has a specific interface when called from the `propagate` method that initializes the absorbing boundaries (if any) and determines whether the output\-result structures should be initialized too. Overloading classes should avoid redefining `initialize`; If the overloading class needs to perform some initialization (at the beginning of a TDDFT propagation or upon restart), overload the `initializeChildren` method instead. 
 
 ### `initializeChildren`
@@ -680,8 +676,8 @@ ind = obj.getOutputIndex(t);
 ```
 
 -  Vector `t = [t_1, t_2, ___ ]`  returns the indexes of the iteration time steps closest to the listed times `t_1`, `t_2`, ...  
--  Scalar `t` > 0 returns the indexes of the iteration time steps closest to the time sampling `time``(1)`, `time``(1)+t`, `time`\texttt{(1)+2\*t}, ... for forward time propagations and `time``(1)`, `time``(1)-t`, `time`\texttt{(1)\-2\*t}, ... for backward ones 
--  Integer `t` < 0 returns the indexes of the iteration time steps of `time``(1)`, `time``(1)-``timeStep`\texttt{\*t}, `time``(1)-2\`*`timeStep`\texttt{\*t}, ... for forward time propagations and `time``(1)`, `time``(1)+``timeStep`\texttt{\*t}, `time``(1)+2\`*`timeStep`\texttt{\*t}, ... for backward ones 
+-  Scalar `t` > 0 returns the indexes of the iteration time steps closest to the time sampling `time(1)`, `time(1)+t`, `time(1)+2*t`, ... for forward time propagations and `time(1)`, `time(1)-t`, `time(1)-2*t`, ... for backward ones 
+-  Integer `t` < 0 returns the indexes of the iteration time steps of `time(1)`, `time(1)-timeStep*t`, `time(1)-2*timeStep*t`, ... for forward time propagations and `time(1)`, `time(1)+timeStep*t`, `time(1)+2*timeStep*t`, ... for backward ones 
 ```matlab
 ind = obj.getOutputIndex('all');
 ```
@@ -839,7 +835,7 @@ mem = obj.getMemoryProfile;
 mem = obj.getMemoryProfile(false);
 ```
 
--  The object must be `initialize`d for the memory footprint evaluation. If not arleady, `getMemoryProfile` initializes the `DFT` model object. 
+-  The object must be `initialize`d for the memory footprint evaluation. If not already, `getMemoryProfile` initializes the `DFT` model object. 
 -  The estimate includes (1) `DFT` model, (2) TDDFT propagator, and (3) output results. Note that all these components may not be used in actual simulations and the memory estimate tries to be conservative. On the other hand, it only includes the discretization of member components on the domain grid and ignores other (small) properties. 
 -  The output `mem` is the estimated size in bytes. 
 
@@ -851,7 +847,7 @@ mem = obj.getMemoryProfile(true);
 
 ### `showDocumentation`
 
-Display the run\-time documentation for the specific configuration of a `QMol_TDDFT` object, wich must have been `initialize`d beforehand
+Display the run\-time documentation for the specific configuration of a `QMol_TDDFT` object, which must have been `initialize`d beforehand
 
 ```matlab
 obj.showDocumentation;
@@ -860,7 +856,7 @@ obj.showDocumentation;
 The run\-time documentation performs the following steps
 
 -  Display the QMol\-grid package header (showing the kernel, external component versions) 
--  Call the TDDFT\-propagator implementation\-specific run\-time documentation with the propety `showDoc`. 
+-  Call the TDDFT\-propagator implementation\-specific run\-time documentation with the property `showDoc`. 
 -  Display the time\-propagation information 
 -  Display the list of output calculated and saved during the TDDFT propagation 
 -  Display the bibliography associated with the list of cited references (from the previous steps) 
@@ -876,7 +872,7 @@ Propagate the TDDFT dynamics starting from a DFT model object (from scratch)
 obj.propagate(DFT);
 ```
 
--  `DFT` is the [DFT\-model](./DFT.html) handle object, *i.e.*, [`QMol_DFT_spinPol`](./QMol_DFT_spinPol.html) or [`QMol_DFT_spinRes`](./QMol_DFT_spinRes.html), that describes the DFT systems to propagate. 
+-  `DFT` is the [DFT\-model](./DFT) handle object, *i.e.*, [`QMol_DFT_spinPol`](./QMol_DFT_spinPol) or [`QMol_DFT_spinRes`](./QMol_DFT_spinRes), that describes the DFT systems to propagate. 
 
 Restart a TDDFT propagation
 
@@ -963,9 +959,9 @@ end
 end
 ```
 
--  If no reference is cited, return `ref = {}` otherwise `ref = {'ref 1','ref 2',___}`, where each of the `ref` corresponds to the bibliographic code for the reference (generally of the form `'name_of_first_author publication_year'`) and is case insensitive \-\- see the [documentation page](./Documentation.html) for a list of citable references. 
+-  If no reference is cited, return `ref = {}` otherwise `ref = {'ref 1','ref 2',___}`, where each of the `ref` corresponds to the bibliographic code for the reference (generally of the form `'name_of_first_author publication_year'`) and is case insensitive \-\- see the [documentation page](./Documentation) for a list of citable references. 
 -  Note that only implementation\-specific properties should be covered here. All properties common to all TDDFT propagators (e.g., time step) are handled in the parent `QMol_TDDFT` class run\-time documentation. 
--  Only document the TDDFT propagator. Is additional ouput are implemented, document those with the `docOutputChildren` method 
+-  Only document the TDDFT propagator. Is additional output are implemented, document those with the `docOutputChildren` method 
 
 ### `setOutputOrbitalDensity`
 
@@ -1058,7 +1054,7 @@ end
 end
 ```
 
--  `dt` is the value of the time step to be used and `t` the current time. Impementation\-specific TDDFT propagators will often need to keep a copy of `dt` (as it may vady from `timeStep`). 
+-  `dt` is the value of the time step to be used and `t` the current time. Implementation\-specific TDDFT propagators will often need to keep a copy of `dt` (as it may vary from `timeStep`). 
 -  `setTimeStep` is called at the very beginning of the TDDFT propagation and 
 -  `setTimeStep` may also be called before performing the last iteration if a rescaling is required to reach the requested final time 
 
@@ -1248,7 +1244,7 @@ end
 end
 ```
 
--  Use [`QMol_DFT_profiler`](./QMol_DFT_profiler.html)`.showMemoryFootprint` to display the memory foorprint of the propagator's components (when `opt == true`) 
+-  Use [`QMol_DFT_profiler`](./QMol_DFT_profiler)`.showMemoryFootprint` to display the memory footprint of the propagator's components (when `opt == true`) 
 -  `getMemoryProfilePropagator` should only list the memory footprint of the propagation part of the implementation\-specific class. Estimate of the memory footprint for the output results is handled with the `getMemoryProfileOrbitalDensity` and `getMemoryProfileChildren` properties. 
 -  The `DFT` object is initialized when `getMemoryProfilePropagator` is called 
 
@@ -1270,7 +1266,7 @@ end
 end
 ```
 
--  Use [`QMol_DFT_profiler`](./QMol_DFT_profiler.html)`.showMemoryFootprint` to display the memory foorprint of saving the Kohn\-Sham orbitals ans/or one\-body density (when `opt == true`) 
+-  Use [`QMol_DFT_profiler`](./QMol_DFT_profiler)`.showMemoryFootprint` to display the memory footprint of saving the Kohn\-Sham orbitals ans/or one\-body density (when `opt == true`) 
 -  `getMemoryProfileOrbitalDensity` should only list the memory footprint of the requested Kohn\-Sham orbitals and/or one\-body density. Estimate of the memory footprint for any additional implementation\-specific output results with `getMemoryProfileChildren`. 
 -  The `DFT` object is initialized when `getMemoryProfileOrbitalDensity` is called 
 
@@ -1292,7 +1288,7 @@ end
 end
 ```
 
--  Use [`QMol_DFT_profiler`](./QMol_DFT_profiler.html)`.showMemoryFootprint` to display the memory foorprint of the additional outputs (when `opt == true`) 
+-  Use [`QMol_DFT_profiler`](./QMol_DFT_profiler)`.showMemoryFootprint` to display the memory footprint of the additional outputs (when `opt == true`) 
 -  `getMemoryProfileChildren` should only list the memory footprint of additional output defined by the implementation\-specific TDDFT propagator. Estimate of the memory footprint for the Kohn\-Sham orbitals and one\-body density output results is handled with `getMemoryProfileOrbitalDensity` 
 -  The `DFT` object is initialized when `getMemoryProfileChildren` is called 
 
@@ -1311,7 +1307,7 @@ end
 end
 ```
 
--  If no reference is cited, return `ref = {}` otherwise `ref = {'ref 1','ref 2',___}`, where each of the `ref` corresponds to the bibliographic code for the reference (generally of the form `'name_of_first_author publication_year'`) and is case insensitive \-\- see the [documentation page](./Documentation.html) for a list of citable references. 
+-  If no reference is cited, return `ref = {}` otherwise `ref = {'ref 1','ref 2',___}`, where each of the `ref` corresponds to the bibliographic code for the reference (generally of the form `'name_of_first_author publication_year'`) and is case insensitive \-\- see the [documentation page](./Documentation) for a list of citable references. 
 -  For consistency with the other output available to all TDDFT propagators, only list the additional output that are being calculated during the TDDFT propagation (following user\-defined properties). 
 -  Only implementation\-specific additional properties should be covered here. All properties common to all TDDFT propagators (e.g., time step) are handled in the parent `QMol_TDDFT` class run\-time documentation. 
 -  Run\-time documentation for the implementation\-specific TDDFT propagator is handled with `showDoc` and therefore should not be included here. 
@@ -1443,9 +1439,9 @@ end
 -  `t` is the current time when the saving is performed 
 -  `saveRestartChildren` is called at the end of a time\-step propagation (and the index `k` and time `t` have been updated accordingly before calling the function) 
 
-# Bourdary absorber
+# Boundary absorber
 
-TDDFT propagators support both mask and complex absorbing bondary conditions. The template for absorbing boundayr classes is
+TDDFT propagators support both mask and complex absorbing boundary conditions. The template for absorbing boundary classes is
 
 ```matlab
 classdef QMol_DFT_absorber < QMol_suite
@@ -1550,12 +1546,12 @@ end
 end
 ```
 
--  Upon initialization, the class shoud retain a copy of the `DFT` object with the access\-right signature specified above (required for memory profiling) 
+-  Upon initialization, the class should retain a copy of the `DFT` object with the access\-right signature specified above (required for memory profiling) 
 -  In the `initialize` method, `isFwd` indicates whether the TDDFT propagation is is a forward (`true`) or backward (`false`) in time (to adjust the sign of the CAP) 
 
 ## Mask function
 
-Mask absorbers correspond to a given mask function that is multipled to the Kohn\-Sham orbitals after each propagation time step. Their signature is
+Mask absorbers correspond to a given mask function that is multiplied to the Kohn\-Sham orbitals after each propagation time step. Their signature is
 
 ```matlab
 function applyMask(obj,KSO)
@@ -1593,15 +1589,15 @@ end
 
 # Test suite
 
-For consistency with the rest of the QMol\-grid package, `QMol_DFT` defines an associated test suite. Run the test suite for the class in normal or [summary mode](./Test_suite.html) respectively with
+For consistency with the rest of the QMol\-grid package, `QMol_DFT` defines an associated test suite. Run the test suite for the class in normal or [summary mode](./Test_suite) respectively with
 
 ```matlab
 QMol_test.test('TDDFT');
 QMol_test.test('-summary','TDDFT');
 ```
 
-See [`QMol_test`](./QMol_test.html) for details regarding how to create a test suite for new classes.
+See [`QMol_test`](./QMol_test) for details regarding how to create a test suite for new classes.
 
 # Notes
--  `QMol_TDDFT` was intorduced in version 01.00 but version 01.10 drastically redesigned its interface and supported features 
+-  `QMol_TDDFT` was introduced in version 01.00 but version 01.10 drastically redesigned its interface and supported features 
 -  `getMemoryProfile` was introduced in version 01.10 
