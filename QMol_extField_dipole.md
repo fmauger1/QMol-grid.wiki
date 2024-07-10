@@ -1,6 +1,6 @@
 # `QMol_extField_dipole`
 
-External driving field in the dipole approximation
+External driving field in the dipole approximation 
 
 # Description
 
@@ -25,14 +25,14 @@ Electric\-field component `[ [] (default) | function handle | griddedInterpolant
 
 Derivative of the electric\-field component `[ [] (default) | function handle | griddedInterpolant ]`
 
--  Function handle should have the following signature `@(t) fun(t)` and return the value(s) of the derivative of the electric field at the querried time(s) 
+-  Function handle should have the following signature `@(t) fun(t)` and return the value(s) of the derivative of the electric field at the queried time(s) 
 -  `griddedInterpolant` enables arbitrary, non\-analytic, electric field derivative definition 
 
 ### `potentialVector (A)`
 
 potential\-vectorcomponent `[ [] (default) | function handle | griddedInterpolant ]`
 
--  Function handle should have the following signature `@(t) fun(t)` and return the value(s) of the potential vector at the querried time(s) 
+-  Function handle should have the following signature `@(t) fun(t)` and return the value(s) of the potential vector at the queried time(s) 
 -  `griddedInterpolant` enables arbitrary, non\-analytic, potential vector definition 
 ## Other properties
 
@@ -186,7 +186,7 @@ QMol_test.test('-summary','extField_dipole');
 # For developers
 ## Other hidden class properties
 
-For compatibility with time propagators, `QMol_extField_dipole` retains a copy of the domain\-discretization handle provided when the object is `initialize`d. It cannot be edited with the `set` method, nor by any function outisde of the object (except for [`QMol_TDDFT`](./QMol_TDDFT) and [`QMol_TDSE`](./QMol_TDSE) classes). Un\-initialized `QMol_extField_dipole` objects, *i.e.*, `isInitialized` `== false` , have hempty `disc.`
+For compatibility with time propagators, `QMol_extField_dipole` retains a copy of the domain\-discretization handle provided when the object is `initialize`d. It cannot be edited with the `set` method, nor by any function outside of the object (except for [`QMol_TDDFT`](./QMol_TDDFT) and [`QMol_TDSE`](./QMol_TDSE) classes). Un\-initialized `QMol_extField_dipole` objects, *i.e.*, `isInitialized == false` , have hempty `disc.`
 
 # Notes
 
