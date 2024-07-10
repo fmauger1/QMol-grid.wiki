@@ -1,13 +1,10 @@
-_**Warning: This page has not been fully converted yet. Links won't work and (some) equations won't show properly.**_
-
-
 # `QMol_SE_eigs`
 
-Eigen\-state solver for Schrodinger\-equation models.
+Eigen\-state solver for Schrödinger\-equation models.
 
 # Description
 
-Use `QMol_SE_eigs` to compute the eigen states of a Schrodinger\-equation (SE) Hamiltonian operator 
+Use `QMol_SE_eigs` to compute the eigen states of a Schrödinger\-equation (SE) Hamiltonian operator 
 
 
  $$ \hat{\mathcal{H}} \psi_k =E_k ~\psi_k ,~~{\mathrm{f}\mathrm{o}\mathrm{r}}~~k=1,2,\ldots~~~~~~(1) $$ 
@@ -36,7 +33,7 @@ Maximum number of iterations `[ nonnegative integer (300) ]`
 
 Number of Lanczos basis vectors `[ nonnegative integer (100) ]`
 
--  `SubspaceDimension` must be latger than the number of wave functions 
+-  `SubspaceDimension` must be larger than the number of wave functions 
 -  If `SubspaceDimension` is too large \-\- larger than the effective dimension of the discrete problem \-\- `QMol_SE_eigs` instead uses the problem's dimension. 
 ### `Display (disp)`
 
@@ -51,7 +48,7 @@ Symmetry of the eigen states `[ string | [] (default) ]`
 
 -  For problems with a symmetric target, specify the symmetry of the wave functions. This can help converge eigen state calculations. 
 -  Note that the specified symmetry must be strictly enforced in the discrete problem \-\- *i.e.*, a perfectly symmetric target that is exactly centered in the simulation domain (along the requested symmetry directions). 
--  For 1D models, the syntax of the `Symmetry` option is `'# Sx + # Ax'`, where `#` specifies the umber of symmetric (`Sx`) and antisymmetric (`Ax`) eigen states. If only one state in the specified symmetry subspace is requested, the number `#` can be omitted (`'Sx'` is equivalent to `'1 Sx'`) and if no state is requested, the symmetry can be ignored altogether (`'# Sx'` alone is equivalent to `'# Sx + 0 Ax'`). The two symmetey subgroups can be specified in arbitrary order (`'# Sx + # Ax'` is equivalent to `'# Ax + # Sx'`). The sum of the number of states in each sub group should match the number of wave functions in the Schrödinger\-equation model. 
+-  For 1D models, the syntax of the `Symmetry` option is `'# Sx + # Ax'`, where `#` specifies the umber of symmetric (`Sx`) and antisymmetric (`Ax`) eigen states. If only one state in the specified symmetry subspace is requested, the number `#` can be omitted (`'Sx'` is equivalent to `'1 Sx'`) and if no state is requested, the symmetry can be ignored altogether (`'# Sx'` alone is equivalent to `'# Sx + 0 Ax'`). The two symmetry subgroups can be specified in arbitrary order (`'# Sx + # Ax'` is equivalent to `'# Ax + # Sx'`). The sum of the number of states in each sub group should match the number of wave functions in the Schrödinger\-equation model. 
 ## Other properties
 
 To facilitate simulations, `QMol_SE_eigs` defines a handful of additional transient properties. These cannot be edited with the `set` method.
@@ -64,13 +61,13 @@ Whether the eigen\-solver object is properly initialized. This is used throughou
 ## Creation
 ### constructor
 
-Create a Schrodinger\-equation eigen\-state solver object with empty class properties.
+Create a Schrödinger\-equation eigen\-state solver object with empty class properties.
 
 ```matlab
 obj = QMol_SE_eigs;
 ```
 
-Create a Schrodinger\-equation eigen\-state solver object with the `name` properties set to the specified `value`. Several `name-value` pairs can be specified consecutively. Suitable `name` is any of the eigen solver properties and is case insensitive.
+Create a Schrödinger\-equation eigen\-state solver object with the `name` properties set to the specified `value`. Several `name-value` pairs can be specified consecutively. Suitable `name` is any of the eigen solver properties and is case insensitive.
 
 ```matlab
 obj = QMol_SE_eigs(name1,value1);
@@ -79,7 +76,7 @@ obj = QMol_SE_eigs(name1,value1,name2,value2,___);
 ## Changing class properties
 ### `set`
 
-Update the `name` properties of a Schrodinger\-equation eigen\-state solver object to the specified `value`. Several `name-value` pairs can be specified consecutively. Suitable `name` is any of the eigen\-solver properties and is case insensitive.
+Update the `name` properties of a Schrödinger\-equation eigen\-state solver object to the specified `value`. Several `name-value` pairs can be specified consecutively. Suitable `name` is any of the eigen\-solver properties and is case insensitive.
 
 ```matlab
 obj.set(name1,value1);
@@ -123,12 +120,12 @@ Initialize a `QMol_SE_eigs` object and set the `isInitialized` flag to `true`
 obj.initialize(SE);
 ```
 
--  SE is the [Schrodinger\-equation](./SE.html) handle object, *i.e.*, [`QMol_SE`](./QMol_SE.html), that describes the SE Hamiltonian operator of Eq. (1) 
+-  SE is the [Schrödinger\-equation](./SE) handle object, *i.e.*, [`QMol_SE`](./QMol_SE), that describes the SE Hamiltonian operator of Eq. (1) 
 -  To avoid any mismatch in internal properties, `initialize` first `reset` the object before performing the initialization 
 ## Run\-time documentation
 ### `showDocumentation`
 
-Display the run\-time documentation for the specific configuration of a `QMol_SE_eigs` object, wich must have been `initialize`d beforehand
+Display the run\-time documentation for the specific configuration of a `QMol_SE_eigs` object, which must have been `initialize`d beforehand
 
 ```matlab
 ref = obj.showDocumentation;
@@ -144,14 +141,14 @@ Compute the lowest\-energy eigen states of Eq. (1) with
 obj.computeGroundState(SE);
 ```
 
--  SE is the [Schrodinger\-equation](./SE.html) handle object, *i.e.*, [`QMol_SE`](./QMol_SE.html), that describes the SE Hamiltonian operator of Eq. (1) 
+-  SE is the [Schrödinger\-equation](./SE) handle object, *i.e.*, [`QMol_SE`](./QMol_SE), that describes the SE Hamiltonian operator of Eq. (1) 
 -  To avoid any mismatch in internal properties, `computeGroundState` first `reset` the object and (re)initializes the `SE` before performing the eigen\-state calculation. 
 -  The result wave functions are stored in the input `SE` object (in `SE.wavefunction`). 
 -  To get the eigen energy, use `SE.getEnergy('wave function')`. 
 # Examples
 ## Simple eigen\-state computation
 
-First we create a Schrodinger\-equation model
+First we create a Schrödinger\-equation model
 
 ```matlab
 % Domain and atomic centers
@@ -267,7 +264,7 @@ eigSt = QMol_SE_eigs('Symmetry','2 Sx + Ax');
 eigSt.computeGroundState(SE);
 ```
 
-yielding (note the added symmetry information as comapred to above)
+yielding (note the added symmetry information as compared to above)
 
 ```
 === Build Schrodinger-equation (SE) model ================================
@@ -330,7 +327,7 @@ legend show
 
 # Test suite
 
-Run the test suite for the class in normal or [summary mode](./Test_suite.html) respectively with
+Run the test suite for the class in normal or [summary mode](./Test_suite) respectively with
 
 ```matlab
 QMol_test.test('SE_eigs');
@@ -340,14 +337,14 @@ QMol_test.test('-summary','SE_eigs');
 # For developers
 ## Other hidden class properties
 
-`QMol_SE_eigs` defines a handful of additional transient and hidden properties to facilitate and speed up computations. These properties cannot be edited with the `set` method, nor by any function outisde of the object (`SetAccess=private` attribute).
+`QMol_SE_eigs` defines a handful of additional transient and hidden properties to facilitate and speed up computations. These properties cannot be edited with the `set` method, nor by any function outside of the object (`SetAccess=private` attribute).
 
 ### `SE`
 
-Schrodinger\-equation\-model object  `[ [] (default) |` [`QMol_SE`](./QMol_SE.html) `handle object ]` 
+Schrodinger\-equation\-model object  `[ [] (default) |` [`QMol_SE`](./QMol_SE) `handle object ]` 
 
--  This is a copy of the [SE\-model](./SEhtml) handle object passed to `initialize`.  
--  Un\-initialized `QMol_SE_eigs` objects, *i.e.*, `isInitialized` `== false` , have hempty `SE.` 
+-  This is a copy of the [SE\-model](./SE) handle object passed to `initialize`.  
+-  Un\-initialized `QMol_SE_eigs` objects, *i.e.*, `isInitialized == false` , have empty `SE`.  
 ### `symState`
 
 Identified symmetry configuration `[ [] (default) | array ]`
@@ -358,4 +355,4 @@ Identified symmetry configuration `[ [] (default) | array ]`
 
 The results displayed in this documentation page were generated using version 01.21 of the QMol\-grid package.
 
--  `QMol_SE_eigs` was intorduced in version 01.20. 
+-  `QMol_SE_eigs` was introduced in version 01.20. 
