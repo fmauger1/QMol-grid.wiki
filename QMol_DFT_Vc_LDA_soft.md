@@ -320,9 +320,9 @@ yielding
 
 ```
   * Correlation functional               local-density approximation (LDA)
-    for the one-dimensional (1D) soft-Coulomb electron-electron interation
-    potential Vee(x) = 1 / sqrt( x^2 + 1 ) [Helbig 2011].
-    V-01.21.000 (06/17/2024)                                     F. Mauger
+    for a one-dimensional (1D) soft-Coulomb electron-electron interaction
+    potential of the form Vee(x) = 1 / sqrt( x^2 + 1 ) [Helbig 2011].
+    V-01.21.001 (07/10/2024)                                     F. Mauger
 ```
 
 Display the estimated memory footprint for the object
