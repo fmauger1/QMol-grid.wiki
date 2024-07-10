@@ -1,13 +1,10 @@
-_**Warning: This page has not been fully converted yet. Links won't work and (some) equations won't show properly.**_
-
-
 # `QMol_SE_profiler`
 
-Memory and execution\-time profiler for Schrodinger\-equation models.
+Memory and execution\-time profiler for Schrödinger\-equation models.
 
 # Description
 
-Use `QMol_SE_profiler` to estimate the memory footprint and execution time of a Schrodinger\-equation (SE) model or component.
+Use `QMol_SE_profiler` to estimate the memory footprint and execution time of a Schrödinger\-equation (SE) model or component.
 
 # Use
 
@@ -28,9 +25,9 @@ Run only the memory profiling component with
 QMol_SE_profiler(QM,'memory');
 ```
 
--  *Schrodinger\-equation model case:* If `QM` is a SE model object ([`QMol_SE`](./QMol_SE.html)), it should define a proper discretization domain (explicitly or implicitly) and potential; However, it does not need to be initialized before running the memory profiling. The memory profiling uses the object's `getMemoryProfile` method and has its side effects: all the Schrodinger\-equation\-model properties are left unchanged while run\-time properties may be altered. Notably, if the object was not initialized (`isInitialized = false`), `getMemoryProfile` `reset`s the object. 
--  *Schrodinger\-equation component case:* If `QM` is a potential object, it must be initialized (with a SE component \-\- see the respective documentation pages for details). 
--  *TDSE propagator case:* if QM is a TDSE propagator object, it should define a full Schrodinger\-equation model, which is initialized before performing the memory profiling.  
+-  *Schrödinger\-equation model case:* If `QM` is a SE model object ([`QMol_SE`](./QMol_SE)), it should define a proper discretization domain (explicitly or implicitly) and potential; However, it does not need to be initialized before running the memory profiling. The memory profiling uses the object's `getMemoryProfile` method and has its side effects: all the Schrödinger\-equation\-model properties are left unchanged while run\-time properties may be altered. Notably, if the object was not initialized (`isInitialized = false`), `getMemoryProfile` `reset`s the object. 
+-  *Schrödinger\-equation component case:* If `QM` is a potential object, it must be initialized (with a SE component \-\- see the respective documentation pages for details). 
+-  *TDSE propagator case:* if QM is a TDSE propagator object, it should define a full Schrödinger\-equation model, which is initialized before performing the memory profiling.  
 -  In all cases, not all the listed components may be used in actual simulations and the memory estimate tries to be conservative. On the other hand, it only includes the discretization of member components on the domain grid and ignores other (small) properties. 
 
 Run only the execution\-time profiling component with
@@ -39,20 +36,20 @@ Run only the execution\-time profiling component with
 QMol_SE_profiler(QM,'time');
 ```
 
--  *Schrodinger\-equation model case:* If `QM` is a SE model object ([`QMol_SE`](./QMol_SE.html)), it should define a proper discretization domain (explcitly or implicitly) and potential; However, it does not need to be initialized before running the memory profiling. The execution\-time profiling initializes the object and returns it initialized. 
--  *Schrodinger\-equation component case:* If `QM` is a potential object, it must be initialized (with a SE component \-\- see the respective documentation pages for details). The execution\-time profiling initialized the parent SE component (`QM.SE.initialize`). 
+-  *Schrödinger\-equation model case:* If `QM` is a SE model object ([`QMol_SE`](./QMol_SE)), it should define a proper discretization domain (explcitly or implicitly) and potential; However, it does not need to be initialized before running the memory profiling. The execution\-time profiling initializes the object and returns it initialized. 
+-  *Schrödinger\-equation component case:* If `QM` is a potential object, it must be initialized (with a SE component \-\- see the respective documentation pages for details). The execution\-time profiling initialized the parent SE component (`QM.SE.initialize`). 
 -  *TDSE propagator case:* no execution time profiling is available for TDSE propagators. Run an actual TDSE propagation (over a short time interval) to get an estimate. 
 
-The execution\-time profiling is performed by running each listed operation a certain number of times and retunrs the average elapsed time to do so. The default number of iterations is defined internally based on the dimension of the model. Overwrite this default values and specify the number of iterations `nbIter` with
+The execution\-time profiling is performed by running each listed operation a certain number of times and returns the average elapsed time to do so. The default number of iterations is defined internally based on the dimension of the model. Overwrite this default values and specify the number of iterations `nbIter` with
 
 ```matlab
 QMol_SE_profiler(QM,'all',nbIter);     % Both memory and time profiling
 QMol_SE_profiler(QM,'time',nbIter);    % Execution-time profiling only
 ```
 # Examples
-## Schrodinger\-equation model
+## Schrödinger\-equation model
 
-Create a Schrodinger\-equation model with
+Create a Schrödinger\-equation model with
 
 ```matlab
 % Domain
@@ -110,7 +107,7 @@ yielding
 ```
 # Test suite
 
-Run the test suite for the class in normal or [summary mode](./Test_suite.html) respectively with
+Run the test suite for the class in normal or [summary mode](./Test_suite) respectively with
 
 ```matlab
 QMol_test.test('SE_profiler');
@@ -149,4 +146,4 @@ QMol_SE_profiler.showMemoryFootprint(msg,mem,lvl)
 
 The results displayed in this documentation page were generated using version 01.21 of the QMol\-grid package.
 
--  `QMol_SE_profiler` was intorduced in version 01.20 
+-  `QMol_SE_profiler` was introduced in version 01.20 
