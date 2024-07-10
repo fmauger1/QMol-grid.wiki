@@ -738,7 +738,7 @@ Hp = obj.DFT_operatorHamiltonian(Vks,p,true);   % spin up
 Hp = obj.DFT_operatorHamiltonian(Vks,p,false);  % spin down
 ```
 
--  `p` and `Hp` are both `size(``basis``,2)-by-1` vectors respectively containing the discretization of the orbital to which the potential should be applied and its result. Vks is a [`QMol_DFT_Vks_basis`](./QMol_DFT_Vks_basis) object describing the Kohn\-Sham potential. 
+-  `p` and `Hp` are both `size(basis,2)-by-1` vectors respectively containing the discretization of the orbital to which the potential should be applied and its result. Vks is a [`QMol_DFT_Vks_basis`](./QMol_DFT_Vks_basis) object describing the Kohn\-Sham potential. 
 -  `DFT_operatorHamiltonian` automatically detect whether to use the length\- or velocity\-gauge kinetic operator. 
 
 ### `DFT_operatorKinetic`
@@ -751,7 +751,7 @@ Hp = obj.DFT_operatorKinetic(p);
 
 -  In the velocity gauge, after setting the Laplacian with `setTv`, numerically computes $\mathcal{P}\frac{(-i\nabla +A)^2 }{2}\left|\phi \right\rangle$ on the input wave function `p`, where $\mathcal{P}$ is the orthonormal projection onto the hull of hte `basis` set. 
 -  In the length gauge, numerically computes $-\frac{\Delta }{2}\left|\phi \right\rangle$ on the input wave function `p` 
--  `p` and `Hp` are both `size(``basis``,2)-by-1` vectors respectively containing the discretization of the orbital to which the potential should be applied and its result. 
+-  `p` and `Hp` are both `size(basis,2)-by-1` vectors respectively containing the discretization of the orbital to which the potential should be applied and its result. 
 
 ### `DFT_operatorPotential`
 
@@ -762,7 +762,7 @@ Hp = obj.DFT_operatorPotential(Vks,p);
 ```
 
 -  This computes the action of the entire, including both explicit and implicit components, Kohn\-Sham potential operator described by the `Vks` object on the input wave function `p`. 
--  `p` and `Hp` are both `size(``basis``,2)-by-1` vectors respectively containing the discretization of the orbital to which the potential should be applied and its result. Vks is a [`QMol_DFT_Vks_basis`](./QMol_DFT_Vks_basis) object  
+-  `p` and `Hp` are both `size(basis,2)-by-1` vectors respectively containing the discretization of the orbital to which the potential should be applied and its result. Vks is a [`QMol_DFT_Vks_basis`](./QMol_DFT_Vks_basis) object  
 -  This method interface is provided to completeness, instead `Hp = Vks.applyPotential(p)` is recommended 
 
 For spin\-polarized models, apply the up\- and down\-spin Kohn\-Sham potential operators to a wave function respectively with
