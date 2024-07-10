@@ -23,7 +23,7 @@ Atomic centers in the atomic or molecular model `[ cell (default []) ]`
 User\-defined potential `[ [] (default) | function handle | vector ]`
 
 -  Function handle `inputPotential` is the preferred method to supply a user\-defined potential component. The signature for the function should be `V = funV(x)`,  where the output `V` has the same shape as the input vector `x` and contains element\-wise values of the potential at the query points `x`. 
--  The discretization of the user\-defined external potential component can also be supplied as an N`-by-1` vector, where N is the number of point in the [domain discretization](./QMol_disc). This is discouraged as the user\-defined external potential component will not automatically adjust to changes in Schrödinger\-equation [domain discretization](./QMol_disc), potentially causing errors. 
+-  The discretization of the user\-defined external potential component can also be supplied as an `N-by-1` vector, where `N` is the number of point in the [domain discretization](./QMol_disc). This is discouraged as the user\-defined external potential component will not automatically adjust to changes in Schrödinger\-equation [domain discretization](./QMol_disc), potentially causing errors. 
 -  Leave empty to only provide atomic\-center description of the potential (previous). 
 
 ### `inputPotentialDerivative (DVin)`
