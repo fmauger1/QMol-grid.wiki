@@ -442,7 +442,7 @@ Result of dipole\-signal calculations during the TDDFT propagation `[ [] | struc
 -  `outDipole.time` defines the precise times at which the dipole signal is computed 
 -  `outDipole.total` contains the corresponding total dipole signal and, for spin\-polarized DFT models, `outDipole.totalUp` and `outDipole.totalDown` contain the total dipole signal in the up\- and down\-spin channels respectively, Each successive row contains the dipole signal in the x, y, and z directions, respectively. 
 -  Orbital\-resolved dipole signals are stored in `outDipole.orbital_x`, `outDipole.orbital_y`, `outDipole.orbital_z`, `outDipole.orbitalUp_x`, `outDipole.orbitalUp_y`, `outDipole.orbitalUp_z`, `outDipole.orbitalDown_x`, `outDipole.orbitalDown_y`, and `outDipole.orbitalDown_z`. The indexes of the orbitals associated with each of these are included in `outDipole.indexOrbital`, `outDipole.indexOrbitalUp`, and `outDipole.indexOrbitalDown` 
--  In restart mode, `outDipole` also contains a handful of additional fields relevant for run\-time calculations. These fields are saved in the MATALB restart file but removed upon completion of the TDDFT propagation. 
+-  In restart mode, `outDipole` also contains a handful of additional fields relevant for run\-time calculations. These fields are saved in the MATLAB restart file but removed upon completion of the TDDFT propagation. 
 
 ### `outDipoleVelocity (oVel)`
 
@@ -452,7 +452,7 @@ Result of dipole\-velocity\-signal calculations during the TDDFT propagation `[ 
 -  `outDipole.time` defines the precise times at which the dipole velocity signal is computed 
 -  `outDipoleVelocity.total` contains the corresponding total dipole velocity signal and, for spin\-polarized DFT models, `outDipoleVelocity.totalUp` and `outDipoleVelocity.totalDown` contain the total dipole velocity signal in the up\- and down\-spin channels respectively, Each successive row contains the dipole velocity signal in the x, y, and z directions, respectively. 
 -  Orbital\-resolved dipole velocity signals are stored in `outDipoleVelocity.orbital_x`, `outDipoleVelocity.orbital_y`, `outDipoleVelocity.orbital_z`, `outDipoleVelocity.orbitalUp_x`, `outDipoleVelocity.orbitalUp_y`, `outDipoleVelocity.orbitalUp_z`, `outDipoleVelocity.orbitalDown_x`, `outDipoleVelocity.orbitalDown_y`, and `outDipoleVelocity.orbitalDown_z`. The indexes of the orbitals associated with each of these are included in `outDipole.indexOrbital`, `outDipole.indexOrbitalUp`, and `outDipole.indexOrbitalDown` 
--  In restart mode, `outDipoleVelocity` also contains a handful of additional fields relevant for run\-time calculations. These fields are saved in the MATALB restart file but removed upon completion of the TDDFT propagation. 
+-  In restart mode, `outDipoleVelocity` also contains a handful of additional fields relevant for run\-time calculations. These fields are saved in the MATLAB restart file but removed upon completion of the TDDFT propagation. 
 
 ### `outDipoleAcceleration (oAcc)`
 
@@ -462,7 +462,7 @@ Result of dipole\-acceleration\-signal calculations during the TDDFT propagation
 -  `outDipoleAcceleration.time` defines the precise times at which the dipole acceleration signal is computed 
 -  `outDipoleAcceleration.total` contains the corresponding total dipole acceleration signal and, for spin\-polarized DFT models, `outDipoleAcceleration.totalUp` and `outDipoleAcceleration.totalDown` contain the total dipole acceleration signal in the up\- and down\-spin channels respectively, Each successive row contains the dipole acceleration signal in the x, y, and z directions, respectively. 
 -  Orbital\-resolved dipole velocity signals are stored in `outDipoleAcceleration.orbital_x`, `outDipoleAcceleration.orbital_y`, `outDipoleAcceleration.orbital_z`, `outDipoleAcceleration.orbitalUp_x`, `outDipoleAcceleration.orbitalUp_y`, `outDipoleAcceleration.orbitalUp_z`, `outDipoleAcceleration.orbitalDown_x`, `outDipoleAcceleration.orbitalDown_y`, and `outDipoleAcceleration.orbitalDown_z`. The indexes of the orbitals associated with each of these are included in `outDipole.indexOrbital`, `outDipole.indexOrbitalUp`, and `outDipole.indexOrbitalDown` 
--  In restart mode, `outDipoleAcceleration` also contains a handful of additional fields relevant for run\-time calculations. These fields are saved in the MATALB restart file but removed upon completion of the TDDFT propagation. 
+-  In restart mode, `outDipoleAcceleration` also contains a handful of additional fields relevant for run\-time calculations. These fields are saved in the MATLAB restart file but removed upon completion of the TDDFT propagation. 
 
 ### `outEnergyDFT (oEDFT)`
 
@@ -477,7 +477,7 @@ Result of the DFT\-energy calculations during the TDDFT propagation `[ [] | stru
 -  `outEnergyDFT.exchangeCorrelation` contains the exchange\-correlation\-energy component.  
 -  `outEnergyDFT.externalField` contains the energy contribution from external fields (if any). For spin\-polarized models each the two rows contain the up\- and down\-spin energy components, respectively 
 -  `outEnergyDFT.autonomization` contains the energy brought in and out of the system by the external driving field (if any). 
--  In restart mode, `outEnergyDFT` also contains a handful of additional fields relevant for run\-time calculations. These fields are saved in the MATALB restart file but removed upon completion of the TDDFT propagation. 
+-  In restart mode, `outEnergyDFT` also contains a handful of additional fields relevant for run\-time calculations. These fields are saved in the MATLAB restart file but removed upon completion of the TDDFT propagation. 
 
 ### `outEnergyOrbital (oEKSO)`
 
@@ -488,7 +488,7 @@ Result of the Kohn\-Sham\-orbital\-energy calculations during the TDDFT propagat
 -  `outEnergyOrbital.time` defines the precise times at which the Kohn\-Sham\-orbital energies are computed 
 -  For spin\-restricted models, each row of `outEnergyOrbital.orbital` contains the energies of the corresponding Kohn\-Sham orbital 
 -  For spin\-polarized models, each row of `outEnergyOrbital.orbitalUp` and `outEnergyOrbital.orbitalDown` contains the energies of the corresponding Kohn\-Sham orbital for the up\- and down\-spin channels, respectively. 
--  In restart mode, `outEnergyOrbital` also contains a handful of additional fields relevant for run\-time calculations. These fields are saved in the MATALB restart file but removed upon completion of the TDDFT propagation. 
+-  In restart mode, `outEnergyOrbital` also contains a handful of additional fields relevant for run\-time calculations. These fields are saved in the MATLAB restart file but removed upon completion of the TDDFT propagation. 
 
 ### `outIonization (oIon)`
 
@@ -499,7 +499,7 @@ Result of the ionization calculations during the TDDFT propagation `[ [] | struc
 -  `outIonization.total` contains the total ionization 
 -  For spin\-polarized models, `outIonization.totalUp` and `outIonization.totalDown` contain the total ionization for the up\- and down\-spin channels, respectively. 
 -  Orbital\-resolved ionization signals are stored in `outIonization.orbital`, `outIonization.orbitalUp`, and `outIonization.orbitalDown`. The indexes of the orbitals associated with each of these are included in `outIonization.indexOrbital`, `outIonization.indexOrbitalUp`, and `outIonization.indexOrbitalDown` 
--  In restart mode, `outIonization` also contains a handful of additional fields relevant for run\-time calculations. These fields are saved in the MATALB restart file but removed upon completion of the TDDFT propagation. 
+-  In restart mode, `outIonization` also contains a handful of additional fields relevant for run\-time calculations. These fields are saved in the MATLAB restart file but removed upon completion of the TDDFT propagation. 
 
 ### `outDensity (oRho)`
 
@@ -509,7 +509,7 @@ One\-body densities during the TDDFT propagation `[ [] | structure ]`
 -  The specific shape of the saved one\-body densities is implementation dependent \-\- see the corresponding documentation for details. At minimum, each implementation defines 
 -  `outDensity.time` defines the precise times at which the one\-body density is saved 
 -  `outDensity.total` contains the corresponding one\-body densities and, for spin\-polarized DFT models, `outDensity.totalUp` and `outDensity.totalDown` contain the one\-body densities in the up\- and down\-spin channels respectively. 
--  In restart mode, `outDensity` also contains a handful of additional fields relevant for run\-time calculations. These fields are saved in the MATALB restart file but removed upon completion of the TDDFT propagation. 
+-  In restart mode, `outDensity` also contains a handful of additional fields relevant for run\-time calculations. These fields are saved in the MATLAB restart file but removed upon completion of the TDDFT propagation. 
 
 ### `outOrbital (oKSO)`
 
@@ -520,7 +520,7 @@ Kohn\-Sham orbitals during the TDDFT propagation `[ [] | structure ]`
 -  `outOrbital.time` defines the precise times at which the one\-body density is saved 
 -  For spin\-restricted models, `outOrbital.orbital` contains the saved Kohn\-Sham orbitals and `outOrbital.indexOrbital` the corresponding orbital indexes 
 -  For spin\-polarized models, `outOrbital.orbitalUp` and `outOrbital.orbitalDown` contains the saved Kohn\-Sham orbitals for the up\- and down\-spin channels, respectively, and `outOrbital.indexOrbitalUp` and `outOrbital.indexOrbitalDown` the corresponding orbital indexes 
--  In restart mode, `outOrbital` also contains a handful of additional fields relevant for run\-time calculations. These fields are saved in the MATALB restart file but removed upon completion of the TDDFT propagation. 
+-  In restart mode, `outOrbital` also contains a handful of additional fields relevant for run\-time calculations. These fields are saved in the MATLAB restart file but removed upon completion of the TDDFT propagation. 
 
 ### `outOrbitalProjection (oKSOP)`
 
@@ -532,7 +532,7 @@ Projection of the Kohn\-Sham orbitals during the TDDFT propagation `[ [] | struc
 -  For spin\-restricted models, `outOrbitalProjection.orbital` contains the saved Kohn\-Sham orbitals' projection and `outOrbitalProjection.indexOrbital` the corresponding orbital indexes 
 -  For spin\-polarized models, `outOrbitalProjection.orbitalUp` and `outOrbitalProjection.orbitalDown` contains the saved Kohn\-Sham orbitals' projection for the up\- and down\-spin channels, respectively, and `outOrbitalProjection.indexOrbitalUp` and `outOrbitalProjection.indexOrbitalDown` the corresponding orbital indexes 
 -  The structure also retains a copy of the projection basis 
--  In restart mode, `outOrbitalProjection` also contains a handful of additional fields relevant for run\-time calculations. These fields are saved in the MATALB restart file but removed upon completion of the TDDFT propagation. 
+-  In restart mode, `outOrbitalProjection` also contains a handful of additional fields relevant for run\-time calculations. These fields are saved in the MATLAB restart file but removed upon completion of the TDDFT propagation. 
 
 ### `outOutputFunctionDensity (oFRho)`
 
@@ -1147,7 +1147,7 @@ end
 end
 ```
 
--  `E` is the contribution to the DFT\-functional energy from any external field. For spin\-polarized models, it is a 2\-vector with the up\- and down\-spin energy contributions, respectively. If not field is applied, or it does not contribute an explicit terms to the DFT energy (*e.g.*, velocity Gauge dipole approximation), return `E = [0;0]` 
+-  `E` is the contribution to the DFT\-functional energy from any external field. For spin\-polarized models, it is a 2\-vector with the up\- and down\-spin energy contributions, respectively. If not field is applied, or it does not contribute an explicit terms to the DFT energy (*e.g.*, velocity-gauge dipole approximation), return `E = [0;0]` 
 -  `DE` is the autonomization energy variable, which tracks how mucg energy is put into or withdrawn from the DFT system 
 -  The `DFT` object contains an accurate one\-body density 
 
