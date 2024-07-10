@@ -342,7 +342,7 @@ Times at which to save the projection of the Kohn\-Sham orbitals `[ [] (default)
 
 -  Empty `saveOrbitalProjectionTime` uses the same values as in `time` for when to save the projection of the Kohn\-Sham orbitals. 
 -  A positive scalar specifies the sampling time step between successive savings of the Kohn\-Sham orbitals' projection. For forward time propagation, it is equivalent to `time(1):saveOrbitalProjectionTime:time(end)`, and for backward ones to `time(1):-saveOrbitalProjectionTime:time(end)`. 
--  A negative integer specifies the number of propagation time steps between saving Kohn\-Sham orbitals' projection. For forward time propagation, it is equivalent to time(1):abs(saveOrbitalProjectionTime)*timeStep:time(end)`, and for backward ones to `time(1):-abs(saveOrbitalProjectionTime)*timeStep:time(end)`. 
+-  A negative integer specifies the number of propagation time steps between saving Kohn\-Sham orbitals' projection. For forward time propagation, it is equivalent to `time(1):abs(saveOrbitalProjectionTime)*timeStep:time(end)`, and for backward ones to `time(1):-abs(saveOrbitalProjectionTime)*timeStep:time(end)`. 
 -  A vector provides user\-defined times at which to save the Kohn\-Sham orbitals' projection. 
 -  `'all'` saves the Kohn\-Sham orbitals' projection after every time step. Warning: this may be slow. 
 -  See the note on how intermediate time saving is performed during the TDDFT propagation below. 
