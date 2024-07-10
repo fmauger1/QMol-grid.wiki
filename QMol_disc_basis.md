@@ -616,7 +616,7 @@ Linearly mix pairs of [Kohn\-Sham potentials](./QMol_DFT_Vks_basis)
 Vks = obj.DFT_mix(Vks,alpha1,Vks1,alpha2,Vks2,___);
 ```
 
--  Performs the linear mixing of potentials ${\mathcal{V}}_{{\mathrm{K}\mathrm{S}}} =\alpha_1 {\mathcal{V}}_{{\mathrm{K}\mathrm{S},1}} +\alpha_2 {\mathcal{V}}_{{\mathrm{K}\mathrm{S},2}} +\cdots$ 
+-  Performs the linear mixing of potentials $`{\mathcal{V}}_{{\mathrm{K}\mathrm{S}}} =\alpha_1 {\mathcal{V}}_{{\mathrm{K}\mathrm{S},1}} +\alpha_2 {\mathcal{V}}_{{\mathrm{K}\mathrm{S},2}} +\cdots`$ 
 -  Each of the `Vks` is a [Kohn\-Sham potential](./QMol_DFT_Vks_basis) object 
 -  For spin\-restricted DFT models, each of the `alpha` is a scalar 
 -  For spin\-polarized DFT models, each of the alpha is a two vector indicating the mixing coefficients for the up\- and down\-spin channels 
