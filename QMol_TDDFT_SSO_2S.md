@@ -264,7 +264,7 @@ Times at which to compute and save the ionization signal `[ [] (default) | posit
 
 -  Empty `saveIonizationTime` uses the same values as in `time` for when to compute and save the ionization signal. 
 -  A positive scalar specifies the sampling time step between successive computations of the ionization signal. For forward time propagation, it is equivalent to `time(1):saveIonizationTime:time(end)`, and for backward ones to `time(1):-saveIonizationTime:time(end)`. 
--  A negative integer specifies the number of propagation time steps between ionization\-signal computations. For forward time propagation, it is equivalent to `time`(1):abs(saveIonizationTime)*timeStep:time(end)`, and for backward ones to `time(1):-abs(saveIonizationTime)*timeStep:time(end)`. 
+-  A negative integer specifies the number of propagation time steps between ionization\-signal computations. For forward time propagation, it is equivalent to `time(1):abs(saveIonizationTime)*timeStep:time(end)`, and for backward ones to `time(1):-abs(saveIonizationTime)*timeStep:time(end)`. 
 -  A vector provides user\-defined times at which to compute and save the ionization signal. 
 -  `'all'` computes and saves the ionization signal after every time step. Warning: this may be slow. 
 -  See the note on how intermediate time saving is performed during the TDDFT propagation below. 
