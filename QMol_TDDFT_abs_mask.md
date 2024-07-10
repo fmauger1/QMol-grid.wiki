@@ -1,14 +1,10 @@
-_**Warning: This page has not been fully converted yet. Links won't work and (some) equations won't show properly.**_
-
-
-
 # `QMol_TDDFT_abs_mask`
 
 Absorbing boundaries using a mask function at the edges of the discretization domain. 
 
 # Description
 
-Use `QMol_TDDFT_abs_mask` to describe absorbing boundaries with a mask function. After each [TDDFT](./TDDFT.html) propagation time step the Kohn\-Sham orbitals in the attached [DFT model](./DFT.html) are multiplied by the mask function. 
+Use `QMol_TDDFT_abs_mask` to describe absorbing boundaries with a mask function. After each [TDDFT](./TDDFT) propagation time step the Kohn\-Sham orbitals in the attached [DFT model](./DFT) are multiplied by the mask function. 
 
 # Class properties
 ## Mask function
@@ -21,7 +17,7 @@ Length of the absorbing region at the edges of the domain discretization `[ posi
 
 -  Scalar `length` defines a mask function with the same length on both sides of the discretization domain. 
 -  `length = [L_left, L_right]` independently specifies the mask function length on each side of the domain. 
--  Note: The mask function is defined inward from the two ends of the [DFT model](./DFT.html) discretization domain, which should therefore budget for this. 
+-  Note: The mask function is defined inward from the two ends of the [DFT model](./DFT) discretization domain, which should therefore budget for this. 
 ### `shape`
 
 Shape of the mask function `[ 'cos^1/8' (default) | 'cos^2' | function handle ]`
@@ -35,7 +31,7 @@ These properties cannot be edited with the `set` method.
 
 ### `isCAP (=false)`
 
-This constant property can be used to distinguist CAP (`isCAP = true`) from mask absorbing boundary conditions at run time.
+This constant property can be used to distinguish CAP (`isCAP = true`) from mask absorbing boundary conditions at run time.
 
 ### `isInitialized (isInit)`
 
@@ -104,7 +100,7 @@ Initialize a `QMol_TDDFT_abs_mask` object and set the `isInitialized` flag to `t
 obj.initialize(DFT);
 ```
 
--  `DFT` is the [DFT\-model](./DFT.html) handle object, *i.e.*, [`QMol_DFT_spinPol`](./QMol_DFT_spinPol.html) or [`QMol_DFT_spinRes`](./QMol_DFT_spinRes.html), being propagated in the [TDDFT](./TDDFT.html) simulation. 
+-  `DFT` is the [DFT\-model](./DFT) handle object, *i.e.*, [`QMol_DFT_spinPol`](./QMol_DFT_spinPol) or [`QMol_DFT_spinRes`](./QMol_DFT_spinRes), being propagated in the [TDDFT](./TDDFT) simulation. 
 -  To avoid any mismatch in internal properties, `initialize` first `reset` the object before performing the initialization. 
 -  For developers: For compatibility with complex\-absorbing\-potential absorbers, the method also supports `obj.initialize(DFT,isFwd)`, where `isFwd` specifies forward vs backward time propagation but is ignored. 
 ## `Run-time documentation`
@@ -148,10 +144,10 @@ Apply the mask function to a set of Kohn\-Sham orbitals
 obj.applyMask(KSO);
 ```
 
--  This multiplies each Kohn\-Sham orbital in the orbital\-object `KSO` by the mask function (formally equivalent to in place $\phi (x)\gets \mathcal{W}(x)\times \phi (x)$ , where $\mathcal{W}$ is the mask function). 
+-  This multiplies each Kohn\-Sham orbital in the orbital\-object `KSO` by the mask function (formally equivalent to in place $`\phi (x)\gets \mathcal{W}(x)\times \phi (x)`$ , where $`\mathcal{W}`$ is the mask function). 
 # Examples
 
-Create a discretization domain and minimal [`DFT`\-model](./DFT.html) object.
+Create a discretization domain and minimal [`DFT`\-model](./DFT) object.
 
 ```matlab
 disc = QMol_disc('xspan',-20:.1:25);
@@ -185,7 +181,7 @@ ABC.getMemoryProfile(true);
 ```
 # Test suite
 
-Run the test suite for the class in normal or [summary mode](./Test_suite.html) respectively with
+Run the test suite for the class in normal or [summary mode](./Test_suite) respectively with
 
 ```matlab
 QMol_test.test('TDDFT_abs_mask');
@@ -194,23 +190,23 @@ QMol_test.test('-summary','TDDFT_abs_mask');
 # For developers
 ## Other hidden class properties
 
-`QMol_TDDFT_abs_mask` defines a handful of additional transient/constant and hidden properties to facilitate and speed up computations. These properties cannot be edited with the `set` method, nor by any function outisde of the object (`SetAccess=private` attribute).
+`QMol_TDDFT_abs_mask` defines a handful of additional transient/constant and hidden properties to facilitate and speed up computations. These properties cannot be edited with the `set` method, nor by any function outside of the object (`SetAccess=private` attribute).
 
 ### `DFT`
 
-DFT\-model object  `[ [] (default) |` [`QMol_DFT_spinPol`](./QMol_DFT_spinPol.html) `handle object |` [`QMol_DFT_spinRes`](./QMol_DFT_spinRes.html) `handle object ]` 
+DFT\-model object  `[ [] (default) |` [`QMol_DFT_spinPol`](./QMol_DFT_spinPol) `handle object |` [`QMol_DFT_spinRes`](./QMol_DFT_spinRes) `handle object ]` 
 
--  This is a copy of the [DFT\-model](./DFT.html) handle object passed to `initialize`.  
--  Un\-initialized `QMol_TDDFT_abs_mask` objects, *i.e.*, `isInitialized` `== false` , have hempty `DFT.` 
--  For practical reasons, `DFT` is editable by [`QMol_DFT`](./QMol_DFT.html) classes. 
+-  This is a copy of the [DFT\-model](./DFT) handle object passed to `initialize`.  
+-  Un\-initialized `QMol_TDDFT_abs_mask` objects, *i.e.*, `isInitialized == false` , have empty `DFT.` 
+-  For practical reasons, `DFT` is editable by [`QMol_DFT`](./QMol_DFT) classes. 
 ### `W`
 
 Discretization of the mask on the domain grid `[ [] (default) | vector ]`
 
--  Un\-initialized `QMol_TDDFT_abs_mask` objects, *i.e.*, `isInitialized` `== false` , have hempty `W.` 
+-  Un\-initialized `QMol_TDDFT_abs_mask` objects, *i.e.*, `isInitialized == false` , have empty `W.` 
 ### `nKSO`
 
-Number of Kohn\-Sham orbitals in the [DFT model](./DFT.html) `[ [] (default) | integer | two-integer vector ]`
+Number of Kohn\-Sham orbitals in the [DFT model](./DFT) `[ [] (default) | integer | two-integer vector ]`
 
 -  For spin\-polarized models, `nKSO = [N_up, N_down]` specifies the number of up\- and down\-spin Kohn\-Sham orbitals, respectively. 
 # Notes
