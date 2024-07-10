@@ -1,9 +1,5 @@
-_**Warning: This page has not been fully converted yet. Links won't work and (some) equations won't show properly.**_
-
-
-
 # `QMol_SE_wfcn`
-
+ 
 Wave function object.
 
 # Description
@@ -12,14 +8,14 @@ Use `QMol_SE_wfcn` to store wave functions for (TD)SE simulations. `QMol_SE_wfcn
 
 # Class properties
 ## Wave functions
-
+ 
 The `QMol_SE_wfcn` class defines the following public get\-access properties; each can be changed using the `set` method:
 
 ### `waveFunction (wfcn)`
-
+ 
 Discretization of the wave functions `[ matrix (default []) ]`
 
--  Properly allocated `waveFunction` is a `numel(`[`disc`](./QMol_disc.html)`.xspan)-by-N` matrix, where `N` is the number of wave functions and matching the [domain discretization](./Discretization.html) of the associated (TD)SE model. 
+-  Properly allocated `waveFunction` is a `numel(`[`disc`](./QMol_disc)`.xspan)-by-N` matrix, where `N` is the number of wave functions and matching the [domain discretization](./Discretization) of the associated (TD)SE model. 
 ## Other properties
 
 These properties cannot be edited with the `set` method.
@@ -27,17 +23,17 @@ These properties cannot be edited with the `set` method.
 ### `isInitialized (isInit)`
 
 Whether the wave function object is properly initialized. This is used throughout the QMol\-grid package to check that the wave function object holds meaningful information and is ready for use.
-
+ 
 ### **`isBasis`**
-
+ 
 Flag indicating that `QMol_SE_wfcn` objects are not a discretization over a basis set `[ false ]`
 
--  At run time, `isBasis` can be used to discriminate `QMol_SE_wfcn` objects from [`QMol_SE_wfcn_basis`](./QMol_SE_wfcn_basis.html) (which overloads the class). 
+-  At run time, `isBasis` can be used to discriminate `QMol_SE_wfcn` objects from [`QMol_SE_wfcn_basis`](./QMol_SE_wfcn_basis) (which overloads the class). 
 -  For class development purposes, `isBasis` is technically a static method. Practically, though, it can virtually almost always be treated as a constant property. 
 # Class methods
 ## Creation
 ### constructor
-
+ 
 Create a wave functions object with empty class properties.
 
 ```matlab
@@ -45,7 +41,7 @@ obj = QMol_SE_wfcn;
 ```
 
 Create a wave functions object with the `name` properties set to the specified `value`. Several `name-value` pairs can be specified consecutively. Suitable `name` is any of the wave functions properties and is case insensitive.
-
+ 
 ```matlab
 obj = QMol_SE_wfcn(name1,value1);
 obj = QMol_SE_wfcn(name1,value1,name2,value2,___);
@@ -54,7 +50,7 @@ obj = QMol_SE_wfcn(name1,value1,name2,value2,___);
 ### `set`
 
 Update the `name` properties of a wave functions object to the specified `value`. Several `name-value` pairs can be specified consecutively. Suitable `name` is any of the wave functions properties and is case insensitive.
-
+ 
 ```matlab
 obj.set(name1,value1);
 obj.set(name1,value1,name2,value2,___);
@@ -63,13 +59,13 @@ obj.set(name1,value1,name2,value2,___);
 This is the common name\-value pair assignment method used throughout the QMol\-grid package. The `set` method also `reset` the class. After running, the `set` property updates the `isInitialized` flag to a `false` value.
 
 ### `reset`
-
+ 
 Reset the object by deleting/re\-initializing all run\-time properties of the class and updating the `isInitialized` flag to `false`.
 
 ```matlab
 obj.reset;
 ```
-
+ 
 This is the common `reset` method available to all classes throughout the QMol\-grid package.
 
 ### `clear`
@@ -79,15 +75,15 @@ Clear all class properties.
 ```matlab
 obj.clear;
 ```
-
+ 
 Clear a specific set of the class properties. Suitable `name` is any of the wave functions properties and is case insensitive.
 
 ```matlab
 obj.clear(name1,name2,___);
 ```
-
+ 
 This is the common `clear` method available to all classes throughout the QMol\-grid package. The `clear` method also `reset` the class. The `clear` method can be used to delete specific properties before saving an instance of the `QMol_SE_wfcn` class.
-
+ 
 ## Initializing the object
 ### `initialize`
 
@@ -96,11 +92,11 @@ Minimally initialize a wave functions objects and set the `isInitialized` flag t
 ```matlab
 obj.initialize;
 ```
-
+ 
 -  To avoid any mismatch in internal properties, `initialize` first `reset` the object before performing the initialization. 
 
 Future development may require access to the associated domain\-discretization object, which can be provided at initialization.
-
+ 
 ```matlab
 obj.initialize(disc);
 ```
@@ -108,22 +104,22 @@ obj.initialize(disc);
 ### `getMemoryProfile`
 
 Get an estimate of the memory held by a `QMol_SE_wfcn` object with either
-
+ 
 ```matlab
 mem = obj.getMemoryProfile;
 mem = obj.getMemoryProfile(false);
 ```
-
+ 
 -  The object must be properly `initialize`d with a domain discretization. 
 -  The estimate only includes the discretization of the wave functions on the domain grid and ignores other (small) properties. 
 -  The output `mem` is the estimated size in bytes. 
-
+ 
 Additionally display the detail of the memory footprint with
 
 ```matlab
 mem = obj.getMemoryProfile(true);
 ```
-## Comparing orbitals
+## Comparing orbitals 
 
 The class overloads the `==` and `~=` operators to facilitate the comparison between wave functions objects.
 
@@ -134,11 +130,11 @@ Test if two wave functios objects describe the same density
 ```matlab
 obj1 == obj2
 ```
-
--  It is defined as both objects holding the same number of wave functions and `all(abs(data1.``waveFunction``-data2.``waveFunction``) <= eqTol,'all')` 
+ 
+-  It is defined as both objects holding the same number of wave functions and `all(abs(data1.waveFunction-data2.waveFunction) <= eqTol,'all')` 
 -  `eqTol = 1e-10` is a tolerance parameter to account for possible roundoff mismatch between two wave functions objects. 
 -  Any mismatch in the size of the two wave functions components returns a `false` result. 
--  If both wave functions objects have been initialized with a domain\-discretization object. The equality operator also checks that the to wave functions objects have the same domain discretization `obj1.disc == obj2.disc`. 
+-  If both wave functions objects have been initialized with a domain\-discretization object. The equality operator also checks that the to wave functions objects have the same domain discretization `obj1.disc == obj2.disc`.  
 ### `ne (~=)`
 
 Test if two wave functions objects describe different densities
@@ -147,15 +143,15 @@ Test if two wave functions objects describe different densities
 obj1 ~= obj2
 ```
 
-It is equivalent to  `~(obj1` `==` `obj2)` .
+It is equivalent to  `~(obj1 == obj2)` .
 
 # Examples
 
-Most end users will get wave functions objects indirectly, through [Schrodinger\-equation](./SE.html) and [TDSE](./TDSE.html) simulations \-\- see their respective documentations for examples.
+Most end users will get wave functions objects indirectly, through [Schrödinger\-equation](./SE) and [TDSE](./TDSE) simulations \-\- see their respective documentations for examples.
 
 # Test suite
 
-Run the test suite for the class in normal or [summary mode](./Test_suite.html) respectively with
+Run the test suite for the class in normal or [summary mode](./Test_suite) respectively with
 
 ```matlab
 QMol_test.test('SE_wfcn');
@@ -163,13 +159,13 @@ QMol_test.test('-summary','SE_wfcn');
 ```
 # For developers
 
-`QMol_SE_wfcn` implements a streamlined version of the `clear` all method, since it might be called frequently in [Schrödinger\-equation](./SE.html) and [TDSE](./TDSE.html) computations. If adding properties to the class, the streamlined `clear` all must be updated accirdingly.
+`QMol_SE_wfcn` implements a streamlined version of the `clear` all method, since it might be called frequently in [Schrödinger\-equation](./SE) and [TDSE](./TDSE) computations. If adding properties to the class, the streamlined `clear` all must be updated accordingly.
 
 
 After initialization, the domain discretization is stored in the transient property `disc`. The current version of `QMol_SE_wfcn` does not use this property; it is implemented for support in future development of the QMol\-grid package. Future versions might remove the transient nature of `disc`.
 
 
-`QMol_SE_wfcn` overloads [`QMol_suite`](./QMol_suite.html).
+`QMol_SE_wfcn` overloads [`QMol_suite`](./QMol_suite).
 
 # Notes
 -  `QMol_SE_wfcn` was introduced in version 01.20. 
