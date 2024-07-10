@@ -1,7 +1,3 @@
-_**Warning: This page has not been fully converted yet. Links won't work and (some) equations won't show properly.**_
-
-
-
 # `QMol_DFT_Vx_LDA_exp`
 
 Local\-density approximation (LDA) Slater\-exchange potential and functional for exponential electron\-electron interaction potentials.
@@ -13,7 +9,7 @@ Use `QMol_DFT_Vx_LDA_exp` to describe the LDA Slater exchange potential and func
 
 $$ {\mathcal{V}} _{{\mathrm{ee}}} (r)=V_0 \exp \left(-\frac{|r|}{\sigma }\right), ~~~~~~ (1) $$ 
 
-in [DFT models](./DFT.html). Following standard conventions, the LDA Slater exchange energy functional is
+in [DFT models](./DFT). Following standard conventions, the LDA Slater exchange energy functional is
 
 
 $$
@@ -109,7 +105,7 @@ obj = QMol_DFT_Vx_LDA_exp(name1,value1,name2,value2,___);
 ## Changing class properties
 ### `set`
 
-Update the `name` properties of a LDA Slater echange object to the specified `value`. Several `name-value` pairs can be specified consecutively. Suitable `name` is any of the electron\-interaction potential model and is case insensitive.
+Update the `name` properties of a LDA Slater exchange object to the specified `value`. Several `name-value` pairs can be specified consecutively. Suitable `name` is any of the electron\-interaction potential model and is case insensitive.
 
 ```matlab
 obj.set(name1,value1);
@@ -153,7 +149,7 @@ Initialize a `QMol_DFT_Vx_LDA_exp` object and set the `isInitialized` flag to `t
 obj.initialize(DFT);
 ```
 
--  `DFT` is the [DFT\-model](./DFT.html) handle object, *i.e.*, [`QMol_DFT_spinPol`](./QMol_DFT_spinPol.html) or [`QMol_DFT_spinRes`](./QMol_DFT_spinRes.html), to which the LDA Slater exchange functional is attached 
+-  `DFT` is the [DFT\-model](./DFT) handle object, *i.e.*, [`QMol_DFT_spinPol`](./QMol_DFT_spinPol) or [`QMol_DFT_spinRes`](./QMol_DFT_spinRes), to which the LDA Slater exchange functional is attached 
 -  To avoid any mismatch in internal properties, `initialize` first `reset` the object before performing the initialization 
 
 Initialize a `QMol_DFT_Vx_LDA_exp` object for a specific flavor of self\-interaction correction (SIC) and set the `isInitialized` flag to `true`
@@ -205,9 +201,9 @@ Get the LDA Slater exchange energy for the parent DFT object
 E = obj.getEnergy;
 ```
 
--  This computes the exchange energy associated with the Kohn\-Sham orbitals in the parent [DFT model](./DFT.html). To do so, it first compute the one\-body density associated with the Kohn\-Sham orbitals and their occupation parameters. 
+-  This computes the exchange energy associated with the Kohn\-Sham orbitals in the parent [DFT model](./DFT). To do so, it first compute the one\-body density associated with the Kohn\-Sham orbitals and their occupation parameters. 
 -  The output scalar `E` contains the numerical evaluation of the exchange energy of Eq. (2).  
--  This is equivalent to, but more efficient than, `obj.getEnergy(DFT.getDensity)` with `DFT` being the same [DFT\-model](./DFT.html) handle object used to `initialize` the external\-potential object. 
+-  This is equivalent to, but more efficient than, `obj.getEnergy(DFT.getDensity)` with `DFT` being the same [DFT\-model](./DFT) handle object used to `initialize` the external\-potential object. 
 
 Get the LDA Slater exchange energy for a specific one\-body density
 
@@ -215,8 +211,8 @@ Get the LDA Slater exchange energy for a specific one\-body density
 E = obj.getEnergy(rho);
 ```
 
--  Same as above but with using the input [one\-body\-density object](./QMol_DFT_density.html) `rho` in the numerical computation of the energy. 
--  `rho` should be a `QMol_DFT_density` object defined over the same [domain discretization](./QMol_disc.html) as the parent [DFT model](./DFT.html). 
+-  Same as above but with using the input [one\-body\-density object](./QMol_DFT_density) `rho` in the numerical computation of the energy. 
+-  `rho` should be a `QMol_DFT_density` object defined over the same [domain discretization](./QMol_disc) as the parent [DFT model](./DFT). 
 
 ### `getPotential`
 
@@ -227,7 +223,7 @@ V = obj.getPotential;
 V = obj.getPotential([]);
 ```
 
--  This computes the exchange potential associated with the Kohn\-Sham orbitals in the parent [DFT model](./DFT.html). To do so, it first compute the one\-body density $\rho$ associated with the Kohn\-Sham orbitals and their occupation parameters. 
+-  This computes the exchange potential associated with the Kohn\-Sham orbitals in the parent [DFT model](./DFT). To do so, it first compute the one\-body density $\rho$ associated with the Kohn\-Sham orbitals and their occupation parameters. 
 -  The output Kohn\-Sham potential object contains the numerical evaluation of the exchange potential of Eq. (4).  
 -  This creates a new Kohn\-Sham potential object `V` in which the exchange potential is stored. 
 -  For spin\-restricted models, access the discretization of the exchange potential with `V.potential`. 
@@ -240,8 +236,8 @@ Get the LDA Slater exchange potential for a specific one\-body density
 V = obj.getPotential(rho);
 ```
 
--  Same as above but with using the input [one\-body\-density object](./QMol_DFT_density.html) `rho` in the numerical computation of the potential. 
--  `rho` should be a `QMol_DFT_density` object defined over the same [domain discretization](./QMol_disc.html) as the parent [DFT model](./DFT.html). 
+-  Same as above but with using the input [one\-body\-density object](./QMol_DFT_density) `rho` in the numerical computation of the potential. 
+-  `rho` should be a `QMol_DFT_density` object defined over the same [domain discretization](./QMol_disc) as the parent [DFT model](./DFT). 
 
 Overwrite the LDA Slater exchange potential in an existing Kohn\-Sham potential object with any of
 
@@ -253,7 +249,7 @@ obj.getPotential(rho,V,false);
 ```
 
 -  This is similar to above without creating a new Kohn\-Sham potential object. 
--  Any content in the input object `V` is ereased before assigning the exchange potential to it. 
+-  Any content in the input object `V` is erased before assigning the exchange potential to it. 
 
 Add the LDA Slater exchange potential to an existing Kohn\-Sham potential object
 
@@ -262,7 +258,7 @@ obj.getPotential([],V,true);    % use parent DFT density
 obj.getPotential(rho,V,true);   % supply the density
 ```
 
--  This is formally equivalent to the in\-place addition $\mathcal{V}\gets \mathcal{V}+{\mathcal{V}}_{{\mathrm{X}}}^{{\mathrm{L}\mathrm{D}\mathrm{A}}}$ . 
+-  This is formally equivalent to the in\-place addition $`\mathcal{V}\gets \mathcal{V}+{\mathcal{V}}_{{\mathrm{X}}}^{{\mathrm{L}\mathrm{D}\mathrm{A}}}`$ . 
 
 ### `getPotentialDerivative`
 
@@ -273,9 +269,9 @@ DV = obj.getPotentialDerivative(1);
 DV = obj.getPotentialDerivative(1,[]);
 ```
 
--  This computes the exchange potential gradient associated with the Kohn\-Sham orbitals in the parent [DFT model](./DFT.html). To do so, it first compute the one\-body density $\rho$ associated with the Kohn\-Sham orbitals and their occupation parameters. 
+-  This computes the exchange potential gradient associated with the Kohn\-Sham orbitals in the parent [DFT model](./DFT). To do so, it first compute the one\-body density $\rho$ associated with the Kohn\-Sham orbitals and their occupation parameters. 
 -  The output Kohn\-Sham potential gradient object contains the numerical evaluation of the exchange potential gradient. 
--  In practice, `getPotentialDerivative` computes the exchange potential \-\- like in `getPotential` \-\- from which it determines the gradient via fast\-Fourier transforms. This is made possible by the local nature of the LDA Slater exchange potential which sould therefore have periodic or vanishing boundary conditions over the domain, like the one\-body density and Kohn\-Sham orbitals do. 
+-  In practice, `getPotentialDerivative` computes the exchange potential \-\- like in `getPotential` \-\- from which it determines the gradient via fast\-Fourier transforms. This is made possible by the local nature of the LDA Slater exchange potential which should therefore have periodic or vanishing boundary conditions over the domain, like the one\-body density and Kohn\-Sham orbitals do. 
 -  This creates a new Kohn\-Sham potential gradient object `DV` in which the exchange potential gradient is stored. 
 -  For spin\-restricted models, access the discretization of the exchange potential gradient with `DV.potentialGradient`. 
 -  For spin\-restricted models, access the discretization of the up\- and down\-spin exchange potential gradients with `DV.potentialGradientUp` and `DV.potentialGradientDown`, respectively. 
@@ -288,10 +284,10 @@ Get the LDA Slater exchange potential gradient for a specific one\-body density
 DV = obj.getPotentialDerivative(1,rho);
 ```
 
--  Same as above but with using the input [one\-body\-density object](./QMol_DFT_density.html) `rho` in the numerical computation of the potential gradient. 
--  `rho` should be a `QMol_DFT_density` object defined over the same [domain discretization](./QMol_disc.html) as the parent [DFT model](./DFT.html). 
+-  Same as above but with using the input [one\-body\-density object](./QMol_DFT_density) `rho` in the numerical computation of the potential gradient. 
+-  `rho` should be a `QMol_DFT_density` object defined over the same [domain discretization](./QMol_disc) as the parent [DFT model](./DFT). 
 
-Overwrite the LDA Slater exchage potential gradient in an existing Kohn\-Sham potential gradient object with any of
+Overwrite the LDA Slater exchange potential gradient in an existing Kohn\-Sham potential gradient object with any of
 
 ```matlab
 obj.getPotentialDerivative(1,[],DV);        % use parent DFT density
@@ -301,7 +297,7 @@ obj.getPotentialDerivative(1,rho,DV,false);
 ```
 
 -  This is similar to above without creating a new Kohn\-Sham potential gradient object. 
--  Any content in the input object `DV` is ereased before assigning the exchange potential gradient to it. 
+-  Any content in the input object `DV` is erased before assigning the exchange potential gradient to it. 
 
 Add the LDA Slater exchange potential gradient to an existing Kohn\-Sham potential gradient object with either
 
@@ -310,7 +306,7 @@ obj.getPotentialDerivative(1,[],DV,true);   % use parent DFT density
 obj.getPotentialDerivative(1,rho,DV,true);  % supply the density
 ```
 
--  This is formally equivalent to the in\-place addition $\nabla \mathcal{V}\gets \nabla \mathcal{V}+\nabla {\mathcal{V}}_{{\mathrm{X}}}^{{\mathrm{L}\mathrm{D}\mathrm{A}}}$ . 
+-  This is formally equivalent to the in\-place addition $`\nabla \mathcal{V}\gets \nabla \mathcal{V}+\nabla {\mathcal{V}}_{{\mathrm{X}}}^{{\mathrm{L}\mathrm{D}\mathrm{A}}}`$ . 
 # Examples
 
 Create a discretization domain
@@ -325,7 +321,7 @@ Create a LDA Slater exchange functional object with default parameters
 V_X = QMol_DFT_Vx_LDA_exp;
 ```
 
-Create a minimal [`DFT`\-model](./DFT.html) object required to `initialize` the exchange functional class and display the run\-time documentation
+Create a minimal [`DFT`\-model](./DFT) object required to `initialize` the exchange functional class and display the run\-time documentation
 
 ```matlab
 DFT = QMol_DFT_spinRes('discretization',disc);
@@ -338,7 +334,7 @@ yielding
 
 ```
   * Slater-exchange functional           local-density approximation (LDA)
-    for exponential-potential electron-electron interation [Baker 2015],
+    for exponential-potential electron-electron interaction [Baker 2015],
     parameterized as:
       Vee(x) = 0.707 * exp( - |x| / 5).
     V-01.21.000 (06/17/2024)                                     F. Mauger
@@ -385,7 +381,7 @@ legend show
 
 # Test suite
 
-Run the test suite for the class in normal or [summary mode](./Test_suite.html) respectively with
+Run the test suite for the class in normal or [summary mode](./Test_suite) respectively with
 
 ```matlab
 QMol_test.test('DFT_Vx_LDA_exp');
@@ -395,15 +391,15 @@ QMol_test.test('-summary','DFT_Vx_LDA_exp');
 # For developers
 ## Other hidden class properties
 
-`QMol_DFT_Vx_LDA_exp` defines a handful of additional transient/constant and hidden properties to facilitate and speed up computations. These properties cannot be edited with the `set` method, nor by any function outisde of the object (`SetAccess=private` attribute).
+`QMol_DFT_Vx_LDA_exp` defines a handful of additional transient/constant and hidden properties to facilitate and speed up computations. These properties cannot be edited with the `set` method, nor by any function outside of the object (`SetAccess=private` attribute).
 
 ### `DFT`
 
-DFT\-model object  `[ [] (default) |` [`QMol_DFT_spinPol`](./QMol_DFT_spinPol.html) `handle object |` [`QMol_DFT_spinRes`](./QMol_DFT_spinRes.html) `handle object ]` 
+DFT\-model object  `[ [] (default) |` [`QMol_DFT_spinPol`](./QMol_DFT_spinPol) `handle object |` [`QMol_DFT_spinRes`](./QMol_DFT_spinRes) `handle object ]` 
 
--  This is a copy of the [DFT\-model](./DFT.html) handle object passed to `initialize`.  
--  Un\-initialized `QMol_DFT_Vx_LDA_exp` objects, *i.e.*, `isInitialized` `== false` , have hempty `DFT.` 
--  For practical reasons, `DFT` is editable by [`QMol_DFT`](./QMol_DFT.html) classes. 
+-  This is a copy of the [DFT\-model](./DFT) handle object passed to `initialize`.  
+-  Un\-initialized `QMol_DFT_Vx_LDA_exp` objects, *i.e.*, `isInitialized == false` , have empty `DFT`.
+-  For practical reasons, `DFT` is editable by [`QMol_DFT`](./QMol_DFT) classes. 
 ### `SIC`
 
 Flavor of self\-interaction correction (SIC) `[ [] (default) | 0 | 1 ]`
@@ -429,8 +425,8 @@ Density threshold `[ nonnegative scalar (default 1e-10) ]`
 
 The results displayed in this documentation page were generated using version 01.21 of the QMol\-grid package.
 
--  `QMol_DFT_Vx_LDA_exp` was intorduced in version 01.00 
--  Version 01.10 changed the definition of ${\mathcal{V}}_{{\mathrm{e}\mathrm{e}}}$ from $V_0 \exp (-\sigma \times r)$ to $V_0 \exp \left(-\frac{r}{\sigma }\right)$ , so that $\sigma$ properly defines a width 
+-  `QMol_DFT_Vx_LDA_exp` was introduced in version 01.00 
+-  Version 01.10 changed the definition of $`{\mathcal{V}}_{{\mathrm{e}\mathrm{e}}}`$ from $`V_0 \exp (-\sigma \times r)`$ to $`V_0 \exp \left(-\frac{r}{\sigma }\right)`$ , so that $`\sigma`$ properly defines a width 
 -  `getMemoryProfile` was introduced in version 01.10 
 
 
