@@ -500,7 +500,7 @@ Linearly mix pairs of spin\-polarized [one\-body densities](./QMol_DFT_density)
 rho = obj.DFT_mix(rho,[a11 a12],rho1,[a21 a22],rho2,___);
 ```
 
--  Performs the linear mixings of densities $\rho^{\uparrow } =a_{11}  \rho_1^{\uparrow } +a_{21} \rho_2^{\uparrow } +\cdots$ and $\rho^{\downarrow } =a_{21} \rho_1^{\downarrow } +a_{22}  \rho_2^{\downarrow } +\cdots$ 
+-  Performs the linear mixings of densities $`\rho^{\uparrow } =a_{11}  \rho_1^{\uparrow } +a_{21} \rho_2^{\uparrow } +\cdots`$ and $`\rho^{\downarrow } =a_{21} \rho_1^{\downarrow } +a_{22}  \rho_2^{\downarrow } +\cdots`$ 
 -  Each of the `rho` is a spin\-polarized [one\-body density](./QMol_DFT_density) object and each of the `a` is a scalar 
 -  Note that this is an in\-place function and the content of the first input [one\-body density](./QMol_DFT_density) object is changed by `DFT_mix` 
 -  `obj.DFT_mix(rho,[a11 a12],rho1,[a21 a22],rho2,___)`, with the [one\-body density](./QMol_DFT_density) object repeated in the first mixing pair, formally performs in place mixing 
@@ -511,12 +511,12 @@ Linearly mix pairs of [Kohn\-Sham potentials](./QMol_DFT_Vks)
 Vks = obj.DFT_mix(Vks,alpha1,Vks1,alpha2,Vks2,___);
 ```
 
--  Performs the linear mixing of potentials ${\mathcal{V}}_{{\mathrm{K}\mathrm{S}}} =\alpha_1 {\mathcal{V}}_{{\mathrm{K}\mathrm{S},1}} +\alpha_2 {\mathcal{V}}_{{\mathrm{K}\mathrm{S},2}} +\cdots$ 
+-  Performs the linear mixing of potentials $`{\mathcal{V}}_{{\mathrm{K}\mathrm{S}}} =\alpha_1 {\mathcal{V}}_{{\mathrm{K}\mathrm{S},1}} +\alpha_2 {\mathcal{V}}_{{\mathrm{K}\mathrm{S},2}} +\cdots`$ 
 -  Each of the `Vks` is a [Kohn\-Sham potential](./QMol_DFT_Vks) object 
 -  For spin\-restricted DFT models, each of the `alpha` is a scalar 
 -  For spin\-polarized DFT models, each of the alpha is a two vector indicating the mixing coefficients for the up\- and down\-spin channels 
 -  In\-place mixing can be performed by repeating the output [Kohn\-Sham potential](./QMol_DFT_Vks) object in the first mixing pair `obj.DFT_mix(Vks1,alpha1,Vks1,alpha2,Vks2,___)` 
--  Note that only the explicit part of the potential is mixed: any implicit components of input ${\mathcal{V}}_{{\mathrm{K}\mathrm{S}}}$ are left unchanged in the output while all implicit components of ${\mathcal{V}}_{{\mathrm{K}\mathrm{S},1}} ,~{\mathcal{V}}_{{\mathrm{K}\mathrm{S},2}} ,~\cdots$ are ignored. 
+-  Note that only the explicit part of the potential is mixed: any implicit components of input $`{\mathcal{V}}_{{\mathrm{K}\mathrm{S}}}`$ are left unchanged in the output while all implicit components of $`{\mathcal{V}}_{{\mathrm{K}\mathrm{S},1}} , {\mathcal{V}}_{{\mathrm{K}\mathrm{S},2}} , \cdots`$ are ignored. 
 -  Note that this is an in\-place function and the content of the first input [Kohn\-Sham potential](./QMol_DFT_Vks) object is changed by `DFT_mix` 
 
 `DFT_mix` does not perform any density/potential allocation or initialization; all input objects must be created and initialized beforehand. `DFT_mix` is typically used by self\-consistent\-field solvers in [ground\-state DFT](./DFT) computations
