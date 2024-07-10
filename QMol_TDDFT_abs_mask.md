@@ -24,7 +24,7 @@ Shape of the mask function `[ 'cos^1/8' (default) | 'cos^2' | function handle ]`
 
 -  `'cos^1/8'` uses a $\cos^{1/8}$ \-shaped mask function 
 -  `'cos^2'` uses a $\cos^2$ \-shaped mask function 
--  A function handle enables user\-defined mask function, with the signature `@(x) fun(x)`. where `fun(0)=1` and `fun(1)=0` return the values for the mask function at the beginning and end of the absorbing domain, respectively (the absorbing domain at the two ends of the discretization domain are linearly mapped to the segment `[0 1]` when calling the mask function). 
+-  A function handle enables user\-defined mask function, with the signature `@(x) fun(x)`, where `fun(0)=1` and `fun(1)=0`, returns the values for the mask function at the beginning and end of the absorbing domain, respectively (the absorbing domain at the two ends of the discretization domain are linearly mapped to the segment `[0 1]` when calling the mask function). 
 ## Other properties
 
 These properties cannot be edited with the `set` method.
