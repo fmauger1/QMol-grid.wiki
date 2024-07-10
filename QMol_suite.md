@@ -1,8 +1,3 @@
-_**Warning: This page has not been fully converted yet. Links won't work and (some) equations won't show properly.**_
-
-
-
-
 # `QMol_suite`
 
 Parent class for all QMol\-grid objects.
@@ -142,15 +137,15 @@ end
 ```
 # Test suite
 
-For consistency with the rest of the QMol\-grid package, `QMol_suite` defines an associated test suite. Run the test suite for the class in normal or [summary mode](./Test_suite.html) respectively with
+For consistency with the rest of the QMol\-grid package, `QMol_suite` defines an associated test suite. Run the test suite for the class in normal or [summary mode](./Test_suite) respectively with
 
 ```matlab
 QMol_test.test('suite');
 QMol_test.test('-summary','suite');
 ```
 
-See [`QMol_test`](./QMol_test.html) for details regarding how to create a test suite for new classes.
+See [`QMol_test`](./QMol_test) for details regarding how to create a test suite for new classes.
 
 # Notes
--  `QMol_suite` was intorduced in version 01.00. 
--  Version 01.10 moved the run\-time documentation components to [`QMol_doc`](./QMol_doc.html). 
+-  `QMol_suite` was introduced in version 01.00. 
+-  Version 01.10 moved the run\-time documentation components to [`QMol_doc`](./QMol_doc). 
