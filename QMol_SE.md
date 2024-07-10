@@ -438,7 +438,7 @@ SE.getMemoryProfile(true);
     > potential gradient                                            2.8 KB
 ```
 
-Note the additional lines for the basis set and associated gradient and Laplacian matrices compared to above. Finally, we compute the ground state using the [`QMol_SE_eig_basis`](./QMol_SE_eig_basis), which is specifically designed for basis\-set Schrödinger\-equation models)
+Note the additional lines for the basis set and associated gradient and Laplacian matrices compared to above. Finally, we compute the ground state using the [`QMol_SE_eig_basis`](./QMol_SE_eig_basis), which is specifically designed for basis\-set Schrödinger\-equation models
 
 ```matlab
 GSS = QMol_SE_eig_basis;
