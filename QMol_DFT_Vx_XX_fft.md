@@ -1,7 +1,3 @@
-_**Warning: This page has not been fully converted yet. Links won't work and (some) equations won't show properly.**_
-
-
-
 # `QMol_DFT_Vx_XX_fft`
 
 Exact exchange (XX) potential and functional.
@@ -365,7 +361,7 @@ V_X = QMol_DFT_Vx_XX_fft(...
         'falloffShape',     'cos^2');
 ```
 
-Create a minimal [`DFT`\-model](./DFT) object required to `initialize` the exchange functional class and display the run\-time documentation.
+Create a minimal [DFT-model](./DFT) object required to `initialize` the exchange functional class and display the run\-time documentation.
 
 ```matlab
 DFT = QMol_DFT_spinRes('discretization',disc,'occupation',[1 1 1]);
