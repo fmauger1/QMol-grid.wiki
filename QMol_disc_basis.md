@@ -682,7 +682,7 @@ Get the size of a Kohn\-Sham orbital
 s = obj.DFT_sizeOrbital;
 ```
 
--  This is defined as `s = [size(obj.``v``,2) 1]` 
+-  This is defined as `s = [size(obj.v,2) 1]` 
 -  This is typically used for data preallocation 
 
 ## Operators and functionals
