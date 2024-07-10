@@ -1,14 +1,10 @@
-_**Warning: This page has not been fully converted yet. Links won't work and (some) equations won't show properly.**_
-
-
-
 # `QMol_SE`
 
 Schrödinger\-equation Hamiltonian and functional.
 
 # Description
 
-Use `QMol_SE` to describe Schrödinger equation (SE) models in simulations. Note that `QMol_SE` only describes the Schrödinger\-equation Hamiltonian and, *e.g.*, does not perform [ground state](./SE.html) or [time\-propagation](./TDSE.html) computations. `QMol_SE` is a handle class.
+Use `QMol_SE` to describe Schrödinger equation (SE) models in simulations. Note that `QMol_SE` only describes the Schrödinger\-equation Hamiltonian and, *e.g.*, does not perform [ground state](./SE) or [time\-propagation](./TDSE) computations. `QMol_SE` is a handle class.
 
 # Class properties
 ## Schrödinger equation model
@@ -17,14 +13,14 @@ The `QMol_SE` class defines the following public get\-access properties; each ca
 
 ### `discretization (disc)`
 
-[Domain discretization](./Discretization.html) object `[ handle object (default []) ]`
+[Domain discretization](./Discretization) object `[ handle object (default []) ]`
 
 ### `xspan (x)`
 
 Cartesian grid for the domain discretization `[ vector (default []) ]`
 
 -  Before the `QMol_SE` object is `initialize`d, as a substitute for the `discretization` object, `xspan` is used to directly provide the Cartesian grid (all\-increasing, equally\-spaced vector) for the domain discretization. Upon initializetion, `xspan` is converted into the proper `discretization` object. 
--  After the `QMol_SE` object is `initialize`d, fetches `discretization``.xspan`. 
+-  After the `QMol_SE` object is `initialize`d, fetches `discretization.xspan`. 
 -  Irrespective of the initialization status, `xspan` consistently provides the Cartesian\-grid discretization vector for the `SE` model. 
 
 ### `waveFunction (wfcn)`
@@ -144,7 +140,7 @@ mem = obj.getMemoryProfile(false);
 ```
 
 -  The object does not need to be `initialize`d for the memory footprint evaluation. 
--  `getMemoryProfile` makes efforts to return the object in the same configuration as before the profiling but small side effects cannot be entirely excluded: all the Schrödinger\-equation\-model properties are left unchanged while run\-time properties (for developers) may be altered. Notably, if the object was not initialized (`isInitialized` `= false` ), `getMemoryProfile` `reset`s the object. 
+-  `getMemoryProfile` makes efforts to return the object in the same configuration as before the profiling but small side effects cannot be entirely excluded: all the Schrödinger\-equation\-model properties are left unchanged while run\-time properties (for developers) may be altered. Notably, if the object was not initialized (`isInitialized = false` ), `getMemoryProfile` `reset`s the object. 
 -  The estimate includes (1) the domain discretization, (2) wave functions, and (3) potential. Note that, while the memory estimate tries to be conservative actual (lower or higher) memory requirements may happen in simulations. 
 -  The output `mem` is the estimated size in bytes. 
 
@@ -156,7 +152,7 @@ mem = obj.getMemoryProfile(true);
 
 ### `showDocumentation`
 
-Display the run\-time documentation for the specific configuration of a `QMol_SE` object, wich must have been `initialize`d beforehand
+Display the run\-time documentation for the specific configuration of a `QMol_SE` object, which must have been `initialize`d beforehand
 
 ```matlab
 obj.showDocumentation;
@@ -192,7 +188,7 @@ Compute the wave function energies and error
 [E,DE] = obj.getEnergy('wave function');
 ```
 
--  For each wave function $\left|\psi \right\rangle$ , the wave function energy is defined as the real $E=\langle \psi |\hat{\mathcal{H}} |\psi \rangle$ and the error is defined as the positive real $\left\|\hat{\mathcal{H}} -E|\psi \rangle \right\|$ . $\hat{\mathcal{H}}$ is the total Schrödinger\-equation Hamiltonian operator. 
+-  For each wave function $`\left|\psi \right\rangle`$ , the wave function energy is defined as the real $`E=\langle \psi |\hat{\mathcal{H}} |\psi \rangle`$ and the error is defined as the positive real $`\left\|(\hat{\mathcal{H}} -E)|\psi \rangle \right\|`$ . $`\hat{\mathcal{H}}`$ is the total Schrödinger\-equation Hamiltonian operator. 
 -  This uses the Schrödinger\-equation potential. 
 
 Specify the potential for computing the wave function energies and error with
@@ -364,7 +360,7 @@ ylabel('wave functions')
 legend show
 ```
 
-<img src="https://github.com/fmauger1/QMol-grid/assets/116118430/eb126604-0909-420e-a1ac-d3608547e3f5.png" alt="Schrodinger-equation ground state" width="50%">
+<img src="https://github.com/fmauger1/QMol-grid/assets/116118430/eb126604-0909-420e-a1ac-d3608547e3f5.png" alt="Schrödinger-equation ground state" width="50%">
 
 ## Basis\-set discretization example
 
@@ -421,7 +417,7 @@ which gives (we only show the section that is different from above)
 (...)
 ```
 
-We can also look at the memory footpring for the basis\-set Schrödinger\-equation model
+We can also look at the memory footprint for the basis\-set Schrödinger\-equation model
 
 ```matlab
 SE.getMemoryProfile(true);
@@ -442,7 +438,7 @@ SE.getMemoryProfile(true);
     > potential gradient                                            2.8 KB
 ```
 
-Note the additional lines for the basis set and associated gradient and Laplacian matrices compared to above. Finally, we compute the ground state using the [`QMol_SE_eig_basis`](./QMol_SE_eig_basis.html), which is specifically designed for basis\-set Schrödinger\-equation models)
+Note the additional lines for the basis set and associated gradient and Laplacian matrices compared to above. Finally, we compute the ground state using the [`QMol_SE_eig_basis`](./QMol_SE_eig_basis), which is specifically designed for basis\-set Schrödinger\-equation models)
 
 ```matlab
 GSS = QMol_SE_eig_basis;
@@ -504,7 +500,7 @@ legend show
 
 # Test suite
 
-For consistency with the rest of the QMol\-grid package, `QMol_SE` defines an associated test suite. Run the test suite for the class in normal or [summary mode](./Test_suite.html) respectively with
+For consistency with the rest of the QMol\-grid package, `QMol_SE` defines an associated test suite. Run the test suite for the class in normal or [summary mode](./Test_suite) respectively with
 
 ```matlab
 QMol_test.test('SE');
@@ -523,9 +519,9 @@ Returns a minimally initialized discretization object
 disc = getDiscCopy(obj);
 ```
 
--  If the domain discretization is implicitly defined via `x`, it is converted into a [`QMol_disc`](./QMol_disc.html) object, otherwise returns a copy of the [Domain discretization](./Discretization.html). In either cases, the output `disc` is not initialized to limit memory use. 
+-  If the domain discretization is implicitly defined via `x`, it is converted into a [`QMol_disc`](./QMol_disc) object, otherwise returns a copy of the [Domain discretization](./Discretization). In either cases, the output `disc` is not initialized to limit memory use. 
 # Notes
 
 The results displayed in this documentation page were generated using version 01.21 of the QMol\-grid package.
 
--  `QMol_SE` was intorduced in version 01.20 
+-  `QMol_SE` was introduced in version 01.20 
