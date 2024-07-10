@@ -39,7 +39,7 @@ Cartesian\-grid domain discretization.
  
 &emsp;[Operators and functionals](#operators-and-functionals)
  
-[Schrodinger\-equation class methods](#schrodinger\-equation-class-methods)
+[Schrödinger\-equation class methods](#schrodinger\-equation-class-methods)
  
 &emsp;[Component names (static)](#component-names-(static))
  
@@ -79,7 +79,7 @@ Properties associated with the domain definition can be accessed using the regul
 Discretization grid of the simulation domain `[ vector (default []) ]`
 
 -  `xspan` is assumed to be a Cartesian grid (all increasing, equally\-spaced, vertices) 
--  `QMol_disc` does not check whether `xspan` is indeed a Cartesian grid. Using a non\-Cartesian grid will almost certainly produce wrong resutls. 
+-  `QMol_disc` does not check whether `xspan` is indeed a Cartesian grid. Using a non\-Cartesian grid will almost certainly produce wrong results. 
 
 ## Differential operators
 
@@ -91,11 +91,11 @@ Discretization of the gradient operator $\nabla$ in Fourier space `[ vector (def
 
 -  At initialization, `D` is defined as `1i*fourierTool.fftGrid(obj.x).'`
 -  `D` is a column vector with the same number of element as `xspan`. 
--  Compute the gradient of a function F, defined over `xspan` and with with vanishing or periodic boundary consitions, with `ifft(obj.D.fft(f))`. 
+-  Compute the gradient of a function `f`, defined over `xspan` and with with vanishing or periodic boundary conditions, with `ifft(obj.D.fft(f))`. 
 
 ### `T`
 
-Discretization of the Laplacan operator $-\frac{\Delta }{2}$ in Fourier space `[ vector (default []) ]`
+Discretization of the Laplacian operator $-\frac{\Delta }{2}$ in Fourier space `[ vector (default []) ]`
 
 -  At initialization, `T` is defined as `-0.5*D.^2` 
 -  `T` is a column vector with the same number of element as `xspan`. 
@@ -103,16 +103,16 @@ Discretization of the Laplacan operator $-\frac{\Delta }{2}$ in Fourier space `[
 
 ### `Tv`
 
-Discretization of the velocity\-gauge Laplacan operator in Fourier space `[ vector (default []) ]`
+Discretization of the velocity\-gauge Laplacian operator in Fourier space `[ vector (default []) ]`
 
--  `Tv` is independently initialized using the `setTv` method. For a potential vector `A`, Tv is defined as `0.5(-1i*D+A).^2`. 
+-  `Tv` is independently initialized using the `setTv` method. For a potential vector `A`, Tv is defined as `0.5*(-1i*D+A).^2`. 
 -  `Tv` is a column vector with the same number of element as `xspan`. 
 -  Compute the velocity\-gauge Laplacian of a function `f`, defined over `xspan` and with with vanishing or periodic boundary conditions, with `ifft(obj.Tv.fft(f))`. 
 -  Empty `Tv` indicates that the velocity\-gauge laplacian has not been initialized using the `setTv` method. 
 
 ## Initialization status
 
-Internally, `QMol_disc` objects keep track as to whether they have been initialized after creation. Access the initialization status using the regular dot operator. The initialization status cannot be edited with the `set` method. All `QMol_disc` object, irrespective of prior nitialization are guarantied to define a meaningful initialization status.
+Internally, `QMol_disc` objects keep track as to whether they have been initialized after creation. Access the initialization status using the regular dot operator. The initialization status cannot be edited with the `set` method. All `QMol_disc` object, irrespective of prior initialization are guaranteed to define a meaningful initialization status.
 
 ### `isInitialized (isInit)`
 
@@ -162,7 +162,7 @@ Create a `QMol_disc` object with all properties set to their default values
 obj = QMol_disc;
 ```
 
-Create a `QMol_disc` obejct with `name` property set to the specified `value`. Several `name-value` paris can be consecutively. Suitable name is any of the domain definition properties and is case insensitive.
+Create a `QMol_disc` object with `name` property set to the specified `value`. Several `name-value` paris can be consecutively. Suitable name is any of the domain definition properties and is case insensitive.
 
 ```matlab
 obj = QMol_disc(name,value);
@@ -242,7 +242,7 @@ obj.initialize(QM);
 
 ### `setTv`
 
-After the `QMol_disc` object has been initialized, set the velocity\-gause Laplacian operator `Tv` with
+After the `QMol_disc` object has been initialized, set the velocity\-gauge Laplacian operator `Tv` with
 
 ```matlab
 obj.setTv(A);
@@ -250,7 +250,7 @@ obj.setTv(A);
 
 -  The input scalar `A` specifies the value of the vector potential for the velocity\-gauge laplacian. 
 
-Clear the velocity\-gause Laplacian operator `Tv` with either of
+Clear the velocity\-gauge Laplacian operator `Tv` with either of
 
 ```matlab
 obj.setTv;
@@ -292,7 +292,7 @@ obj1 == obj2
 -  This is defined as `all(abs(obj1.xspan(:)-obj2.xspan(:)) <= eqTol,'all')` 
 -  `eqTol = 1e-10` is a tolerance parameter to account for possible roundoff mismatch between two domain\-discretization objects. 
 -  Any mismatch in the size of the two domain grids returns a `false` result. 
--  The equaity test ignores any QMol\-grid theory object specified in `QM`. 
+-  The equality test ignores any QMol\-grid theory object specified in `QM`. 
 
 ### `ne (~=)`
 
@@ -404,8 +404,8 @@ obj.DFT_allocateOrbital(N,KSO);
 ```
 
 -  If the input [`QMol_DFT_orbital`](./QMol_DFT_orbital) object KSO has a different spin polarization than QM, or the size of the member orbital properties does not match the domain discretization, all content in KSO is wiped out and a new, zero\-valued, orbital object is allocated. 
--  Otherwise, the content of the orbital properties is resized to match the requested number of orbitals: The final oritals are removed for smaller `N` or zero\-value orbitals are added at the end for larger `N`. 
--  Obrital resizing is typically used to restart (TD)DFT computations from a previous result instead of scratch. 
+-  Otherwise, the content of the orbital properties is resized to match the requested number of orbitals: The final orbitals are removed for smaller `N` or zero\-value orbitals are added at the end for larger `N`. 
+-  Orbital resizing is typically used to restart (TD)DFT computations from a previous result instead of scratch. 
 -  To force the reallocation of zero\-valued orbitals irrespective of matching spin polarization of domain size, first clear the orbital object with `KSO.clear` before `obj.DFT_allocateOrbital(N,KSO)`. 
 -  The allocation also initializes the [`QMol_DFT_orbital`](./QMol_DFT_orbital) object, *i.e.*, the `isInitialized` flag of the input `KSO` is set to `true`. 
 
@@ -418,7 +418,7 @@ obj.DFT_allocateOrbital(N,KSO,randStr);             % Reallocate existing ones
 obj.DFT_allocateOrbital(N,KSO,randStr,false);
 ```
 
--  `randStr` is a random number stream from which the randome values are taken. 
+-  `randStr` is a random number stream from which the random values are taken. 
 -  The (random) orbitals are complex valued and normalized (but not orthogonal). 
 
 Allocate with random real values with
@@ -466,7 +466,7 @@ Reallocate an existing [Kohn\-Sham potential gradient](./QMol_DFT_Vks_grad) obje
 obj.DFT_allocatePotentialGradient(DV);
 ```
 
--  This will first arease all data in the input [`QMol_DFT_Vks_grad`](./QMol_DFT_Vks_grad) object `DV` and then perform the (re)allocation. 
+-  This will first erase all data in the input [`QMol_DFT_Vks_grad`](./QMol_DFT_Vks_grad) object `DV` and then perform the (re)allocation. 
 
 ## Miscellaneous
 ### `DFT_dist`
@@ -568,7 +568,7 @@ b = obj.DFT_SCF_AndersonMixCoeff(rho1i,rho2i,rho1o,rho2o);
 ```
 
 -  For spin restricted DFT models, the output scalar `b` contains the numerical evaluation of the mixing coefficient for the[ Anderson mixing scheme](./QMol_DFT_SCF_Anderson) 
--  For spin polarized DFT models, the ouput two vector contains the numerical evaluation of the mixing coefficient for the[ Anderson mixing scheme](./QMol_DFT_SCF_Anderson) 
+-  For spin polarized DFT models, the output two vector contains the numerical evaluation of the mixing coefficient for the[ Anderson mixing scheme](./QMol_DFT_SCF_Anderson) 
 -  All [one\-body density objects](./QMol_DFT_density) must be allocated and initialized beforehand, and have matching spin polarized or restricted nature. 
 
 Compute the mixing coefficient for [self\-consistent\-field computations with an Anderson mixing scheme](./QMol_DFT_SCF_Anderson) from [Kohn\-Sham potentials](./QMol_DFT_Vks)
@@ -578,7 +578,7 @@ b = obj.DFT_SCF_AndersonMixCoeff(Vks1i,Vks2i,Vks1o,Vks2o);
 ```
 
 -  For spin restricted DFT models, the output scalar `b` contains the numerical evaluation of the mixing coefficient for the[ Anderson mixing scheme](./QMol_DFT_SCF_Anderson) 
--  For spin polarized DFT models, the ouput two vector contains the numerical evaluation of the mixing coefficient for the[ Anderson mixing scheme](./QMol_DFT_SCF_Anderson) 
+-  For spin polarized DFT models, the output two vector contains the numerical evaluation of the mixing coefficient for the[ Anderson mixing scheme](./QMol_DFT_SCF_Anderson) 
 -  Note that only the explicit part of the potential is used to define the mixing coefficient and any implicit component is ignored. 
 -  All [Kohn\-Sham potentials](./QMol_DFT_Vks) must be allocated and initialized beforehand, and have matching spin polarized or restricted nature. 
 
@@ -605,7 +605,7 @@ E = obj.DFT_energyKinetic(occ,KSO);
 ```
 
 -  For spin\-restricted models, the output positive real E corresponds to the numerical evaluations of the DFT kinetic energy defined as $E=\sum_k n_k \langle \phi_k |\hat{\mathcal{T}} |\phi_k \rangle$ . The population coefficients $n_k$ are specified in the input vector occ and the Kohn\-Sham orbitals $|\phi_k \rangle$ in the [`QMol_DFT_orbital`](./QMol_DFT_orbital) object `KSO`. 
--  For spin\-polarized models, the ouput positive vector \[`Eup Edown]` corresponds to the numerical evaluation of the DFT kinetic energy in the up\- and down\-spin channels, respectively. The population coefficients for each spin chammel are grouped in a cell `occ = {occUp,occDown}`. 
+-  For spin\-polarized models, the ouput positive vector \[`Eup Edown]` corresponds to the numerical evaluation of the DFT kinetic energy in the up\- and down\-spin channels, respectively. The population coefficients for each spin channel are grouped in a cell `occ = {occUp,occDown}`. 
 -  `DFT_energyKinetic` automatically detect whether to use the length\- or velocity\-gauge kinetic operator $\hat{\mathcal{T}}$ to compute the energy. 
 
 ### `DFT_energyOrbital`
@@ -619,7 +619,7 @@ E = obj.DFT_energyOrbital(Vks,KSO);
 -  For an orbital $\left|\phi \right\rangle$ , the orbital energy is defined as the real $E=\langle \phi |{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} |\phi \rangle$ where ${\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}}$ is the total DFT Hamiltonian operator. 
 -  For spin\-restricted models, `E` is a `N-by-1` vector containing the energies of each of the `N` Kohn\-Sham orbitals in the [`QMol_DFT_orbital`](./QMol_DFT_orbital) object `KSO`. 
 -  For spin\-polarized models, `E` is a cell containing a `Nup-by-1` and `Ndown-by-1` vectors respectively with energies of each of the `Nup` and `Ndown` Kohn\-Sham orbitals in the up\- and down\-spin channels of the [`QMol_DFT_orbital`](./QMol_DFT_orbital) object `KSO`. 
--  The input Vks is a [`QMol_DFT_Vks`](./QMol_DFT_Vks) object describing the Kohn\-Sham potential to be used in the Hamiltonian operator 
+-  The input `Vks` is a [`QMol_DFT_Vks`](./QMol_DFT_Vks) object describing the Kohn\-Sham potential to be used in the Hamiltonian operator 
 
 Additionally compute the errors for the Kohn\-Sham orbitals
 
@@ -661,8 +661,8 @@ Hp = obj.DFT_operatorHamiltonian(___,1);
 Hp = obj.DFT_operatorHamiltonian(___,-1);
 ```
 
--  The symmetric constraint enforces that `Hp` matches `flip(Hp,1)` withing roundoff error 
--  The antisymmetric constraint enforces that `Hp` matches \-`flip(Hp,1)` withing roundoff error 
+-  The symmetric constraint enforces that `Hp` matches `flip(Hp,1)` within roundoff error 
+-  The antisymmetric constraint enforces that `Hp` matches \-`flip(Hp,1)` within roundoff error 
 -  In both cases, the input wave function should match the same symmetry condition, but no check is performed for this (*i.e.*, using symmetry enforced `DFT_operatorPotential` on a wave function that does not match the same symmetry condition will produce erroneous results) 
 -  This is typically used in [ground\-state DFT computations](./DFT) with enforced symmetry. 
 
@@ -686,8 +686,8 @@ Hp = obj.DFT_operatorKinetic(p,1);
 Hp = obj.DFT_operatorKinetic(p,-1);
 ```
 
--  The symmetric constraint enforces that `Hp` matches `flip(Hp,1)` withing roundoff error 
--  The antisymmetric constraint enforces that `Hp` matches \-`flip(Hp,1)` withing roundoff error 
+-  The symmetric constraint enforces that `Hp` matches `flip(Hp,1)` within roundoff error 
+-  The antisymmetric constraint enforces that `Hp` matches \-`flip(Hp,1)` within roundoff error 
 -  In both cases, the input wave function should match the same symmetry condition, but no check is performed for this (*i.e.*, using symmetry enforced `DFT_operatorKinetic` on a wave function that does not match the same symmetry condition will produce erroneous results) 
 -  This is typically used in [ground\-state DFT computations](./DFT) with enforced symmetry. 
 
@@ -701,7 +701,7 @@ Hp = obj.DFT_operatorPotential(Vks,p,0);
 ```
 
 -  This computes the action of the entire, including both explicit and implicit components, Kohn\-Sham potential operator described by the `Vks` object on the input wave function `p`. 
--  `p` and `Hp` are both `numel(``xspan``)-by-1` vectors respectively containing the discretization of the orbital to which the potential should be applied and its result. Vks is a [`QMol_DFT_Vks`](./QMol_DFT_Vks) object  
+-  `p` and `Hp` are both `numel(``xspan``)-by-1` vectors respectively containing the discretization of the orbital to which the potential should be applied and its result. `Vks` is a [`QMol_DFT_Vks`](./QMol_DFT_Vks) object  
 -  This method interface is provided to completeness, instead `Hp = Vks.applyPotential(p)` is recommended 
 
 For spin\-polarized models, apply the up\- and down\-spin Kohn\-Sham potential operators to a wave function respectively with
@@ -724,8 +724,8 @@ Hp = obj.DFT_operatorPotential(___,1);
 Hp = obj.DFT_operatorPotential(___,-1);
 ```
 
--  The symmetric constraint enforces that `Hp` matches `flip(Hp,1)` withing roundoff error 
--  The antisymmetric constraint enforces that `Hp` matches \-`flip(Hp,1)` withing roundoff error 
+-  The symmetric constraint enforces that `Hp` matches `flip(Hp,1)` within roundoff error 
+-  The antisymmetric constraint enforces that `Hp` matches \-`flip(Hp,1)` within roundoff error 
 -  In both cases, the input wave function should match the same symmetry condition, but no check is performed for this (*i.e.*, using symmetry enforced `DFT_operatorPotential` on a wave function that does not match the same symmetry condition will produce erroneous results) 
 -  This is typically used in [ground\-state DFT computations](./DFT) with enforced symmetry. 
 
@@ -756,7 +756,7 @@ obj.DFT_classPotential;
 
 ## Data allocation
 
-**Note:** all Schrodinger\-equation data/object allocation require the `QMol_disc` object to have been initialized with a [Schrodinger\-equation](./SE) object ([`QMol_SE`](./QMol_SE) object).
+**Note:** all Schrödinger\-equation data/object allocation require the `QMol_disc` object to have been initialized with a [Schrödinger\-equation](./SE) object ([`QMol_SE`](./QMol_SE) object).
 
 ### `SE_allocateWaveFunction`
 
@@ -953,10 +953,10 @@ Hp = obj.SE_operatorPotential(___,1);
 Hp = obj.SE_operatorPotential(___,-1);
 ```
 
--  The symmetric constraint enforces that `Hp` matches `flip(Hp,1)` withing roundoff error 
--  The antisymmetric constraint enforces that `Hp` matches \-`flip(Hp,1)` withing roundoff error 
+-  The symmetric constraint enforces that `Hp` matches `flip(Hp,1)` within roundoff error 
+-  The antisymmetric constraint enforces that `Hp` matches \-`flip(Hp,1)` within roundoff error 
 -  In both cases, the input wave function should match the same symmetry condition, but no check is performed for this (*i.e.*, using symmetry enforced `SE_operatorPotential` on a wave function that does not match the same symmetry condition will produce erroneous results) 
--  This is typically used in [ground\-state Schrodinger\-equation computations](./SE) with enforced symmetry. 
+-  This is typically used in [ground\-state Schrödinger\-equation computations](./SE) with enforced symmetry. 
 
 # Examples
 
@@ -1002,7 +1002,7 @@ legend show
 
 <img src="https://github.com/fmauger1/QMol-grid/assets/116118430/3a2cf687-c464-4420-afdb-60593f02a7f1.png" alt="gradient and Laplacian" width="50%">
 
-Finally we can compare the numerical differenciations to closed\-form formula.
+Finally we can compare the numerical differentiations to closed\-form formula.
 
 ```matlab
 % Analytical derivatives
@@ -1037,7 +1037,7 @@ QMol_test.test('-summary','disc');
 `QMol_disc` defines a concrete handle class overloading [`QMol_suite`](./QMol_suite).
 
 
-`QMol_disc` is a cornerstone component to the QMol\-grid package and, as such, contains many properties. For enhanced readability it implements most of it methods in separate files (inside the @QMol\_disc folder). Its efficiency as compared to a regular definition of the class and all its methods in a sinble MATLAB file are untested. To make a single\-file class, copy all the `QMol_disc.m` file class definition and move the file outside of @QMol\_disc folder (and delete the folder).
+`QMol_disc` is a cornerstone component to the QMol\-grid package and, as such, contains many properties. For enhanced readability it implements most of it methods in separate files (inside the @QMol\_disc folder). Its efficiency as compared to a regular definition of the class and all its methods in a single MATLAB file are untested. To make a single\-file class, copy all the `QMol_disc.m` file class definition and move the file outside of @QMol\_disc folder (and delete the folder).
 
 ## Run\-time documentation
 
