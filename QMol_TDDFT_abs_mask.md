@@ -144,7 +144,7 @@ Apply the mask function to a set of Kohn\-Sham orbitals
 obj.applyMask(KSO);
 ```
 
--  This multiplies each Kohn\-Sham orbital in the orbital\-object `KSO` by the mask function (formally equivalent to in place $`\phi (x)\gets \mathcal{W}(x)\times \phi (x)`$ , where $`\mathcal{W}`$ is the mask function). 
+-  This multiplies each Kohn\-Sham orbital in the orbital\-object `KSO` by the mask function (formally equivalent to in place $`\phi (x)\gets \mathcal{W}(x) \phi (x)`$ , where $`\mathcal{W}`$ is the mask function). 
 # Examples
 
 Create a discretization domain and minimal [`DFT`\-model](./DFT) object.
