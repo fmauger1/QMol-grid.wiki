@@ -299,7 +299,7 @@ Compute the Kohn\-Sham orbital energies and error
 [E,DE] = obj.getEnergy('orbital');
 ```
 
--  For each orbital $`\left|\phi \right\rangle`$ , the orbital energy is defined as the real $`E=\langle \phi |{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} |\phi \rangle`$ and the error is defined as the positive real $`\left\|{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} -E|\phi \rangle \right\|`$. $`{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}}`$ is the total DFT Hamiltonian operator. 
+-  For each orbital $`\left|\phi \right\rangle`$ , the orbital energy is defined as the real $`E=\langle \phi |{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} |\phi \rangle`$ and the error is defined as the positive real $`\left\|({\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} -E)|\phi \rangle \right\|`$. $`{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}}`$ is the total DFT Hamiltonian operator. 
 -  For spin\-polarized models, `E = {Eup,Edown}` are the orbital energies in the up\- and down\-spin channels, respectively. 
 -  For spin\-polarized models, `DE = {DEup,DEdown}` are the orbital energy errors in the up\- and down\-spin channels, respectively. 
 -  This uses the one\-body density associated with the Kohn\-Sham orbitals and occupation parameters and its corresponding Kohn\-Sham potential (this forces first the computation of both the one\-body density and the Kohn\-Sham potential). 
