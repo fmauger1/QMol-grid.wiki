@@ -616,7 +616,7 @@ Compute the energy of Kohn\-Sham orbitals for a specific potential
 E = obj.DFT_energyOrbital(Vks,KSO);
 ```
 
--  For an orbital $\left|\phi \right\rangle$ , the orbital energy is defined as the real $E=\langle \phi |{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} |\phi \rangle$ where ${\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}}$ is the total DFT Hamiltonian operator. 
+-  For an orbital $`\left|\phi \right\rangle`$ , the orbital energy is defined as the real $`E=\langle \phi |{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} |\phi \rangle$ where ${\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}}`$ is the total DFT Hamiltonian operator. 
 -  For spin\-restricted models, `E` is a `N-by-1` vector containing the energies of each of the `N` Kohn\-Sham orbitals in the [`QMol_DFT_orbital`](./QMol_DFT_orbital) object `KSO`. 
 -  For spin\-polarized models, `E` is a cell containing a `Nup-by-1` and `Ndown-by-1` vectors respectively with energies of each of the `Nup` and `Ndown` Kohn\-Sham orbitals in the up\- and down\-spin channels of the [`QMol_DFT_orbital`](./QMol_DFT_orbital) object `KSO`. 
 -  The input `Vks` is a [`QMol_DFT_Vks`](./QMol_DFT_Vks) object describing the Kohn\-Sham potential to be used in the Hamiltonian operator 
@@ -627,7 +627,7 @@ Additionally compute the errors for the Kohn\-Sham orbitals
 [E,DE] = obj.DFT_energyOrbital(Vks,KSO);
 ```
 
--  For an orbital $\left|\phi \right\rangle$ , the error is defined as the positive real $\left\|{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} -E|\phi \rangle \right\|$ with the orbital energy $E$ defined as above. 
+-  For an orbital $`\left|\phi \right\rangle`$ , the error is defined as the positive real $`\left\|{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} -E|\phi \rangle \right\|`$ with the orbital energy $`E`$ defined as above. 
 -  For spin\-restricted or polarized models, the additional output `DE` is a vector or cell of vectors with the errors matching each orbital energy. 
 
 ### `DFT_operatorHamiltonian`
@@ -675,7 +675,7 @@ Hp = obj.DFT_operatorKinetic(p);
 Hp = obj.DFT_operatorKinetic(p,0);
 ```
 
--  In the velocity gauge, after setting the Laplacian with `setTv`, numerically computes $\frac{(-i\nabla +A)^2 }{2}\left|\phi \right\rangle$ on the input wave function `p` 
+-  In the velocity gauge, after setting the Laplacian with `setTv`, numerically computes $`\frac{(-i\nabla +A)^2 }{2}\left|\phi \right\rangle`$ on the input wave function `p` 
 -  In the length gauge, numerically computes $-\frac{\Delta }{2}\left|\phi \right\rangle$ on the input wave function `p` 
 -  `p` and `Hp` are both `numel(xspan)-by-1` vectors respectively containing the discretization of the orbital to which the potential should be applied and its result. 
 
