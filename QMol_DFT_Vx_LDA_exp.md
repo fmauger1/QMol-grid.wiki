@@ -36,7 +36,7 @@ This leads to the LDA Slater\-exchange potential
 $$ 
    {\mathcal{V}} _{{\mathrm{X}}}^{{\mathrm{LDA},\uparrow }} [\rho ^{\uparrow } ] (x) = 
    \varepsilon _{{\mathrm{X}}}^{{\mathrm{LDA}}} (2\rho^{\uparrow } (x)) + 
-   2\rho^{\uparrow } (x)\times \partial _{\rho } \varepsilon _{{\mathrm{X}}}^{{\mathrm{LDA}}} (2\rho^{\uparrow } (x))
+   2\rho^{\uparrow } (x)  \partial _{\rho } \varepsilon _{{\mathrm{X}}}^{{\mathrm{LDA}}} (2\rho^{\uparrow } (x))
    ,~~~~~~(4) 
 $$ 
 
