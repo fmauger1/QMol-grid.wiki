@@ -627,7 +627,7 @@ Additionally compute the errors for the Kohn\-Sham orbitals
 [E,DE] = obj.DFT_energyOrbital(Vks,KSO);
 ```
 
--  For an orbital $`\left|\phi \right\rangle`$ , the error is defined as the positive real $`\left\|{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} -E|\phi \rangle \right\|`$ with the orbital energy $`E`$ defined as above. 
+-  For an orbital $`\left|\phi \right\rangle`$ , the error is defined as the positive real $`\left\|({\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} -E)|\phi \rangle \right\|`$ with the orbital energy $`E`$ defined as above. 
 -  For spin\-restricted or polarized models, the additional output `DE` is a vector or cell of vectors with the errors matching each orbital energy. 
 
 ### `DFT_operatorHamiltonian`
@@ -883,7 +883,7 @@ Additionally compute the errors for the wave functions
 [E,DE] = obj.SE_energyWaveFunction(Vks,wfcn);
 ```
 
--  For a wave function $\left|\psi \right\rangle$ , the error is defined as the positive real $\left\|(\hat{\mathcal{H}} -E)|\psi \rangle \right\|$ with the wave function energy $E$ defined as above. 
+-  For a wave function $\left|\psi \right\rangle$ , the error is defined as the positive real $`\left\| (\hat{\mathcal{H}} -E)|\psi \rangle \right\|`$ with the wave function energy $E$ defined as above. 
 
 ### `SE_operatorHamiltonian`
 
