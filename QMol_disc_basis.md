@@ -99,7 +99,7 @@ Differential\-operator properties are dependent and hold meaningful values only 
 
 Discretization of the gradient operator $\nabla$ in Fourier space `[ vector (default []) ]`
 
--  At initialization, `D` is defined as \texttt{1i\*fourierTool.fftGrid(obj.x).'} 
+-  At initialization, `D` is defined as `1i*fourierTool.fftGrid(obj.x).'` 
 -  `D` is a column vector with the same number of element as `xspan`. 
 -  Compute the gradient of a function `f`, defined over `xspan` and with with vanishing or periodic boundary conditions, with `ifft(obj.D.*fft(f))`. 
 
