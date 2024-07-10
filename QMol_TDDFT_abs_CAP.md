@@ -1,13 +1,10 @@
-_**Warning: This page has not been fully converted yet. Links won't work and (some) equations won't show properly.**_
-
-
 # `QMol_TDDFT_abs_CAP`
 
 Absorbing boundaries using a complex absorbing potential (CAP) at the edges of the discretization domain 
 
 # Description
 
-Use `QMol_TDDFT_abs_CAP` to describe absorbing boundaries with a CAP. During the [TDDFT](./TDDFT.html) propagation, the CAP is added to the Kohn\-Sham potential. 
+Use `QMol_TDDFT_abs_CAP` to describe absorbing boundaries with a CAP. During the [TDDFT](./TDDFT) propagation, the CAP is added to the Kohn\-Sham potential. 
 
 # Class properties
 ## Complex absorbing potential (CAP)
@@ -26,7 +23,7 @@ Length of the absorbing region at the edges of the domain discretization `[ posi
 
 -  Scalar `length` defines a CAP with the same length on both sides of the discretization domain. 
 -  `length = [L_left, L_right]` independently specifies the CAP length on each side of the domain. 
--  Note: The CAP is defined inward from the two ends of the [DFT model](./DFT.html) discretization domain, which should therefore budget for this. 
+-  Note: The CAP is defined inward from the two ends of the [DFT model](./DFT) discretization domain, which should therefore budget for this. 
 
 ### `shape`
 
@@ -42,7 +39,7 @@ These properties cannot be edited with the `set` method.
 
 ### `isCAP (=true)`
 
-This constant property can be used to distinguist CAP from mask (`isCAP = false`) absorbing boundary conditions at run time.
+This constant property can be used to distinguish CAP from mask (`isCAP = false`) absorbing boundary conditions at run time.
 
 ### `isInitialized (isInit)`
 
@@ -111,7 +108,7 @@ Initialize a `QMol_TDDFT_abs_CAP` object and set the `isInitialized` flag to `tr
 obj.initialize(DFT,isForward);
 ```
 
--  `DFT` is the [DFT\-model](./DFT.html) handle object, *i.e.*, [`QMol_DFT_spinPol`](./QMol_DFT_spinPol.html) or [`QMol_DFT_spinRes`](./QMol_DFT_spinRes.html), being propagated in the [TDDFT](./TDDFT.html) simulation. 
+-  `DFT` is the [DFT\-model](./DFT) handle object, *i.e.*, [`QMol_DFT_spinPol`](./QMol_DFT_spinPol) or [`QMol_DFT_spinRes`](./QMol_DFT_spinRes), being propagated in the [TDDFT](./TDDFT) simulation. 
 -  `isForward` specifies whether the TDDFT propagation is forward (`true`) or backward (`false`) in time. 
 -  To avoid any mismatch in internal properties, `initialize` first `reset` the object before performing the initialization. 
 ## `Run-time documentation`
@@ -155,11 +152,11 @@ Apply the mask function to a set of Kohn\-Sham orbitals.
 obj.getPotential(Vks);
 ```
 
--  This adds the CAP to the Kohn\-Sham potential object `Vks`, by performing the in\-place operation ${\mathcal{V}}_{{\mathrm{K}\mathrm{S}}} \gets {\mathcal{V}}_{{\mathrm{K}\mathrm{S}}} +{\mathcal{V}}_{{\mathrm{C}\mathrm{A}\mathrm{P}}}$ . 
+-  This adds the CAP to the Kohn\-Sham potential object `Vks`, by performing the in\-place operation $`{\mathcal{V}}_{{\mathrm{K}\mathrm{S}}} \gets {\mathcal{V}}_{{\mathrm{K}\mathrm{S}}} +{\mathcal{V}}_{{\mathrm{C}\mathrm{A}\mathrm{P}}}`$. 
 -  For developers: For similarity with other `getPotential` methods in the QMol\-grid package, the full signature is `Vks = getPotential(obj,Vks)`. Note that `getPotential` does not perform any Kohn\-Sham potential allocation and calling the function without a valid potential object will cause an error. 
 # Examples
 
-Create a discretization domain and minimal [`DFT`\-model](./DFT.html) object 
+Create a discretization domain and minimal [`DFT`\-model](./DFT) object 
 
 ```matlab
 disc = QMol_disc('xspan',-20:.1:25);
@@ -180,7 +177,7 @@ yielding
   * Absorbing boundaries                       complex absorbing potential
     Length = 5 a.u. on both ends
     Amplitude = 0.5 a.u.    Shape  = sin^1/8
-    V-01.21.000 (06/17/2024)                                     F. Maug
+    V-01.21.000 (06/17/2024)                                     F. Mauger
 ```
 
 Display the estimated memory footprint for the object
@@ -193,7 +190,7 @@ ABC.getMemoryProfile(true);
 ```
 # Test suite
 
-Run the test suite for the class in normal or [summary mode](./Test_suite.html) respectively with
+Run the test suite for the class in normal or [summary mode](./Test_suite) respectively with
 
 ```matlab
 QMol_test.test('TDDFT_abs_CAP');
@@ -202,23 +199,23 @@ QMol_test.test('-summary','TDDFT_abs_CAP');
 # For developers
 ## Other hidden class properties
 
-`QMol_TDDFT_abs_CAP` defines a handful of additional transient/constant and hidden properties to facilitate and speed up computations. These properties cannot be edited with the `set` method, nor by any function outisde of the object (`SetAccess=private` attribute).
+`QMol_TDDFT_abs_CAP` defines a handful of additional transient/constant and hidden properties to facilitate and speed up computations. These properties cannot be edited with the `set` method, nor by any function outside of the object (`SetAccess=private` attribute).
 
 ### `DFT`
 
-DFT\-model object  `[ [] (default) |` [`QMol_DFT_spinPol`](./QMol_DFT_spinPol.html) `handle object |` [`QMol_DFT_spinRes`](./QMol_DFT_spinRes.html) `handle object ]` 
+DFT\-model object  `[ [] (default) |` [`QMol_DFT_spinPol`](./QMol_DFT_spinPol) `handle object |` [`QMol_DFT_spinRes`](./QMol_DFT_spinRes) `handle object ]` 
 
--  This is a copy of the [DFT\-model](./DFT.html) handle object passed to `initialize`.  
--  Un\-initialized `QMol_TDDFT_abs_CAP` objects, *i.e.*, `isInitialized` `== false` , have empty `DFT.` 
--  For practical reasons, `DFT` is editable by [`QMol_TDDFT`](./QMol_TDDFT.html) classes. 
+-  This is a copy of the [DFT\-model](./DFT) handle object passed to `initialize`.  
+-  Un\-initialized `QMol_TDDFT_abs_CAP` objects, *i.e.*, `isInitialized == false`, have empty `DFT`.  
+-  For practical reasons, `DFT` is editable by [`QMol_TDDFT`](./QMol_TDDFT) classes. 
 ### `V`
 
 Discretization of the CAP on the domain grid `[ [] (default) | vector ]`
 
--  Un\-initialized `QMol_TDDFT_abs_CAP` objects, *i.e.*, `isInitialized` `== false` , have empty `V.` 
+-  Un\-initialized `QMol_TDDFT_abs_CAP` objects, *i.e.*, `isInitialized == false` , have empty `V`.  
 ### `nKSO`
 
-Number of Kohn\-Sham orbitals in the [DFT model](./DFT.html) `[ [] (default) | integer | two-integer vector ]`
+Number of Kohn\-Sham orbitals in the [DFT model](./DFT) `[ [] (default) | integer | two-integer vector ]`
 
 -  For spin\-polarized models, `nKSO = [N_up, N_down]` specifies the number of up\- and down\-spin Kohn\-Sham orbitals, respectively. 
 # Notes
