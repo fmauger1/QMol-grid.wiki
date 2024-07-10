@@ -1,7 +1,3 @@
-_**Warning: This page has not been fully converted yet. Links won't work and (some) equations won't show properly.**_
-
-
-
 # `QMol_SEq`
 
 Parent class for Schrodinger equation (SE) model objects.
@@ -17,7 +13,7 @@ The `QMol_SEq` class defines the following public get\-access properties; each c
 
 ### `discretization (disc)`
 
-[Domain discretization](./Discretization.html) object `[ handle object (default []) ]`
+[Domain discretization](./Discretization) object `[ handle object (default []) ]`
 
 ### `numberWaveFunction (N)`
 
@@ -119,7 +115,7 @@ obj.initialize(1);
 To perform the initialization and display the status of the object initialization, without the QMol\-grid package header and footer, 
 
 ```matlab
-obj.initialize(2);  % 2 or any interger larger than 1
+obj.initialize(2);  % 2 or any integer larger than 1
 ```
 ## Run\-time documentation
 ### `getMemoryProfile`
@@ -132,7 +128,7 @@ mem = obj.getMemoryProfile(false);
 ```
 
 -  The object does not need to be `initialize`d for the memory footprint evaluation. 
--  `getMemoryProfile` makes efforts to return the object in the same configuration as before the profiling but small side effects cannot be entirely excluded: all the SE\-model properties are left unchanged while the other properties may be altered. Notably, if the object was not initialized (`isInitialized` `= false` ), `getMemoryProfile` `reset`s the object. 
+-  `getMemoryProfile` makes efforts to return the object in the same configuration as before the profiling but small side effects cannot be entirely excluded: all the SE\-model properties are left unchanged while the other properties may be altered. Notably, if the object was not initialized (`isInitialized = false` ), `getMemoryProfile` `reset`s the object. 
 -  The estimate includes (1) the domain discretization, (2) wave function(s), and (3) the potential. Note that all these components may not be used in actual simulations and the memory estimate tries to be conservative. On the other hand, it only includes the discretization of member components on the domain grid and ignores other (small) properties. 
 -  The output `mem` is the estimated size in bytes. 
 
@@ -144,7 +140,7 @@ mem = obj.getMemoryProfile(true);
 
 ### `showDocumentation`
 
-Display the run\-time documentation for the specific configuration of a `QMol_SEq` object, wich must have been `initialize`d beforehand
+Display the run\-time documentation for the specific configuration of a `QMol_SEq` object, which must have been `initialize`d beforehand
 
 ```matlab
 obj.showDocumentation;
@@ -153,7 +149,7 @@ obj.showDocumentation;
 The run\-time documentation performs the following steps
 
 -  Display the QMol\-grid package header (showing the kernel, external component versions) 
--  Call the SE\-model implementation\-specific run\-time documentation with the propety `showDoc`. 
+-  Call the SE\-model implementation\-specific run\-time documentation with the property `showDoc`. 
 -  Display the `discretization` (domain discretization) object run\-time documentation 
 -  Display the `potential` object run\-time documentation 
 -  Display the electronic structure, with the number of wave functions  
@@ -181,7 +177,7 @@ Compute the wave function energies and error
 [E,DE] = obj.getEnergy('wave function');
 ```
 
--  For each wave function $\left|\psi \right\rangle$ , the orbital energy is defined as the real $E=\langle \psi |\hat{\mathcal{H}} |\psi \rangle$ and the error is defined as the positive real $\left\|\hat{\mathcal{H}} -E|\psi \rangle \right\|$ . $\hat{\mathcal{H}}$ is the total SE Hamiltonian operator. 
+-  For each wave function $`\left|\psi \right\rangle`$ , the orbital energy is defined as the real $`E=\langle \psi |\hat{\mathcal{H}} |\psi \rangle`$ and the error is defined as the positive real $`\left\|(\hat{\mathcal{H}} -E)|\psi \rangle \right\|`$ . $`\hat{\mathcal{H}}`$ is the total SE Hamiltonian operator. 
 -  `E` is a vector containing the respective wave function energies 
 -  `DE` is a vector containing the respective wave function errors 
 
@@ -247,18 +243,18 @@ end
 end
 ```
 
--  If no reference is cited, return `ref = {}` otherwise `ref = {'ref 1','ref 2',___}`, where each of the `ref` corresponds to the bibliographic code for the reference (generally of the form `'name_of_first_author publication_year'`) and is case insensitive \-\- see the [documentation page](./Documentation.html) for a list of citable references. 
+-  If no reference is cited, return `ref = {}` otherwise `ref = {'ref 1','ref 2',___}`, where each of the `ref` corresponds to the bibliographic code for the reference (generally of the form `'name_of_first_author publication_year'`) and is case insensitive \-\- see the [documentation page](./Documentation) for a list of citable references. 
 -  Note that only implementation\-specific properties should be covered here. All properties common to all SE models (e.g., electronic structure) are handled in the parent `QMol_SEq` class run\-time documentation. 
 # Test suite
 
-For consistency with the rest of the QMol\-grid package, `QMol_SEq` defines an associated test suite. Run the test suite for the class in normal or [summary mode](./Test_suite.html) respectively with
+For consistency with the rest of the QMol\-grid package, `QMol_SEq` defines an associated test suite. Run the test suite for the class in normal or [summary mode](./Test_suite) respectively with
 
 ```matlab
 QMol_test.test('SEq');
 QMol_test.test('-summary','SEq');
 ```
 
-See [`QMol_test`](./QMol_test.html) for details regarding how to create a test suite for new classes.
+See [`QMol_test`](./QMol_test) for details regarding how to create a test suite for new classes.
 
 # Notes
--  `QMol_SEq` was intorduced in version 01.20. 
+-  `QMol_SEq` was introduced in version 01.20. 
