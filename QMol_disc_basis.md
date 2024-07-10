@@ -140,7 +140,7 @@ Matrix representation of the velocity\-gauge Laplacian operator `Tv` in the basi
 
 -  `mTv` is independently initialized using the `setTv` method. 
 -  `mTv` is a `size(basis,2)-by-size(basis,2)` matrix with components defined as ${\textrm{mTv}}_{k,l} =\int v_k^* (x)\frac{(-i\nabla +A)^2 }{2}v_l (x)~dx$ . 
--  Compute the velocity\-gauge Laplacian of a function `f`, defined through its `basis`\-expansion population coefficients (in a column vector) as `mTv\*f`. 
+-  Compute the velocity\-gauge Laplacian of a function `f`, defined through its `basis`\-expansion population coefficients (in a column vector) as `mTv*f`. 
 -  Empty `mTv` indicates that the velocity\-gauge Laplacian has not been initialized using the `setTv` method. 
 
 ## Initialization status
