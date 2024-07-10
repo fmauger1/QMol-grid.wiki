@@ -958,7 +958,7 @@ Additionally compute the errors for the wave functions
 [E,DE] = obj.SE_energyWaveFunction(Vks,wfcn);
 ```
 
--  For a wave function $`\left|\psi \right\rangle`$ , the error is defined as the positive real $`\left\|\hat{\mathcal{H}} -E|\psi \rangle \right\|`$ with the wave function energy $`E`$ defined as above. 
+-  For a wave function $`\left|\psi \right\rangle`$ , the error is defined as the positive real $`\left\|(\hat{\mathcal{H}} -E)|\psi \rangle \right\|`$ with the wave function energy $`E`$ defined as above. 
 
 ### `SE_operatorHamiltonian`
 
