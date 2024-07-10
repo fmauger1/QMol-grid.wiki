@@ -356,7 +356,7 @@ yielding
     where r_s = 1/(2*rho) is the 1D Wigner-Seitz radius, and the
     parameters alpha, beta, gamma and m are obtained by fit against the
     exact LDA exchange potential.
-    V-01.21.000 (06/17/2024)                                     F. Mauger
+    V-01.21.001 (07/10/2024)                                     F. Mauger
 ```
 
 Display the estimated memory footprint for the object
