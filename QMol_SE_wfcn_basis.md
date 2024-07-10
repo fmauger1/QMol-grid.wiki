@@ -1,7 +1,3 @@
-_**Warning: This page has not been fully converted yet. Links won't work and (some) equations won't show properly.**_
-
-
-
 # `QMol_SE_wfcn_basis`
 
 Wave function object
@@ -19,7 +15,7 @@ The `QMol_SE_wfcn_basis` class defines the following public get\-access properti
 
 Discretization of the wave functions `[ matrix (default []) ]`
 
--  Properly allocated `waveFunction` is a `size(`[`disc`](./QMol_disc.html)`.basis,2)-by-N` matrix, where `N` is the number of wave functions and matching the [domain discretization](./Discretization.html) of the associated (TD)SE model 
+-  Properly allocated `waveFunction` is a `size(`[`disc`](./QMol_disc)`.basis,2)-by-N` matrix, where `N` is the number of wave functions and matching the [domain discretization](./Discretization) of the associated (TD)SE model 
 ## Other properties
 
 These properties cannot be edited with the `set` method.
@@ -32,8 +28,8 @@ Whether the wave function object is properly initialized. This is used throughou
 
 Flag indicating that `QMol_SE_wfcn_basis` objects are discretization over a basis set `[ true ]`
 
--  At run time, `isBasis` can be used to discriminate [`QMol_SE_wfcn`](./QMol_SE_wfcn.html) objects from `QMol_SE_wfcn_basis` (which overloads the class) 
--  For class development purposes, `isBasis` is technically a static method. Practically, though, it can virtually almost always be treated as a constant property. 
+-  At run time, `isBasis` can be used to discriminate [`QMol_SE_wfcn`](./QMol_SE_wfcn) objects from `QMol_SE_wfcn_basis` (which overloads the class) 
+-  For class development purposes, `isBasis` is technically a static method. Practically, though, it can virtually almost always be treated as a constant property.  
 # Class methods
 ## Creation
 ### constructor
@@ -135,7 +131,7 @@ Test if two wave functions objects describe the same density
 obj1 == obj2
 ```
 
--  It is defined as both objects holding the same number of wave functions and `all(abs(data1.``waveFunction``-data2.``waveFunction``) <= eqTol,'all')` 
+-  It is defined as both objects holding the same number of wave functions and `all(abs(data1.waveFunction-data2.waveFunction) <= eqTol,'all')` 
 -  `eqTol = 1e-10` is a tolerance parameter to account for possible roundoff mismatch between two wave functions objects. 
 -  Any mismatch in the size of the two wave functions components returns a `false` result. 
 -  If both wave functions objects have been initialized with a domain\-discretization object. The equality operator also checks that the to wave functions objects have the same domain discretization `obj1.disc == obj2.disc`. 
@@ -147,15 +143,15 @@ Test if two wave functions objects describe different densities
 obj1 ~= obj2
 ```
 
-It is equivalent to  `~(obj1` `==` `obj2)` .
+It is equivalent to  `~(obj1 == obj2)` .
 
 # Examples
 
-Most end users will get wave functions objects indirectly, through [Schrodinger\-equation](./SE.html) and [TDSE](./TDSE.html) simulations \-\- see their respective documentations for examples.
+Most end users will get wave functions objects indirectly, through [Schrödinger\-equation](./SE) and [TDSE](./TDSE) simulations \-\- see their respective documentations for examples.
 
 # Test suite
 
-Run the test suite for the class in normal or [summary mode](./Test_suite.html) respectively with
+Run the test suite for the class in normal or [summary mode](./Test_suite) respectively with
 
 ```matlab
 QMol_test.test('SE_wfcn_basis');
@@ -163,13 +159,13 @@ QMol_test.test('-summary','SE_wfcn_basis');
 ```
 # For developers
 
-`QMol_SE_wfcn_basis` implements a streamlined version of the `clear` all method, since it might be called frequently in [Schrodinger\-equation](./SE.html) and [TDSE](./TDSE.html) computations. If adding properties to the class, the streamlined `clear` all must be updated accirdingly.
+`QMol_SE_wfcn_basis` implements a streamlined version of the `clear` all method, since it might be called frequently in [Schrödinger\-equation](./SE) and [TDSE](./TDSE) computations. If adding properties to the class, the streamlined `clear` all must be updated accordingly.
 
 
 After initialization, the domain discretization is stored in the transient property `disc`. The current version of `QMol_SE_wfcn_basis` does not use this property; it is implemented for support in future development of the QMol\-grid package. Future versions might remove the transient nature of `disc`.
 
 
-`QMol_SE_wfcn_basis` overloads [`QMol_suite`](./QMol_suite.html).
+`QMol_SE_wfcn_basis` overloads [`QMol_suite`](./QMol_suite).
 
 # Notes
 -  `QMol_SE_wfcn_basis` was introduced in version 01.20 
