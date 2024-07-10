@@ -1,19 +1,15 @@
-_**Warning: This page has not been fully converted yet. Links won't work and (some) equations won't show properly.**_
-
-
-
 # `QMol_SE_eig_basis`
 
-Eigen\-state solver for Schrodinger\-equation models with basis\-set discretization.
+Eigen\-state solver for Schrödinger\-equation models with basis\-set discretization.
 
 # Description
 
-Use `QMol_SE_eig_basis` to compute the eigen states of a Schrodinger\-equation (SE) Hamiltonian operator 
+Use `QMol_SE_eig_basis` to compute the eigen states of a Schrödinger\-equation (SE) Hamiltonian operator 
 
 
  $$ \mathcal{P}\hat{\mathcal{H}} {\mathcal{P}}^{\dagger} \psi_k =E_k ~\psi_k ,~~{\mathrm{f}\mathrm{o}\mathrm{r}}~~k=1,2,\ldots~~~~~~(1) $$ 
 
-where $\lbrace \psi_k \rbrace_k$ are the eigen states, with eigen values $\lbrace E_k \rbrace_k$ , and $\mathcal{P}$ is the orthogonal projection on the hull of the basis\-set discretization. `QMol_SE_eig_basis` performs a full diagonalization of the Hamiltonian matrix $\mathcal{P}\hat{\mathcal{H}} {\mathcal{P}}^{\dagger}$ using MATLAB `eig` function. The Schrodinger\-equation\-Hamiltonian operator is assumed Hermitian and `QMol_SE_eig_basis` produces real\-valued eigen values/states. The quantum ground state corresponds to the eigen state with lowest energy. `QMol_SE_eigs` is a handle class.
+where $\lbrace \psi_k \rbrace_k$ are the eigen states, with eigen values $\lbrace E_k \rbrace_k$ , and $\mathcal{P}$ is the orthogonal projection on the hull of the basis\-set discretization. `QMol_SE_eig_basis` performs a full diagonalization of the Hamiltonian matrix $\mathcal{P}\hat{\mathcal{H}} {\mathcal{P}}^{\dagger}$ using MATLAB `eig` function. The Schrödinger\-equation\-Hamiltonian operator is assumed Hermitian and `QMol_SE_eig_basis` produces real\-valued eigen values/states. The quantum ground state corresponds to the eigen state with lowest energy. `QMol_SE_eigs` is a handle class.
 
 # Class properties
 ## Eigen solver
@@ -36,13 +32,13 @@ Whether the eigen\-solver object is properly initialized. This is used throughou
 ## Creation
 ### constructor
 
-Create a Schrodinger\-equation eigen\-state solver object with empty class properties.
+Create a Schrödinger\-equation eigen\-state solver object with empty class properties.
 
 ```matlab
 obj = QMol_SE_eig_basis;
 ```
 
-Create a Schrodinger\-equation eigen\-state solver object with the `name` properties set to the specified `value`. Several `name-value` pairs can be specified consecutively. Suitable `name` is any of the eigen solver properties and is case insensitive.
+Create a Schrödinger\-equation eigen\-state solver object with the `name` properties set to the specified `value`. Several `name-value` pairs can be specified consecutively. Suitable `name` is any of the eigen solver properties and is case insensitive.
 
 ```matlab
 obj = QMol_SE_eig_basis(name1,value1);
@@ -51,7 +47,7 @@ obj = QMol_SE_eig_basis(name1,value1,name2,value2,___);
 ## Changing class properties
 ### `set`
 
-Update the `name` properties of a Schrodinger\-equation eigen\-state solver object to the specified `value`. Several `name-value` pairs can be specified consecutively. Suitable `name` is any of the eigen\-solver properties and is case insensitive.
+Update the `name` properties of a Schrödinger\-equation eigen\-state solver object to the specified `value`. Several `name-value` pairs can be specified consecutively. Suitable `name` is any of the eigen\-solver properties and is case insensitive.
 
 ```matlab
 obj.set(name1,value1);
@@ -95,12 +91,12 @@ Initialize a `QMol_SE_eig_basis` object and set the `isInitialized` flag to `tru
 obj.initialize(SE);
 ```
 
--  SE is the [Schrodinger\-equation](./SE.html) handle object, *i.e.*, [`QMol_SE`](./QMol_SE.html), that describes the SE Hamiltonian operator of Eq. (1) 
+-  SE is the [Schrödinger\-equation](./SE) handle object, *i.e.*, [`QMol_SE`](./QMol_SE), that describes the SE Hamiltonian operator of Eq. (1) 
 -  To avoid any mismatch in internal properties, `initialize` first `reset` the object before performing the initialization 
 ## Run\-time documentation
 ### `showDocumentation`
 
-Display the run\-time documentation for the specific configuration of a `QMol_SE_eig_basis` object, wich must have been `initialize`d beforehand
+Display the run\-time documentation for the specific configuration of a `QMol_SE_eig_basis` object, which must have been `initialize`d beforehand
 
 ```matlab
 ref = obj.showDocumentation;
@@ -116,14 +112,14 @@ Compute the lowest\-energy eigen states of Eq. (1) with
 obj.computeGroundState(SE);
 ```
 
--  SE is the [Schrodinger\-equation](./SE.html) handle object, *i.e.*, [`QMol_SE`](./QMol_SE.html), that describes the SE Hamiltonian operator of Eq. (1) 
+-  SE is the [Schrödinger\-equation](./SE) handle object, *i.e.*, [`QMol_SE`](./QMol_SE), that describes the SE Hamiltonian operator of Eq. (1) 
 -  To avoid any mismatch in internal properties, `computeGroundState` first `reset` the object and (re)initializes the `SE` before performing the eigen\-state calculation. 
 -  The result wave functions are stored in the input `SE` object (in `SE.wavefunction`). 
 -  To get the eigen energy, use `SE.getEnergy('wave function')`. 
 # Examples
 ## Simple eigen\-state computation
 
-First we create a Schrodinger\-equation model
+First we create a Schrödinger\-equation model
 
 ```matlab
 % Domain and atomic centers
@@ -203,7 +199,7 @@ yielding
 ```
 # Test suite
 
-Run the test suite for the class in normal or [summary mode](./Test_suite.html) respectively with
+Run the test suite for the class in normal or [summary mode](./Test_suite) respectively with
 
 ```matlab
 QMol_test.test('SE_eig_basis');
@@ -213,16 +209,16 @@ QMol_test.test('-summary','SE_eig_basis');
 # For developers
 ## Other hidden class properties
 
-`QMol_SE_eig_basiss` defines a handful of additional transient and hidden properties to facilitate and speed up computations. These properties cannot be edited with the `set` method, nor by any function outisde of the object (`SetAccess=private` attribute).
+`QMol_SE_eig_basiss` defines a handful of additional transient and hidden properties to facilitate and speed up computations. These properties cannot be edited with the `set` method, nor by any function outside of the object (`SetAccess=private` attribute).
 
 ### `SE`
 
-Schrodinger\-equation\-model object  `[ [] (default) |` [`QMol_SE`](./QMol_SE.html) `handle object ]` 
+Schrodinger\-equation\-model object  `[ [] (default) |` [`QMol_SE`](./QMol_SE) `handle object ]` 
 
--  This is a copy of the [SE\-model](./SEhtml) handle object passed to `initialize`.  
--  Un\-initialized `QMol_SE_eigs` objects, *i.e.*, `isInitialized` `== false` , have hempty `SE.` 
+-  This is a copy of the [SE\-model](./SE) handle object passed to `initialize`.  
+-  Un\-initialized `QMol_SE_eigs` objects, *i.e.*, `isInitialized == false`, have empty `SE`.  
 # Notes
 
 The results displayed in this documentation page were generated using version 01.21 of the QMol\-grid package.
 
--  `QMol_SE_eigs` was intorduced in version 01.20. 
+-  `QMol_SE_eigs` was introduced in version 01.20. 
