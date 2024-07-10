@@ -337,7 +337,7 @@ yielding
     for exponential-potential electron-electron interaction [Baker 2015],
     parameterized as:
       Vee(x) = 0.707 * exp( - |x| / 5).
-    V-01.21.000 (06/17/2024)                                     F. Mauger
+    V-01.21.001 (07/10/2024)                                     F. Mauger
 ```
 
 Display the estimated memory footprint for the object
