@@ -69,7 +69,7 @@ $$
 Compute the scaled Fourier transform of Eq. (1)
 
 ```matlab
-Y = fft(X,dt)
+Y = fourierTool.fft(X,dt)
 ```
 
 -  `dt` specifies the sampling (time) step to be used for the scaling 
@@ -78,7 +78,7 @@ Y = fft(X,dt)
 Specify the transform length
 
 ```matlab
-Y = fft(X,dt,n)
+Y = fourierTool.fft(X,dt,n)
 ```
 
 -  See MATLAB's native fast\-Fourier\-transform documentation: `Y = fft(X,dt,n)` 
@@ -86,7 +86,7 @@ Y = fft(X,dt,n)
 Specify the dimension along which to perform the Fourier transform
 
 ```matlab
-Y = fft(X,dt,n,dim)
+Y = fourierTool.fft(X,dt,n,dim)
 ```
 
 -  See MATLAB's native fast\-Fourier\-transform documentation: `Y = fft(X,dt,n,dim)` 
@@ -96,7 +96,7 @@ Y = fft(X,dt,n,dim)
 Compute the scaled inverse Fourier transform of Eq. (1)
 
 ```matlab
-Y = ifft(X,df)
+Y = fourierTool.ifft(X,df)
 ```
 
 -  `df` specifies the sampling frequency step to be used for the scaling 
@@ -105,7 +105,7 @@ Y = ifft(X,df)
 Specify the transform length
 
 ```matlab
-Y = ifft(X,dt,n)
+Y = fourierTool.ifft(X,dt,n)
 ```
 
 -  See MATLAB's native inverse\-fast\-Fourier\-transform documentation: `Y = ifft(X,dt,n)` 
@@ -113,7 +113,7 @@ Y = ifft(X,dt,n)
 Specify the dimension along which to perform the inverse Fourier transform
 
 ```matlab
-Y = ifft(X,dt,n,dim)
+Y = fourierTool.ifft(X,dt,n,dim)
 ```
 
 -  See MATLAB's native inverse\-fast\-Fourier\-transform documentation: `Y = ifft(X,dt,n,dim)` 
