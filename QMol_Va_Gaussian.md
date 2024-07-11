@@ -18,7 +18,7 @@ The `QMol_Va_Gaussian` class defines the following public get\-access properties
 
 ### `atom (name)`
 
-Name of the atomic pseusopotential `[ string (default []) ]`
+Name of the atomic pseudopotential `[ string (default []) ]`
 
 -  This name is displayed in the run\-time documentation. 
 ### `potentialDepth (V0)`
