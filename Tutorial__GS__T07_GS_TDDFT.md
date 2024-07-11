@@ -1,4 +1,3 @@
-
 # Tutorial 6: Time\-dependent density\-functional theory
 
 This tutorial walks through the process of setting up and simulating time\-dependent density\-functional theory (TDDFT) dynamics in an open\-shell one\-dimensional molecular model with 3 atomic centers and 5 active electrons.
