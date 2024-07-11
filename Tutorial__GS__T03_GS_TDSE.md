@@ -27,7 +27,7 @@ This tutorial walks through the process of setting up and calculating the ioniza
 
 # Introduction
 
-In atomic units ( $`\hbar =1`$ ), the time\-dependent Schrödinger equation (TDSE) is given by
+In atomic units ($`\hbar =1`$), the time\-dependent Schrödinger equation (TDSE) is given by
 
  $$ i\partial_t \psi (x;t)=\hat{\mathcal{H}} \psi (x;t),~~~~~~(1) $$ 
 
