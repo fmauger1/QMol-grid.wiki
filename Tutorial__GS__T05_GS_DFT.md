@@ -1,4 +1,3 @@
-
 # Tutorial 5: Density\-functional theory ground state 
 
 This tutorial walks through the process of setting up and calculating the density\-functional theory (DFT) ground state of a close\-shell one\-dimensional molecular model with 3 atomic centers and 6 active electrons.
