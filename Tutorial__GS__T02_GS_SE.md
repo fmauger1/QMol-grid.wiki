@@ -1,4 +1,3 @@
-
 # Tutorial 2: Input parameters and output variables for ground\-state Schrödinger equation calculations
 
 In this tutorial, we discuss how users interface with the QMol\-grid package, both to specify input parameters and to recover relevant data stored in the Schrödinger equation objects, *e.g.*, after a ground\-state calculation or time propagation (see also the [next tutorial](https://github.com/fmauger1/QMol-grid/wiki/Tutorial__GS__T03_GS_TDSE)). We also discuss general features of Schrödinger equation objects that are common across the QMol\-grid package.
