@@ -1,4 +1,3 @@
-
 # Tutorial 4: Input parameters and output variables for time\-dependent Schrödinger equation
 
 The interface for defining and changing input parameters in time\-dependent Schrödinger equation (TDSE) simulations is similar to ground\-state calculations (see [tutorial 1](https://github.com/fmauger1/QMol-grid/wiki/Tutorial__GS__T01_GS_SE) and [tutorial 2](https://github.com/fmauger1/QMol-grid/wiki/Tutorial__GS__T01_GS_SE)), and more generally, all other classes throughout the QMol\-grid package. Here we summarize the main features specific to TDSE simulations and refer to its [documentation page](https://github.com/fmauger1/QMol-grid/wiki/TDSE) for more details. The documentation page also includes examples for each set of observables that can be calculated on the fly while the propagation is performed.
