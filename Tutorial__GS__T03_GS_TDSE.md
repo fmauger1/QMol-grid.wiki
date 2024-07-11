@@ -1,4 +1,3 @@
-
 # Tutorial 3: Time\-dependent Schrödinger equation
 
 This tutorial walks through the process of setting up and calculating the ionization yield of a one\-dimensional hydrogen molecular ion model subjected to a few\-cycle laser pulse using time\-dependent Schrödinger equation.
@@ -146,7 +145,7 @@ Env     = @(t) sin(pi*t/T).^2.*(t>0).*(t<T);
 EField  = @(t) E0*cos(w*t-phi_CEP).*Env(t);
 ```
 
-The `Env` function handle defines the overall envelope of the field, here a pulse with a total duration of 10 optical cycles shaped as a sine squared function. The `.\*(t>0).\*(t<T)` ensures that the field vanishes before $`t=0`$ and after $`t=10`$ o.c. From there, the EField function handle defines the pulse, as the product of a CW wave with frequency w corresponding to 800\-nm wavelength, the peak amplitude corresponding to $`5\times 10^{14}`$ W/cm $`^2`$ , and the envelope. `phi_CEP` defines the carrier\-envelope phase, here set to have the maximum of the envelope matching with a local maximum of the driving field. As a sanity check, we plot the electric field with
+The `Env` function handle defines the overall envelope of the field, here a pulse with a total duration of 10 optical cycles shaped as a sine squared function. The `.*(t>0).*(t<T)` ensures that the field vanishes before $`t=0`$ and after $`t=10`$ o.c. From there, the EField function handle defines the pulse, as the product of a CW wave with frequency w corresponding to 800\-nm wavelength, the peak amplitude corresponding to $`5\times 10^{14}`$ W/cm $`^2`$ , and the envelope. `phi_CEP` defines the carrier\-envelope phase, here set to have the maximum of the envelope matching with a local maximum of the driving field. As a sanity check, we plot the electric field with
 
 ```matlab
 t   = -20:.01:(T+20);
