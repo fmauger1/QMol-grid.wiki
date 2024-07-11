@@ -1,4 +1,3 @@
-
 # Time\-dependent Schrödinger equation (TDSE)
 
 The QMol\-grid package can simulate the time evolution of the TDSE
