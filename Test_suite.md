@@ -1,4 +1,3 @@
-
 # Test suite
 
 The QMol\-grid package provides a suite of tests that performs low\-level checks on the various properties that are defined throughout its components. The test suite can be used to check basic functions after installing the package or modifying its components.
