@@ -211,7 +211,7 @@ Times at which to compute and save the Schrödinger\-equation energy `[ [] (defa
 
 Whether to track the wave function energies during the TDSE propagation `[ true | false (default) ]`
 
--  For a wave function $`|\psi \rangle`$ , the orbital energy is defined as $`\langle \psi |\hat{\mathcal{H}} |\psi \rangle`$ with $`\hat{\mathcal{H}}`$ the Schrödinger\-equation Hamiltonian operator. 
+-  For a wave function $`|\psi \rangle`$, the orbital energy is defined as $`\langle \psi |\hat{\mathcal{H}} |\psi \rangle`$ with $`\hat{\mathcal{H}}`$ the Schrödinger\-equation Hamiltonian operator. 
 -  In the velocity gauge, the external potential vector is accounted for in the kinetic\-operator of $\hat{\mathcal{H}}$ while, in the length gauge, the external electric field is ignored. 
 -  Note that the energy of all the wave functions are computed and saved. One may use an installable output function to track the energy of a subset of wave functions. 
 
