@@ -1,17 +1,13 @@
-_**Warning: This page has not been fully converted yet. Links won't work and (some) equations won't show properly.**_
-
-
-
 # `QMol_TDSE`
 
-Parent class for time\-dependent Schrodinger\-equation theory (TDSE) model objects.
+Parent class for time\-dependent Schrödinger\-equation theory (TDSE) model objects.
 
 # Description
 
-`QMol_TDSE` defines an abstract class for the time propagation of Schrodinger\-equation (SE) models. It is designed to be agnostic of (i) the model dimension and (ii) the chosen discretization (Cartesian grid or basis). These are to be handled by the specific TDSE\-implementation classes and their components.
+`QMol_TDSE` defines an abstract class for the time propagation of Schrödinger\-equation (SE) models. It is designed to be agnostic of (i) the model dimension and (ii) the chosen discretization (Cartesian grid or basis). These are to be handled by the specific TDSE\-implementation classes and their components.
 
 
-`QMol_TDSE` defines many peoperties and methods. Here we only document the ones visible to end users and implementation\-specific overloading classes (public or protected access attributes). We provide a quick overview of the requirements of implementation\-specific classes for defining actual TDSE propagation schemes.
+`QMol_TDSE` defines many properties and methods. Here we only document the ones visible to end users and implementation\-specific overloading classes (public or protected access attributes). We provide a quick overview of the requirements of implementation\-specific classes for defining actual TDSE propagation schemes.
 
 <a name="beginToc"></a>
 
@@ -22,7 +18,7 @@ Parent class for time\-dependent Schrodinger\-equation theory (TDSE) model objec
  
 &emsp;[Time propagation](#time-propagation)
  
-&emsp;[Save the Schrodinger\-equation object into individual files](#save-the-schrodinger\-equation-object-into-individual-files)
+&emsp;[Save the Schrödinger\-equation object into individual files](#save-the-schrodinger\-equation-object-into-individual-files)
  
 &emsp;[Save the dipole, dipole velocity, and dipole acceleration signals](#save-the-dipole,-dipole-velocity,-and-dipole-acceleration-signals)
  
@@ -56,7 +52,7 @@ Parent class for time\-dependent Schrodinger\-equation theory (TDSE) model objec
  
 &emsp;[Additional optional methods to overload](#additional-optional-methods-to-overload)
  
-[Bourdary absorber](#bourdary-absorber)
+[Boundary absorber](#boundary-absorber)
  
 &emsp;[Mask function](#mask-function)
  
@@ -79,7 +75,7 @@ Whether to display progress of the TDSE calculations as they go on `[ true (defa
 Time propagation vector `[ vector (default []) ]`
 
 -  In all TDSE propagation simulations `T(1)` specifies the starting time and `T(end)` the ending time. 
--  In forward time propagation simulations (`timeStep` `> 0` ) time values in `T` must be all increasing, while for backward time propagation (`timeStep` `< 0` ) they must be all decreasing. Time increments in the vector `T` need not be equally spaced. 
+-  In forward time propagation simulations (`timeStep > 0` ) time values in `T` must be all increasing, while for backward time propagation (`timeStep < 0` ) they must be all decreasing. Time increments in the vector `T` need not be equally spaced. 
 -  When `display` is activated, `T` specifies the intermediary times for the time\-propagation progress display. 
 -  `T` is also the default time sampling for saved results that do not define their own. 
 -  Note that the time step used in TDSE propagations is set independently of `T`. 
@@ -88,14 +84,14 @@ Time propagation vector `[ vector (default []) ]`
 
 Time step used for the time propagation  `[ scalar (default 0.01) ]` 
 
--  Positive (resp. negative) `timeStep` define forward (resp. ackward) time propagation. 
+-  Positive (resp. negative) `timeStep` define forward (resp. backward) time propagation. 
 
 ### `absorbingBoundary (ABC)`
 
 Absorber at the edges of the domain `[ [] (default) | mask object | CAP object ]`
 
 -  The boundary absorber aims at eliminating outgoing wave packets from the discretization domain and avoid spurious reflections at the edges of the domain. 
--  Empty `absorbingBoundary` does not implement any absorbing boundary method and any part of the wave packet reaching the edges of the domain will be reflected (or articifially reappears on the other side of the domain through periodic effects). 
+-  Empty `absorbingBoundary` does not implement any absorbing boundary method and any part of the wave packet reaching the edges of the domain will be reflected (or artificially reappears on the other side of the domain through periodic effects). 
 -  Mask absorbers are applied at the end of each propagation step. They are the easiest to use and implement but are first order, irrespective of the order of the time propagation scheme. See below for details on the required interface for absorbing mask classes. 
 -  Complex absorbing potentials (CAPs) are integrated within the propagation scheme, as an imaginary potential term that causes exponential decay of the wave packet at the edges. Under the right circumstances, CAPs can preserve the order of the propagation schemes. See below for details on the required interface for CAP classes. 
 
@@ -106,31 +102,31 @@ External driving field `[ [] (default) | field object ]`
 -  Empty `externalField` performs field\-free TDSE simulations. 
 -  The specific type and interface for compatible field objects is left to the implementation\-specific TDSE propagator \-\- see the corresponding documentation for details. 
 
-## Save the Schrodinger\-equation object into individual files
+## Save the Schrödinger\-equation object into individual files
 
-During the time propagation, copies of the Schrodinger\-equation object can be saved in separate MATLAB files.
+During the time propagation, copies of the Schrödinger\-equation object can be saved in separate MATLAB files.
 
 ### `saveSE (sSE)`
 
-Activate saving the Schrodinger\-equation object into separate files `[ true | false (default) ]`
+Activate saving the Schrödinger\-equation object into separate files `[ true | false (default) ]`
 
 ### `saveSEFileName (sSEF)`
 
-Name for the files in which the Schrodinger\-equation objects are saved `[ chracter array (default 'QMolGrid--TDSE--SE') ]`
+Name for the files in which the Schrödinger\-equation objects are saved `[ character array (default 'QMolGrid--TDSE--SE') ]`
 
--  The Schrodinger\-equation objects saved at different times are put in separate MATLAB (.mat.) file, with names starting with `saveSEFileName` to which the iteration index is appended. Each file produced also contains a scalar variable `t` with the time information. 
+-  The Schrödinger\-equation objects saved at different times are put in separate MATLAB (.mat) file, with names starting with `saveSEFileName` to which the iteration index is appended. Each file produced also contains a scalar variable `t` with the time information. 
 -  One may specify a location where to create the files by indicating the folder path in `saveSEFileName` 
--  `saveSEFileName` is irrelevant when `saveSE` `== false`  
+-  `saveSEFileName` is irrelevant when `saveSE == false`  
 
 ### `saveSETime (sSET)`
 
-Times at which to save the Schrodinger\-equation object into a file `[ [] (default) | positive scalar | negative integer | vector | 'all' ]`
+Times at which to save the Schrödinger\-equation object into a file `[ [] (default) | positive scalar | negative integer | vector | 'all' ]`
 
--  Empty `saveSETime` uses the same values as in `time` for when to save the Schrodinger\-equation object into MATLAB files. 
--  A positive scalar specifies the sampling time step when to save the Schrodinger\-equation object into MATLAB files. For forward time propagation, it is equivalent to time`(1):saveSETime:`time`(end)`, and for backward ones to time`(1):-saveSETime:`time`(end)`. 
--  A negative integer specifies the number of propagation time steps between saves. For forward time propagation, it is equivalent to time`(1):abs(saveSETime)\`*`timeStep``:`time`(end)`, and for backward ones to time`(1):-abs(saveSETime)\`*`timeStep``:`time`(end)`. 
--  A vector provides user\-defined times at which to save the Schrodinger\-equation object to a MATLAB file. 
--  `'all'` saves the Schrodinger\-equation object into a MATLAB file after every time step. Warning: this is slow and may result in a very large number of file and/or large disk usage. 
+-  Empty `saveSETime` uses the same values as in `time` for when to save the Schrödinger\-equation object into MATLAB files. 
+-  A positive scalar specifies the sampling time step when to save the Schrödinger\-equation object into MATLAB files. For forward time propagation, it is equivalent to `time(1):saveSETime:time(end)`, and for backward ones to `time(1):-saveSETime:time(end)`. 
+-  A negative integer specifies the number of propagation time steps between saves. For forward time propagation, it is equivalent to `time(1):abs(saveSETime)*timeStep:time(end)`, and for backward ones to `time(1):-abs(saveSETime)*timeStep:time(end)`. 
+-  A vector provides user\-defined times at which to save the Schrödinger\-equation object to a MATLAB file. 
+-  `'all'` saves the Schrödinger\-equation object into a MATLAB file after every time step. Warning: this is slow and may result in a very large number of file and/or large disk usage. 
 -  See the note on how intermediate time saving is performed during the TDSE propagation below. 
 
 ## Save the dipole, dipole velocity, and dipole acceleration signals
@@ -151,8 +147,8 @@ Index of the wave functions for which to compute the orbital\-resolved dipole si
 Times at which to compute and save the dipole signal `[ [] (default) | positive scalar | negative integer | vector | 'all' ]`
 
 -  Empty `saveDipoleTime` uses the same values as in `time` for when to compute and save the dipole signal. 
--  A positive scalar specifies the sampling time step between successive computations of the dipole signal. For forward time propagation, it is equivalent to time`(1):saveDipoleTime:`time`(end)`, and for backward ones to time`(1):-saveDipoleTime:`time`(end)`. 
--  A negative integer specifies the number of propagation time steps between dipole\-signal computations. For forward time propagation, it is equivalent to time`(1):abs(saveDipoleTime)\`*`timeStep``:`time`(end)`, and for backward ones to time`(1):-abs(saveDipoleTime)\`*`timeStep``:`time`(end)`. 
+-  A positive scalar specifies the sampling time step between successive computations of the dipole signal. For forward time propagation, it is equivalent to `time(1):saveDipoleTime:time(end)`, and for backward ones to `time(1):-saveDipoleTime:time(end)`. 
+-  A negative integer specifies the number of propagation time steps between dipole\-signal computations. For forward time propagation, it is equivalent to `time(1):abs(saveDipoleTime)*timeStep:time(end)`, and for backward ones to `time(1):-abs(saveDipoleTime)*timeStep:time(end)`. 
 -  A vector provides user\-defined times at which to compute and save the dipole signal. 
 -  `'all'` computes and saves the dipole signal after every time step. Warning: this is may be slow. 
 -  See the note on how intermediate time saving is performed during the TDSE propagation below. 
@@ -174,8 +170,8 @@ Index of the wave functions for which to compute the orbital\-resolved dipole ve
 Times at which to compute and save the dipole velocity signal `[ 'dipole' (default) | positive scalar | negative integer | vector | 'all' ]`
 
 -  `'dipole'` `saveDipoleVelocityTime` uses the same times as for `saveDipoleTime`  
--  A positive scalar specifies the sampling time step between successive computations of the dipole velocity signal. For forward time propagation, it is equivalent to time`(1):saveDipoleVelocityTime:`time`(end)`, and for backward ones to time`(1):-saveDipoleVelocityTime:`time`(end)`. 
--  A negative integer specifies the number of propagation time steps between dipole\-velocity\-signal computations. For forward time propagation, it is equivalent to time`(1):abs(saveDipoleVelocityTime)\`*`timeStep``:`time`(end)`, and for backward ones to time`(1):-abs(saveDipoleVelocityTime)\`*`timeStep``:`time`(end)`. 
+-  A positive scalar specifies the sampling time step between successive computations of the dipole velocity signal. For forward time propagation, it is equivalent to `time(1):saveDipoleVelocityTime:time(end)`, and for backward ones to `time(1):-saveDipoleVelocityTime:time(end)`. 
+-  A negative integer specifies the number of propagation time steps between dipole\-velocity\-signal computations. For forward time propagation, it is equivalent to `time(1):abs(saveDipoleVelocityTime)*timeStep:time(end)`, and for backward ones to `time(1):-abs(saveDipoleVelocityTime)*timeStep:time(end)`. 
 -  A vector provides user\-defined times at which to compute and save the dipole velocity signal. 
 -  `'all'` computes and saves the dipole velocity signal after every time step. Warning: this is may be slow. 
 -  See the note on how intermediate time saving is performed during the TDSE propagation below. 
@@ -197,26 +193,26 @@ Index of the Kohn\-Sham orbitals for which to compute the orbital\-resolved dipo
 Times at which to compute and save the dipole acceleration signal `[ 'dipole' (default) | positive scalar | negative integer | vector | 'all' ]`
 
 -  `'dipole'` `saveDipoleAccelerationTime` uses the same times as for `saveDipoleTime`  
--  A positive scalar specifies the sampling time step between successive computations of the dipole acceleration signal. For forward time propagation, it is equivalent to time`(1):saveDipoleAccelerationTime:`time`(end)`, and for backward ones to time`(1):-saveDipoleAccelerationTime:`time`(end)`. 
--  A negative integer specifies the number of propagation time steps between dipole\-acceleration\-signal computations. For forward time propagation, it is equivalent to time`(1):abs(saveDipoleAccelerationTime)\`*`timeStep``:`time`(end)`, and for backward ones to time`(1):-abs(saveDipoleAccelerationTime)\`*`timeStep``:`time`(end)`. 
+-  A positive scalar specifies the sampling time step between successive computations of the dipole acceleration signal. For forward time propagation, it is equivalent to `time(1):saveDipoleAccelerationTime:time(end)`, and for backward ones to `time(1):-saveDipoleAccelerationTime:time(end)`. 
+-  A negative integer specifies the number of propagation time steps between dipole\-acceleration\-signal computations. For forward time propagation, it is equivalent to `time(1):abs(saveDipoleAccelerationTime)*timeStep:time(end)`, and for backward ones to `time(1):-abs(saveDipoleAccelerationTime)*timeStep:time(end)`. 
 -  A vector provides user\-defined times at which to compute and save the dipole acceleration signal. 
 -  `'all'` computes and saves the dipole acceleration signal after every time step. Warning: this is may be slow. 
 -  See the note on how intermediate time saving is performed during the TDSE propagation below. 
 
-## Save  **Schrodinger\-equation and wave function** energies
+## Save  **Schrödinger\-equation and wave function** energies
 ### `saveEnergySE (sESE)`
 
-Whether to track the Schrodinger\-equation energy during the TDSE propagation `[ true | false (default) ]`
+Whether to track the Schrödinger\-equation energy during the TDSE propagation `[ true | false (default) ]`
 
 ### `saveEnergySETime (sESET)`
 
-Times at which to compute and save the Schrodinger\-equation energy `[ [] (default) | positive scalar | negative integer | vector | 'all' ]`
+Times at which to compute and save the Schrödinger\-equation energy `[ [] (default) | positive scalar | negative integer | vector | 'all' ]`
 
--  Empty `saveEnergySETime` uses the same values as in `time` for when to compute and save the Schrodinger\-equation energy 
--  A positive scalar specifies the sampling time step between successive computations of the Schrodinger\-equation energy. For forward time propagation, it is equivalent to time`(1):saveEnergySETime:`time`(end)`, and for backward ones to time`(1):-saveEnergySETime:`time`(end)`. 
--  A negative integer specifies the number of propagation time steps between Schrodinger\-equation\-energy computations. For forward time propagation, it is equivalent to time`(1):abs(saveEnergySETime)\`*`timeStep``:`time`(end)`, and for backward ones to time`(1):-abs(saveEnergySETime)\`*`timeStep``:`time`(end)`. 
--  A vector provides user\-defined times at which to compute and save the Schrodinger\-equation energy. 
--  `'all'` computes and saves the Schrodinger\-equation energy after every time step. Warning: this is may be slow. 
+-  Empty `saveEnergySETime` uses the same values as in `time` for when to compute and save the Schrödinger\-equation energy 
+-  A positive scalar specifies the sampling time step between successive computations of the Schrödinger\-equation energy. For forward time propagation, it is equivalent to `time(1):saveEnergySETime:time(end)`, and for backward ones to `time(1):-saveEnergySETime:time(end)`. 
+-  A negative integer specifies the number of propagation time steps between Schrödinger\-equation\-energy computations. For forward time propagation, it is equivalent to `time(1):abs(saveEnergySETime)*timeStep:time(end)`, and for backward ones to `time(1):-abs(saveEnergySETime)*timeStep:time(end)`. 
+-  A vector provides user\-defined times at which to compute and save the Schrödinger\-equation energy. 
+-  `'all'` computes and saves the Schrödinger\-equation energy after every time step. Warning: this is may be slow. 
 -  See the note on how intermediate time saving is performed during the TDSE propagation below. 
 
 ### `saveEnergyWaveFunction (sEWfcn)`
@@ -227,10 +223,10 @@ Whether to track the wave function energies during the TDSE propagation `[ true 
 
 Times at which to compute and save the wave function energies `[ [] (default) | positive scalar | negative integer | vector | 'all' ]`
 
--  For a wave function $|\psi \rangle$ , the orbital energy is defined as $\langle \psi |\hat{\mathcal{H}} |\psi \rangle$ with $\hat{\mathcal{H}}$ the Schrodinger\-equation Hamiltonian operator. 
+-  For a wave function $`|\psi \rangle`$ , the orbital energy is defined as $`\langle \psi |\hat{\mathcal{H}} |\psi \rangle`$ with $`\hat{\mathcal{H}}`$ the Schrödinger\-equation Hamiltonian operator. 
 -  Empty `saveEnergyWaveFunctionTime` uses the same values as in `time` for when to compute and save the wave function energies 
--  A positive scalar specifies the sampling time step between successive computations of the wave function energies. For forward time propagation, it is equivalent to time`(1):saveEnergyWaveFunctionTime:`time`(end)`, and for backward ones to time`(1):-saveEnergyWaveFunctionTime:`time`(end)`. 
--  A negative integer specifies the number of propagation time steps between wave function energy computations. For forward time propagation, it is equivalent to time`(1):abs(saveEnergyWaveFunctionTime)\`*`timeStep``:`time`(end)`, and for backward ones to time`(1):-abs(saveEnergyWaveFunctionTime)\`*`timeStep``:`time`(end)`. 
+-  A positive scalar specifies the sampling time step between successive computations of the wave function energies. For forward time propagation, it is equivalent to `time(1):saveEnergyWaveFunctionTime:time(end)`, and for backward ones to `time(1):-saveEnergyWaveFunctionTime:time(end)`. 
+-  A negative integer specifies the number of propagation time steps between wave function energy computations. For forward time propagation, it is equivalent to `time(1):abs(saveEnergyWaveFunctionTime)*timeStep:time(end)`, and for backward ones to `time(1):-abs(saveEnergyWaveFunctionTime)*timeStep:time(end)`. 
 -  A vector provides user\-defined times at which to compute and save the wave function energies. 
 -  `'all'` computes and saves the wave function energies after every time step. Warning: this is may be slow. 
 -  See the note on how intermediate time saving is performed during the TDSE propagation below. 
@@ -264,15 +260,15 @@ Index of the wave functions for which to compute the orbital\-resolved ionizatio
 Times at which to compute and save the ionization signal `[ [] (default) | positive scalar | negative integer | vector | 'all' ]`
 
 -  Empty `saveIonizationTime` uses the same values as in `time` for when to compute and save the ionization signal. 
--  A positive scalar specifies the sampling time step between successive computations of the ionization signal. For forward time propagation, it is equivalent to time`(1):saveIonizationTime:`time`(end)`, and for backward ones to time`(1):-saveIonizationTime:`time`(end)`. 
--  A negative integer specifies the number of propagation time steps between ionization\-signal computations. For forward time propagation, it is equivalent to time`(1):abs(saveIonizationTime)\`*`timeStep``:`time`(end)`, and for backward ones to time`(1):-abs(saveIonizationTime)\`*`timeStep``:`time`(end)`. 
+-  A positive scalar specifies the sampling time step between successive computations of the ionization signal. For forward time propagation, it is equivalent to `time(1):saveIonizationTime:time(end)`, and for backward ones to `time(1):-saveIonizationTime:time(end)`. 
+-  A negative integer specifies the number of propagation time steps between ionization\-signal computations. For forward time propagation, it is equivalent to `time(1):abs(saveIonizationTime)*timeStep:time(end)`, and for backward ones to `time(1):-abs(saveIonizationTime)*timeStep:time(end)`. 
 -  A vector provides user\-defined times at which to compute and save the ionization signal. 
 -  `'all'` computes and saves the ionization signal after every time step. Warning: this is may be slow. 
 -  See the note on how intermediate time saving is performed during the TDSE propagation below. 
 
 ## Save the **wave functions and their projection on a basis**
 
-Warning: The memory requirements for saving the wave function throughout the TDSE propagation may grow very fast and trigger an error (if MATLAB runs out of memory). Instead, if the full wave function is required consider saving the Schrodinger\-equation object in separate files, or if only the result of a specify calculation on the wave function is required consider consider using an installabe output function.
+Warning: The memory requirements for saving the wave function throughout the TDSE propagation may grow very fast and trigger an error (if MATLAB runs out of memory). Instead, if the full wave function is required consider saving the Schrödinger\-equation object in separate files, or if only the result of a specify calculation on the wave function is required consider consider using an installable output function.
 
 ### `saveWaveFunction (sWfcn)`
 
@@ -283,7 +279,7 @@ Whether to save the wave functions during the TDSE propagation `[ true | false (
 Index of the wave functions to save `[ [] (default) | index vector | 'all' ]`
 
 -  This is irrelevant if `saveWaveFunction` is `false` 
--  Empty `saveWaveFunctionIndex` disables saving of the wave functions and is technically equivalent to `saveWaveFunction``= false` 
+-  Empty `saveWaveFunctionIndex` disables saving of the wave functions and is technically equivalent to `saveWaveFunction = false` 
 -  Specify the indexes of the wave functions to save in an index vector 
 -  `'all'` saves all the wave functions 
 
@@ -292,8 +288,8 @@ Index of the wave functions to save `[ [] (default) | index vector | 'all' ]`
 Times at which to save the wave functions `[ [] (default) | positive scalar | negative integer | vector | 'all' ]`
 
 -  Empty `saveWaveFunctionTime` uses the same values as in `time` for when to save the wave functions. 
--  A positive scalar specifies the sampling time step between successive saving of the wave functions. For forward time propagation, it is equivalent to time`(1):saveWaveFunctionTime:`time`(end)`, and for backward ones to time`(1):-saveWaveFunctionTime:`time`(end)`. 
--  A negative integer specifies the number of propagation time steps between saving wave functions. For forward time propagation, it is equivalent to time`(1):abs(saveWaveFunctionTime)\`*`timeStep``:`time`(end)`, and for backward ones to time`(1):-abs(saveWaveFunctionTime)\`*`timeStep``:`time`(end)`. 
+-  A positive scalar specifies the sampling time step between successive saving of the wave functions. For forward time propagation, it is equivalent to `time(1):saveWaveFunctionTime:time(end)`, and for backward ones to `time(1):-saveWaveFunctionTime:time(end)`. 
+-  A negative integer specifies the number of propagation time steps between saving wave functions. For forward time propagation, it is equivalent to `time(1):abs(saveWaveFunctionTime)*timeStep:time(end)`, and for backward ones to `time(1):-abs(saveWaveFunctionTime)*timeStep:time(end)`. 
 -  A vector provides user\-defined times at which to save the wave functions. 
 -  `'all'` saves the wave functions after every time step. Warning: generally discouraged as it likely results in very large memory requirements or cause an out\-of\-memory error \-\- see the warning above. 
 -  See the note on how intermediate time saving is performed during the TDSE propagation below. 
@@ -314,7 +310,7 @@ Projection basis `[ [] (default) | basis ]`
 Index of the wave functions for which to perform the projection `[ [] (default) | index vector | 'all' ]`
 
 -  This is irrelevant if `saveWaveFunctionProjection` is `false` 
--  Empty `saveWaveFunctionProjectionIndex` disables saving of the wave functions and is technically equivalent to `saveWaveFunctionProjection` `= false` 
+-  Empty `saveWaveFunctionProjectionIndex` disables saving of the wave functions and is technically equivalent to `saveWaveFunctionProjection = false` 
 -  Specify the indexes of the wave functions for which to perform the projection in an index vector 
 -  `'all'` saves the projection for all the wave functions 
 
@@ -323,8 +319,8 @@ Index of the wave functions for which to perform the projection `[ [] (default) 
 Times at which to save the projection of the wave functions `[ [] (default) | positive scalar | negative integer | vector | 'all' ]`
 
 -  Empty `saveWaveFunctionProjectionTime` uses the same values as in `time` for when to save the projection of the wave functions. 
--  A positive scalar specifies the sampling time step between successive saving of the wave functions' projection. For forward time propagation, it is equivalent to time`(1):saveWaveFunctionProjectionTime:`time`(end)`, and for backward ones to time`(1):-saveWaveFunctionProjectionTime:`time`(end)`. 
--  A negative integer specifies the number of propagation time steps between saving wave functions' projection. For forward time propagation, it is equivalent to time`(1):abs(saveWaveFunctionProjectionTime)\`*`timeStep``:`time`(end)`, and for backward ones to time`(1):-abs(saveWaveFunctionProjectionTime)\`*`timeStep``:`time`(end)`. 
+-  A positive scalar specifies the sampling time step between successive saving of the wave functions' projection. For forward time propagation, it is equivalent to `time(1):saveWaveFunctionProjectionTime:time(end)`, and for backward ones to `time(1):-saveWaveFunctionProjectionTime:time(end)`. 
+-  A negative integer specifies the number of propagation time steps between saving wave functions' projection. For forward time propagation, it is equivalent to `time(1):abs(saveWaveFunctionProjectionTime)*timeStep:time(end)`, and for backward ones to `time(1):-abs(saveWaveFunctionProjectionTime)*timeStep:time(end)`. 
 -  A vector provides user\-defined times at which to save the wave functions' projection. 
 -  `'all'` saves the wave functions' projection after every time step. Warning: this may be slow. 
 -  See the note on how intermediate time saving is performed during the TDSE propagation below. 
@@ -336,22 +332,22 @@ Installable output function of the wave functions `[ [] (default) | function han
 
 -  Leave empty to disable the feature 
 -  Provide a function handle to enable the feature. The signature for the function is `fun(wfcn,t)` where `wfcn` is a wave function object and `t` is the time (scalar). The function handle may return an array of arbitrary size and shape, but must return at least a scalar and the shape of the output must remain constant throughout the TDSE propagation. 
--  Warning: The Schrodinger\-equation model wave functions are passed by reference to the output function. Thus modifying the wave functions in the output function will also modify them for the Schrodinger\-equation model (and thus TDSE propagation) and will likely result in erroneous results or produce an error. 
+-  Warning: The Schrödinger\-equation model wave functions are passed by reference to the output function. Thus modifying the wave functions in the output function will also modify them for the Schrödinger\-equation model (and thus TDSE propagation) and will likely result in erroneous results or produce an error. 
 
 ### `saveOutputFunctionTime (sFT)`
 
 Times at which to evaluate and save the installable output function of the wave functions `[ [] (default) | positive scalar | negative integer | vector | 'all' ]`
 
 -  Empty `saveOutputFunctionTime` uses the same values as in `time` for when to evaluate and save the output function. 
--  A positive scalar specifies the sampling time step between successive evaluation and saving of the output function. For forward time propagation, it is equivalent to time`(1):saveOutputFunctionTime:`time`(end)`, and for backward ones to time`(1):-saveOutputFunctionTime:`time`(end)`. 
--  A negative integer specifies the number of propagation time steps between evaluations and saving of the output function. For forward time propagation, it is equivalent to time`(1):abs(saveOutputFunctionTime)\`*`timeStep``:`time`(end)`, and for backward ones to time`(1):-abs(saveOutputFunctionTime)\`*`timeStep``:`time`(end)`. 
+-  A positive scalar specifies the sampling time step between successive evaluation and saving of the output function. For forward time propagation, it is equivalent to `time(1):saveOutputFunctionTime:time(end)`, and for backward ones to `time(1):-saveOutputFunctionTime:time(end)`. 
+-  A negative integer specifies the number of propagation time steps between evaluations and saving of the output function. For forward time propagation, it is equivalent to `time(1):abs(saveOutputFunctionTime)*timeStep:time(end)`, and for backward ones to `time(1):-abs(saveOutputFunctionTime)*timeStep:time(end)`. 
 -  A vector provides user\-defined times at which to evaluate and save the output function. 
 -  `'all'` evaluates and saves the output function after every time step. Warning: this may be slow. 
 -  See the note on how intermediate time saving is performed during the TDSE propagation below. 
 
 ## Save restart data file
 
-During the time propagation, a restart file can be generated to enable resuming the simulation if it is cut short. Stopping the TDSE simulation while it writes the restart info may lead to a corrupted file from which restart will not be possible. The restart file contains a copy of the TDSE\-propagator and Schrodinger\-equation\-model objects, respectively called `TDSE` and `SE` in the MATLAB restart file.
+During the time propagation, a restart file can be generated to enable resuming the simulation if it is cut short. Stopping the TDSE simulation while it writes the restart info may lead to a corrupted file from which restart will not be possible. The restart file contains a copy of the TDSE\-propagator and Schrödinger\-equation\-model objects, respectively called `TDSE` and `SE` in the MATLAB restart file.
 
 ### `saveRestart (sRest)`
 
@@ -359,18 +355,18 @@ Activate the generation of a restart file `[ true | false (default) ]`
 
 ### `saveRestartFileName (sRestF)`
 
-Name for the restart file `[ chracter array (default 'QMolGrid--TDSE--Restart.mat') ]`
+Name for the restart file `[ character array (default 'QMolGrid--TDSE--Restart.mat') ]`
 
 -  `saveRestartFileName` must be a valid MATLAB file name ('.mat' extension). 
--  `saveRestartFileName` is irrelevant when `saveRestart` `== false`  
+-  `saveRestartFileName` is irrelevant when `saveRestart == false`  
 
 ### `saveRestartTime (sRestT)`
 
 Times at which to generate or update the restart file `[ [] (default) | positive scalar | negative integer | vector | 'all' ]`
 
 -  Empty `saveRestartTime` uses the same values as in `time` for when to generate and update the restart file. 
--  A positive scalar specifies the sampling time step when to generate and update the restart file. For forward time propagation, it is equivalent to time`(1):saveRestartTime:`time`(end)`, and for backward ones to time`(1):-saveRestartTime:`time`(end)`. 
--  A negative integer specifies the number of propagation time steps between the generation and update of the restart file. For forward time propagation, it is equivalent to time`(1):abs(saveRestartTime)\`*`timeStep``:`time`(end)`, and for backward ones to time`(1):-abs(saveRestartTime)\`*`timeStep``:`time`(end)`. 
+-  A positive scalar specifies the sampling time step when to generate and update the restart file. For forward time propagation, it is equivalent to `time(1):saveRestartTime:time(end)`, and for backward ones to `time(1):-saveRestartTime:time(end)`. 
+-  A negative integer specifies the number of propagation time steps between the generation and update of the restart file. For forward time propagation, it is equivalent to `time(1):abs(saveRestartTime)*timeStep:time(end)`, and for backward ones to `time(1):-abs(saveRestartTime)*timeStep:time(end)`. 
 -  A vector provides user\-defined times at which to generate and update the restart file. 
 -  `'all'` generates and updates the restart file after each time step. Warning: this is very slow and is strongly discouraged. 
 -  Note: In all cases no restart file is generated for the initial time and final propagation time\-step. 
@@ -378,14 +374,14 @@ Times at which to generate or update the restart file `[ [] (default) | positive
 
 ## Output results
 
-During a TDSE propagation, the results of on\-the\-fly calculations are strored in structures in the `QMol_TDSE` object. Note that `QMol_TDSE` does not interpolate its time propagation to fit user\-supplied sample times, Insatead, the results are saved at the closest propagation time steps, excluding duplicate times. This may result in sampled times that are different, or have a different (smaller) number of elements, than the ones specified above. Notably, using a sampling time that is not a multiple of the propagation time step may result in uneven saved time sampling. The actual times at with output are saved is included in each of the output structure.
+During a TDSE propagation, the results of on\-the\-fly calculations are stored in structures in the `QMol_TDSE` object. Note that `QMol_TDSE` does not interpolate its time propagation to fit user\-supplied sample times. Instead, the results are saved at the closest propagation time steps, excluding duplicate times. This may result in sampled times that are different, or have a different (smaller) number of elements, than the ones specified above. Notably, using a sampling time that is not a multiple of the propagation time step may result in uneven saved time sampling. The actual times at with output are saved is included in each of the output structure.
 
 
 In restart mode, each output structure in the `QMol_TDSE` object contains the fields `ind` and `n`, respectively with the propagation time indexes at which to save the associated results and the next index in `ind` at which saving should be performed. These two fields are removed from each output structure upon completion of the TDSE propagation.
 
 ### `outSE (oSE)`
 
-Support for saving the Schrodinger\-equation object into individual MATLAB files during propagation `[ [] (default) | structure ]`
+Support for saving the Schrödinger\-equation object into individual MATLAB files during propagation `[ [] (default) | structure ]`
 
 -  `outSE` is only relevant during TDSE time propagation and in restart mode. It is automatically cleared at the end of the propagation. 
 
@@ -393,7 +389,7 @@ Support for saving the Schrodinger\-equation object into individual MATLAB files
 
 Result of dipole\-signal calculations during the TDSE propagation `[ [] | structure ]`
 
--  TDSE propagation that do not compute the dipole signal (`saveDipole` `= false` ) leave `outDipole` empty. Otherwise 
+-  TDSE propagation that do not compute the dipole signal (`saveDipole = false` ) leave `outDipole` empty. Otherwise 
 -  `outDipole.time` defines the precise times at which the dipole signal is computed 
 -  `outDipole.waveFunction_x` contains the dipole signal for selected wave functions. The indexes of the wave functions associated with each of these are included in `outDipole.indexWaveFunction` 
 -  In restart mode, `outDipole` also contains a handful of additional fields relevant for run\-time calculations. These fields are saved in the MATALB restart file but removed upon completion of the TDSE propagation. 
@@ -402,7 +398,7 @@ Result of dipole\-signal calculations during the TDSE propagation `[ [] | struct
 
 Result of dipole\-velocity\-signal calculations during the TDSE propagation `[ [] | structure ]`
 
--  TDSE propagation that do not compute the dipole signal (`saveDipoleVelocity` `= false` ) leave `outDipoleVelocity` empty. Otherwise 
+-  TDSE propagation that do not compute the dipole signal (`saveDipoleVelocity = false` ) leave `outDipoleVelocity` empty. Otherwise 
 -  `outDipoleVelocity.time` defines the precise times at which the dipole velocity signal is computed 
 -  `outDipoleVelocity.waveFunction_x` contains the dipole signal for selected wave functions. The indexes of the wave functions associated with each of these are included in `outDipoleVelocity.indexWaveFunction` 
 -  In restart mode, `outDipoleVelocity` also contains a handful of additional fields relevant for run\-time calculations. These fields are saved in the MATALB restart file but removed upon completion of the TDSE propagation. 
@@ -411,39 +407,39 @@ Result of dipole\-velocity\-signal calculations during the TDSE propagation `[ [
 
 Result of dipole\-acceleration\-signal calculations during the TDSE propagation `[ [] | structure ]`
 
--  TDSE propagation that do not compute the dipole signal (`saveDipoleAcceleration` `= false` ) leave `outDipoleAcceleration` empty. Otherwise 
+-  TDSE propagation that do not compute the dipole signal (`saveDipoleAcceleration = false` ) leave `outDipoleAcceleration` empty. Otherwise 
 -  `outDipoleAcceleration.time` defines the precise times at which the dipole acceleration signal is computed 
 -  `outDipoleVelocity.waveFunction_x` contains the dipole signal for selected wave functions. The indexes of the wave functions associated with each of these are included in `outDipoleAcceleration.indexWaveFunction` 
 -  In restart mode, `outDipoleAcceleration` also contains a handful of additional fields relevant for run\-time calculations. These fields are saved in the MATALB restart file but removed upon completion of the TDSE propagation. 
 
 ### `outEnergySE (oESE)`
 
-Result of the Schrodinger\-equation\-energy calculations during the TDSE propagation `[ [] | structure ]`
+Result of the Schrödinger\-equation\-energy calculations during the TDSE propagation `[ [] | structure ]`
 
--  TDSE propagation that do track the Schrodinger\-equation energy (`saveEnergySE` `= false` ) leave `outEnergySE` empty. Otherwise 
--  `outEnergySE.time` defines the precise times at which the Schrodinger\-equation energies are computed 
--  `outEnergySE.total` contains the total Schrodinger\-equation energy, which should be constant (within the precision of the propagation scheme) 
+-  TDSE propagation that do track the Schrödinger\-equation energy (`saveEnergySE = false` ) leave `outEnergySE` empty. Otherwise 
+-  `outEnergySE.time` defines the precise times at which the Schrödinger\-equation energies are computed 
+-  `outEnergySE.total` contains the total Schrödinger\-equation energy, which should be constant (within the precision of the propagation scheme) 
 -  `outEnergySE.kinetic` contains the kinetic\-energy component, including the driving\-field potential vector in the velocity gauge.  
 -  `outEnergySE.potential` contains the potential\-energy component.  
 -  `outEnergySE.externalField` contains the energy contribution from the driving electric field in the length gauge. 
 -  `outEnergySE.autonomization` contains the energy brought in and out of the system by the external driving field (if any). 
--  In restart mode, `outEnergySE` also contains a handful of additional fields relevant for run\-time calculations. These fields are saved in the MATALB restart file but removed upon completion of the TDSE propagation. 
+-  In restart mode, `outEnergySE` also contains a handful of additional fields relevant for run\-time calculations. These fields are saved in the MATLAB restart file but removed upon completion of the TDSE propagation. 
 
 ### `outEnergyWaveFunction (oEKSO)`
 
 Result of the wave function energy calculations during the TDSE propagation `[ [] | structure ]`
 
--  TDSE propagation that do track the Schrodinger\-equation energy (`saveEnergyWaveFunction` `= false` ) leave `outEnergyWaveFunction` empty. Otherwise 
--  For a wave function $|\psi \rangle$ , the wave function energy is defined as $\langle \psi |\hat{\mathcal{H}} |\psi \rangle$ with $\hat{\mathcal{H}}$ the Schrodinger\-equation Hamiltonian operator. In the velocity gauge, the external potential vector is accounted for in the kinetic\-operator of $\hat{\mathcal{H}}$ while, in the length gauge, the external electric field is ignored. 
+-  TDSE propagation that do track the Schrödinger\-equation energy (`saveEnergyWaveFunction = false` ) leave `outEnergyWaveFunction` empty. Otherwise 
+-  For a wave function $`|\psi \rangle`$, the wave function energy is defined as $`\langle \psi |\hat{\mathcal{H}} |\psi \rangle`$ with $`\hat{\mathcal{H}}`$ the Schrödinger\-equation Hamiltonian operator. In the velocity gauge, the external potential vector is accounted for in the kinetic\-operator of $`\hat{\mathcal{H}}`$ while, in the length gauge, the external electric field is ignored. 
 -  `outEnergyWaveFunction.time` defines the precise times at which the wave function energies are computed 
 -  Each row of `outEnergyWaveFunction.waveFunction` contains the energies of the corresponding wave functions 
--  In restart mode, `outEnergyWaveFunction` also contains a handful of additional fields relevant for run\-time calculations. These fields are saved in the MATALB restart file but removed upon completion of the TDSE propagation. 
+-  In restart mode, `outEnergyWaveFunction` also contains a handful of additional fields relevant for run\-time calculations. These fields are saved in the MATLAB restart file but removed upon completion of the TDSE propagation. 
 
 ### `outIonization (oIon)`
 
 Result of the ionization calculations during the TDSE propagation `[ [] | structure ]`
 
--  TDSE propagation that do track ionization (`saveIonization` `= false` ) leave `outIonization` empty. Otherwise 
+-  TDSE propagation that do track ionization (`saveIonization = false` ) leave `outIonization` empty. Otherwise 
 -  `outIonization.time` defines the precise times at which the ionization is computed 
 -  `outIonization.waveFunction` contains the ionization for the selected wave functions. The indexes of the wave functions associated with each of these are included in `outIonization.indexWaveFunction` 
 -  In restart mode, `outIonization` also contains a handful of additional fields relevant for run\-time calculations. These fields are saved in the MATALB restart file but removed upon completion of the TDSE propagation. 
@@ -452,7 +448,7 @@ Result of the ionization calculations during the TDSE propagation `[ [] | struct
 
 Wave functions during the TDSE propagation `[ [] | structure ]`
 
--  TDSE propagation that do not save the wave function (`saveWaveFunction` `= false` ) leave `outWaveFunction` empty. Otherwise 
+-  TDSE propagation that do not save the wave function (`saveWaveFunction = false` ) leave `outWaveFunction` empty. Otherwise 
 -  The specific shape of the saved wave functions is implementation dependent \-\- see the corresponding documentation for details. At minimum, each implementation defines 
 -  `outWaveFunction.time` defines the precise times at which the wave functions are saved 
 -  `outWaveFunction.waveFunction` contains the saved wave functions and `outWaveFunction.indexWaveFunction` the corresponding wave\-function indexes 
@@ -462,20 +458,20 @@ Wave functions during the TDSE propagation `[ [] | structure ]`
 
 Projection of the wave functions during the TDSE propagation `[ [] | structure ]`
 
--  TDSE propagation that do not save the projection of the wave functions (`saveWaveFunctionProjection` `= false` ) leave `outWaveFunctionProjection` empty. Otherwise 
+-  TDSE propagation that do not save the projection of the wave functions (`saveWaveFunctionProjection = false` ) leave `outWaveFunctionProjection` empty. Otherwise 
 -  The specific shape of the saved wave functions' projection is implementation dependent \-\- see the corresponding documentation for details. At minimum, each implementation defines 
 -  `outWaveFunctionProjection.time` defines the precise times at which the wave function projections are saved 
 -  `outWaveFunctionProjection.waveFunction` contains the saved wave functions' projection and `outWaveFunctionProjection.indexWaveFunction` the corresponding wave function indexes 
--  The structure also retains a copy of the projection basis as [`QMol_disc_basis`](./QMol_disc_basis.html) object(s) 
--  In restart mode, `outWaveFunctionProjection` also contains a handful of additional fields relevant for run\-time calculations. These fields are saved in the MATALB restart file but removed upon completion of the TDSE propagation. 
+-  The structure also retains a copy of the projection basis as [`QMol_disc_basis`](./QMol_disc_basis) object(s) 
+-  In restart mode, `outWaveFunctionProjection` also contains a handful of additional fields relevant for run\-time calculations. These fields are saved in the MATLAB restart file but removed upon completion of the TDSE propagation. 
 
 ### `outOutputFunction (oF)`
 
 Result of the installable output function of the wave functions `[ [] | structure ]`
 
--  TDSE propagation that do not define an installabe output function of the orbitals (`saveOutputFunction` `= []` ) leave `outOutputFunction` empty. Otherwise 
+-  TDSE propagation that do not define an installable output function of the orbitals (`saveOutputFunction = []` ) leave `outOutputFunction` empty. Otherwise 
 -  `outOutputFunction.time` defines the precise times at which the result of the output function is saved 
--  `outOutputFunction.result` contains the results of the output function. If the installable function returns a scalar or a column vector, `outOutputFunction.result` is a `N-by-numel(outOutputFunction.time)` matrix with `N` the numer of elements in the output. Otherwise, `outOutputFunction.result` is an `M-by-numel(outOutputFunction.time)` array with `M` the size of the output. 
+-  `outOutputFunction.result` contains the results of the output function. If the installable function returns a scalar or a column vector, `outOutputFunction.result` is a `N-by-numel(outOutputFunction.time)` matrix with `N` the number of elements in the output. Otherwise, `outOutputFunction.result` is an `M-by-numel(outOutputFunction.time)` array with `M` the size of the output. 
 -  `outOutputFunction.shape` contains the shape of the output function (`N` or `M`, as defined in the previous bullet point). 
 
 ### `outRestart (oRest)`
@@ -486,25 +482,25 @@ Support for enabling restart of the TDSE propagation `[ [] (default) | structure
 
 ## Other hidden class properties
 
-`QMol_TDSE` defines a handful of additional hidden properties used for the time propagation. These properties cannot be edited with the `set` method, nor by any function outisde of the object (`SetAccess=protected` attribute).
+`QMol_TDSE` defines a handful of additional hidden properties used for the time propagation. These properties cannot be edited with the `set` method, nor by any function outside of the object (`SetAccess=protected` attribute).
 
 ### `SE`
 
-Schrodinger\-equation\-model object  `[ [] (default) |` [`QMol_SE`](./QMol_SE.html) `handle object ]` 
+Schrödinger\-equation\-model object  `[ [] (default) |` [`QMol_SE`](./QMol_SE) `handle object ]` 
 
--  This is a copy of the [Schrodinger\-equation\-model](./SE.html) handle object passed to `initialize`.  
+-  This is a copy of the [Schrödinger\-equation\-model](./SE) handle object passed to `initialize`.  
 
 ### `tspan`
 
 Propagation time vector `[ [] (default) | vector ]` 
 
--  After the class is `initialize`d, it is defined as `uniquetol([obj.``T``(1):obj.``dt``:obj.``T``(end), obj.``T``(end)],1e-10,'DataScale',1)` 
+-  After the class is `initialize`d, it is defined as `uniquetol([obj.T(1):obj.dt:obj.T(end), obj.T(end)],1e-10,'DataScale',1)` 
 
 ### `iref`
 
 Indexes of `tspan` matching the input time vector `T` `[ [] (default) | index vector ]`
 
--  After the class is `initialize`d, it is defined as `getOutputIndex``(``T``)` 
+-  After the class is `initialize`d, it is defined as `getOutputIndex(T)` 
 
 ### `restart`
 
@@ -560,7 +556,7 @@ This is the common `clear` method available to all classes throughout the QMol\-
 
 ## Initializing the object
 
-`QMol_TDSE` defines a main `initialize` interface (with public access attribute) and a suite of individual initaialization properties (with protected access attributes) for each of the output results.
+`QMol_TDSE` defines a main `initialize` interface (with public access attribute) and a suite of individual initialization properties (with protected access attributes) for each of the output results.
 
 ### `initialize`
 
@@ -570,7 +566,7 @@ Initialize a TDSE\-model object without allocating the output\-result structures
 obj.initialize(SE);
 ```
 
--  `SE` is the [Schrodinger\-equation\-model](./SE.html) handle object, *i.e.*, [`QMol_SE`](./QMol_SE.html), that describes the Schrodinger\-equation systems to propagate. 
+-  `SE` is the [Schrödinger\-equation\-model](./SE) handle object, *i.e.*, [`QMol_SE`](./QMol_SE), that describes the Schrödinger\-equation systems to propagate. 
 -  For developers: `initialize` also has a specific interface when called from the `propagate` method that initializes the absorbing boundaries (if any) and determines whether the output\-result structures should be initialized too. Overloading classes should avoid redefining `initialize`; If the overloading class needs to perform some initialization (at the beginning of a TDSE propagation or upon restart), overload the `initializeChildren` method instead. 
 
 ### `initializeChildren`
@@ -602,8 +598,8 @@ ind = obj.getOutputIndex(t);
 ```
 
 -  Vector `t = [t_1, t_2, ___ ]`  returns the indexes of the iteration time steps closest to the listed times `t_1`, `t_2`, ...  
--  Scalar `t` > 0 returns the indexes of the iteration time steps closest to the time sampling `time``(1)`, `time``(1)+t`, `time`\texttt{(1)+2\*t}, ... for forward time propagations and `time``(1)`, `time``(1)-t`, `time`\texttt{(1)\-2\*t}, ... for backward ones 
--  Integer `t` < 0 returns the indexes of the iteration time steps of `time``(1)`, `time``(1)-``timeStep`\texttt{\*t}, `time``(1)-2\`*`timeStep`\texttt{\*t}, ... for forward time propagations and `time``(1)`, `time``(1)+``timeStep`\texttt{\*t}, `time``(1)+2\`*`timeStep`\texttt{\*t}, ... for backward ones 
+-  Scalar `t` > 0 returns the indexes of the iteration time steps closest to the time sampling `time(1)`, `time(1)+t`, `time(1)+2*t`, ... for forward time propagations and `time(1)`, `time(1)-t`, `time(1)-2*t`, ... for backward ones 
+-  Integer `t` < 0 returns the indexes of the iteration time steps of `time(1)`, `time(1)-timeStep*t`, `time(1)-2*timeStep*t`, ... for forward time propagations and `time(1)`, `time(1)+timeStep*t`, `time(1)+2*timeStep*t`, ... for backward ones 
 ```matlab
 ind = obj.getOutputIndex('all');
 ```
@@ -720,10 +716,10 @@ Cleanup the `outWaveFunction` and `outWaveFunctionProjection` structures at the 
 obj.setOutputWaveFunction('clean');
 ```
 
-setOutputWaveFunction should not be called in restart mode (all relevant parameters should be saved with the `QMol_TDSE` object in the restart MATLAB file).
+`setOutputWaveFunction` should not be called in restart mode (all relevant parameters should be saved with the `QMol_TDSE` object in the restart MATLAB file).
 
 
-setOutputWaveFunction is implementation dependent and must be defined by each overloading TDSE propagation classes \-\- see the required signature and behavior below.
+`setOutputWaveFunction` is implementation dependent and must be defined by each overloading TDSE propagation classes \-\- see the required signature and behavior below.
 
 ### `setOutputRestart`
 
@@ -761,7 +757,7 @@ mem = obj.getMemoryProfile;
 mem = obj.getMemoryProfile(false);
 ```
 
--  The object must be `initialize`d for the memory footprint evaluation. If not arleady, `getMemoryProfile` initializes the `SE` model object. 
+-  The object must be `initialize`d for the memory footprint evaluation. If not already, `getMemoryProfile` initializes the `SE` model object. 
 -  The estimate includes (1) `SE` model, (2) TDSE propagator, and (3) output results. Note that all these components may not be used in actual simulations and the memory estimate tries to be conservative. On the other hand, it only includes the discretization of member components on the domain grid and ignores other (small) properties. 
 -  The output `mem` is the estimated size in bytes. 
 
@@ -773,7 +769,7 @@ mem = obj.getMemoryProfile(true);
 
 ### `showDocumentation`
 
-Display the run\-time documentation for the specific configuration of a `QMol_TDSE` object, wich must have been `initialize`d beforehand
+Display the run\-time documentation for the specific configuration of a `QMol_TDSE` object, which must have been `initialize`d beforehand
 
 ```matlab
 obj.showDocumentation;
@@ -792,13 +788,13 @@ The run\-time documentation performs the following steps
 ## TDSE propagation
 ### `propagate`
 
-Propagate the TDSE dynamics starting from a Schrodinger\-equation model object (from scratch)
+Propagate the TDSE dynamics starting from a Schrödinger\-equation model object (from scratch)
 
 ```matlab
 obj.propagate(SE);
 ```
 
--  `SE` is the [Schrodinger\-equation\-model](./SE.html) handle object, *i.e.*, [`QMol_SE`](./QMol_SE.html), that describes the Schrodinger\-equation systems to propagate. 
+-  `SE` is the [Schrodinger\-equation\-model](./SE) handle object, *i.e.*, [`QMol_SE`](./QMol_SE), that describes the Schrödinger\-equation systems to propagate. 
 
 Restart a TDSE propagation
 
@@ -815,12 +811,12 @@ obj.saveOutputSE(obj,t);
 ```
 
 -  `t` is the current time when the saving is performed 
--  Each output file contains `SE` (Schrodinger\-equation\-model object), `t` (current time), and `externalField` (external field object) 
+-  Each output file contains `SE` (Schrödinger\-equation\-model object), `t` (current time), and `externalField` (external field object) 
 -  For developers: `saveOutputSE` is also responsible for updating the counter `obj.oSE.n` when it is called 
 
 ### `setOutputEnergy`
 
-Trigger the saving of the Schrodinger\-equation and wave function energies
+Trigger the saving of the Schrödinger\-equation and wave function energies
 
 ```matlab
 obj.saveOutputEnergy(k,t);
@@ -828,7 +824,7 @@ obj.saveOutputEnergy(k,t);
 
 -  `k` is the current time\-propagation step index 
 -  `t` is the current time when the saving is performed 
--  If requested, the Schrodinger equation energy calls getExternalFieldEnergy to get the contribution from any external field and autonomization variable 
+-  If requested, the Schrödinger equation energy calls getExternalFieldEnergy to get the contribution from any external field and autonomization variable 
 
 ### `saveOutputFunction`
 
