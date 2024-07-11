@@ -1,4 +1,3 @@
-
 # Tutorial 1: Schrödinger\-equation ground state 
 
 This tutorial walks through the process of setting up and calculating the Schrödinger\-equation ground state of a one\-dimensional hydrogen atom model.
@@ -8,13 +7,13 @@ This tutorial walks through the process of setting up and calculating the Schrö
 ## Table of Contents
 [Introduction](#introduction)
  
-[Setting up the Schrödinger\-equation system](#setting-up-the-schrödinger\-equation-system)
+[Setting up the Schrödinger\-equation system](#setting-up-the-schrodinger\-equation-system)
  
 &emsp;[Potential](#potential)
  
 &emsp;[Domain](#domain)
  
-&emsp;[Schrödinger\-equation model](#schrödinger\-equation-model)
+&emsp;[Schrödinger\-equation model](#schrodinger\-equation-model)
  
 [Ground\-State Calculation](#ground\-state-calculation)
  
