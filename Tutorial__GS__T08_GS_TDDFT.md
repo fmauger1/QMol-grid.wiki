@@ -1,4 +1,3 @@
-
 # Tutorial 7: Input parameters and output variables for time\-dependent density\-functional theory
 
 The interface for defining and changing input parameters, and recovering output results, in time\-dependent density\-functional theory (TDDFT) simulations is similar to the Schrödinger equation case. Here we summarize the main features of TDDFT simulations and refer to its [documentation page](https://github.com/fmauger1/QMol-grid/wiki/TDDFT) for more details. The documentation page also includes examples for each set of observable that can be calculated on the fly while the propagation is performed.
