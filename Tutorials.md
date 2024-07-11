@@ -1,4 +1,3 @@
-
 # Tutorials
 
 **By default and unless otherwise specified, all parameters in the QMol\-grid package are specified in atomic units.**
