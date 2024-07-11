@@ -1,4 +1,3 @@
-
 # Ground\-state Schrödinger\-equation (SE)
 
 Ground\-state Schrödinger equation corresponds to the lowest\-energy solution of the eigen\-value problem
