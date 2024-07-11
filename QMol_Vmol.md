@@ -1,8 +1,3 @@
-_**Warning: This page has not been fully converted yet. Links won't work and (some) equations won't show properly.**_
-
-
-
-
 # `QMol_Vmol`
 
 Parent class for all molecular\-potential objects.
@@ -17,7 +12,7 @@ Parent class for all molecular\-potential objects.
 
 Atomic centers in the molecule `[ cell (default []) ]`
 
--  `atom = {V1,V2,___}` Where each of the `V`s is a compatible atom\-like center ([pseudopotentials](./Pseudopotential.html)) 
+-  `atom = {V1,V2,___}` Where each of the `V`s is a compatible atom\-like center ([pseudopotentials](./Pseudopotential)) 
 ## Other properties
 
 These properties cannot be edited with the `set` method.
@@ -30,8 +25,8 @@ Whether the potential object is properly initialized. This is used throughout th
 
 Number of atomic centers in the object `[ positive integer (default []) ]`
 
--  This is defined as `numel(``atom``)`. 
--  Un\-initialized `QMol_DFT_Vext` objects, *i.e.*, `isInitialized` `== false` , have hempty `numberAtom.` 
+-  This is defined as `numel(atom)`. 
+-  Un\-initialized `QMol_DFT_Vext` objects, *i.e.*, `isInitialized == false` , have empty `numberAtom.` 
 # Class methods
 ## Creation
 
@@ -43,7 +38,7 @@ Classes overloading `QMol_suite` also inherit various methods to interface with 
 
 ### `set`
 
-`QMol_Vmol` inherits the `name-value` asignment for the molecular model properties from [`QMol_suite`](./QMol_suite.html).
+`QMol_Vmol` inherits the `name-value` assignment for the molecular model properties from [`QMol_suite`](./QMol_suite).
 
 ```matlab
 obj.set(name1,value1);
@@ -60,7 +55,7 @@ Reset the object and update the `isInitialized` flag to a `false`.
 obj.reset;
 ```
 
--  This also `reset`s all the `atom`\-like centers in the object, equivalent to the command `for k = 1:``nbA` `,` `atom``{k}.reset; end` 
+-  This also `reset`s all the `atom`\-like centers in the object, equivalent to the command `for k = 1:nbA , atom{k}.reset; end` 
 
 Overloaded reset methods can call the parent default feature following the template
 
@@ -104,7 +99,7 @@ obj.initialize([]);
 ```
 
 -  To avoid any mismatch in internal properties, `initialize` first `reset` the object before performing the initialization 
--  This initializes all the `atom`\-like centers in the object, equivalent to the command `for k = 1:``nbA` `,` `atom``{k}.initialize([]); end` 
+-  This initializes all the `atom`\-like centers in the object, equivalent to the command `for k = 1:nbA , atom{k}.initialize([]); end` 
 -  This is only provided for extended compatibility and will likely cause errors in simulations. Initialization with attaching a QMol\-grid theory object (next) is recommended. 
 
 Initialize a `QMol_Vmol` object with attaching a QMol\-grid theory object
@@ -113,7 +108,7 @@ Initialize a `QMol_Vmol` object with attaching a QMol\-grid theory object
 obj.initialize(QM);
 ```
 
--  This performs a similar initialization as previously, including `reset`, but with initializing each of the `atom`\-like centers with the QMol\-grid theory object. It is equivalent to the command `for k = 1:``nbA` `,` `atom``{k}.initialize(QM); end` 
+-  This performs a similar initialization as previously, including `reset`, but with initializing each of the `atom`\-like centers with the QMol\-grid theory object. It is equivalent to the command `for k = 1:nbA , atom{k}.initialize(QM); end` 
 ## `Run-time documentation`
 
 `QMol_Vmol` provides support for compact run\-time documentation of the molecular model.
@@ -127,7 +122,7 @@ ref = obj.showDocumentation;
 ```
 
 -  The output `ref` is a cell vector containing the list of references to be included in the bibliography. 
--  The run\-time documentation performs the following steps: (1) It call the implementation\-specific run\-time documentation with the propety `showDoc`. (2) It parses through the atom\-like centers listed in `atom`, and call their run\-time documentation to list the specific parameters for each of them. (3) For each type of pseudopotential used, call again the run\-time documentation to display their generic description. This ensures a full but compact description of the molecular model without repeating general properties of pseudopotentials that are used several times in the molecular model. 
+-  The run\-time documentation performs the following steps: (1) It call the implementation\-specific run\-time documentation with the property `showDoc`. (2) It parses through the atom\-like centers listed in `atom`, and call their run\-time documentation to list the specific parameters for each of them. (3) For each type of pseudopotential used, call again the run\-time documentation to display their generic description. This ensures a full but compact description of the molecular model without repeating general properties of pseudopotentials that are used several times in the molecular model. 
 # Overloading the class
 
 To define a specific implementation of molecular potential, overloading classes must define the following methods with the specified signature and attributes
@@ -167,7 +162,7 @@ end
 end
 ```
 
--  If no reference is cited, return `ref = {}` otherwise `ref = {'ref 1','ref 2',___}`, where each of the `ref` corresponds to the bibliographic code for the reference (generally of the form `'name_of_first_author publication_year'`) and is case insensitive \-\- see the [documentation page](./Documentation.html) for a list of citable references. 
+-  If no reference is cited, return `ref = {}` otherwise `ref = {'ref 1','ref 2',___}`, where each of the `ref` corresponds to the bibliographic code for the reference (generally of the form `'name_of_first_author publication_year'`) and is case insensitive \-\- see the [documentation page](./Documentation) for a list of citable references. 
 # Compatible atom\-like center (pseudopotentials) objects
 
 To be compatible with `QMol_Vmol`, atom\-like center (pseudopotentials) classes must define the following properties with the specified signatures
@@ -251,14 +246,14 @@ DV = obj.getPotentialDerivative(___);
 ```
 # Test suite
 
-For consistency with the rest of the QMol\-grid package, `QMol_Vmol` defines an associated test suite. Run the test suite for the class in normal or [summary mode](./Test_suite.html) respectively with
+For consistency with the rest of the QMol\-grid package, `QMol_Vmol` defines an associated test suite. Run the test suite for the class in normal or [summary mode](./Test_suite) respectively with
 
 ```matlab
 QMol_test.test('Vmol');
 QMol_test.test('-summary','Vmol');
 ```
 
-See [`QMol_test`](./QMol_test.html) for details regarding how to create a test suite for new classes.
+See [`QMol_test`](./QMol_test) for details regarding how to create a test suite for new classes.
 
 # Notes
--  `QMol_Vmol` was intorduced in version 01.00. 
+-  `QMol_Vmol` was introduced in version 01.00. 
