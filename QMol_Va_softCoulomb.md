@@ -18,7 +18,7 @@ The `QMol_Va_softCoulomb` class defines the following public get\-access propert
 
 ### `atom (name)`
 
-Name of the atomic pseusopotential `[ string (default []) ]`
+Name of the atomic pseudopotential `[ string (default []) ]`
 
 -  This name is displayed in the run\-time documentation. 
 ### `charge (Z)`
