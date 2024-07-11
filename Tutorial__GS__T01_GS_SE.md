@@ -7,13 +7,13 @@ This tutorial walks through the process of setting up and calculating the Schrö
 ## Table of Contents
 [Introduction](#introduction)
  
-[Setting up the Schrödinger\-equation system](#setting-up-the-schrodinger\-equation-system)
+[Setting up the Schrödinger\-equation system](#setting-up-the-schrödinger\-equation-system)
  
 &emsp;[Potential](#potential)
  
 &emsp;[Domain](#domain)
  
-&emsp;[Schrödinger\-equation model](#schrodinger\-equation-model)
+&emsp;[Schrödinger\-equation model](#schrödinger\-equation-model)
  
 [Ground\-State Calculation](#ground\-state-calculation)
  
