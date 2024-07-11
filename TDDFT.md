@@ -1,4 +1,3 @@
-
 # Time\-dependent density\-functional theory (TDDFT)
 
 The QMol\-grid package uses the Kohn\-Sham formulation of time\-dependent density\-functional theory (TDDFT) \[Kohn 1965, Runge 1984\], where the evolution of the Kohn\-Sham orbitals, in atomic units, is described by the nonlinear system of partial differential equations
@@ -27,7 +26,7 @@ Absorbing boundaries emulate the exit from the simulation domain of outgoing wav
 -  [`QMol_TDDFT_abs_CAP`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_abs_CAP) enables absorbing boundaries using a complex absorbing potential (CAP) at the edges of the domain 
 -  [`QMol_TDDFT_abs_mask`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_abs_mask) enables absorbing boundaries using a mask function at the edges of the domain 
 ## Memory profiler
-
+ 
 The choice of the DFT model together with the set of observables to save, and how often, during the TDDFT propagation can greatly affect the memory resources required to carry out simulation
 
 -  [`QMol_DFT_profiler`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_profiler) provides estimates of the memory requirements for a given TDDFT simulation 
