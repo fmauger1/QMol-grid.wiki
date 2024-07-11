@@ -1,10 +1,6 @@
-_**Warning: This page has not been fully converted yet. Links won't work and (some) equations won't show properly.**_
-
-
-
 # `QMol_TDSE_sympSplitOp`
 
-Parent class for time\-dependent Schrodinger\-equation (TDSE) propagators using a symplectic split\-operator scheme.
+Parent class for time\-dependent Schrödinger\-equation (TDSE) propagators using a symplectic split\-operator scheme.
 
 # Description
 
@@ -52,7 +48,7 @@ Parent class for time\-dependent Schrodinger\-equation (TDSE) propagators using 
 ### `splitMotif`
 
 Splitting motif `[ 'VTV' (default) | 'TVT' ]`
-
+ 
 -  Whether the splitting starts with applying the potential (`'VTV'`) or kinetic (`'TVT'`)  part of the Schrodinger\-equation Hamiltonian. 
 
 ### `externalFieldGauge (EFG)`
@@ -137,7 +133,7 @@ Number of wave functions.
 
 ### `dv`
 
-Grid\-discretization symplex volume (`SE.disc.dx` in 1D, `SE.disc.dx`\*`SE.disc.dy` in 2D, and `SE.disc.dx`\*`SE.disc.dy`\*`SE.disc.dz` in 3D)
+Grid\-discretization symplex volume (`SE.disc.dx` in 1D, `SE.disc.dx*SE.disc.dy` in 2D, and `SE.disc.dx*SE.disc.dy*SE.disc.dz` in 3D)
 
 ### `pWfcn`
 
@@ -170,7 +166,7 @@ Z\-direction position operator (in 3D only)
 If no specific gauge is specified with `externalFieldGauge`, the selected gauge is
 
 -  Length gauge if `externalField.electricField` is a function handle, otherwise 
--  Velocity gauge if e`xternalField.potentialVector` is a function handle, otherwise 
+-  Velocity gauge if `externalField.potentialVector` is a function handle, otherwise 
 -  Length gauge if `externalField.electricField` is a `griddedInterpolant`, otherwise 
 -  Velocity gauge if `externalField.potentialVector` is a `griddedInterpolant`, otherwise 
 -  Field free (ignore any input field) 
@@ -179,15 +175,15 @@ If no specific gauge is specified with `externalFieldGauge`, the selected gauge 
 
 Depending on the types of input, not all provided external\-field may be used in the simulations. For the potential vector and electric field: 
 
--  If both are provided as function handles, then `externalField.electricField` and e`xternalField.potentialVector` are called whenever the values for the potential vector or electric field are required. Note that the TDSE propagator does not check whether the provided potential vector and electric field are consistent with each other ( $E(t)=-\partial_t A(t)$ ) and providing non\-matching components will likely result in erroneous results. Otherwise, 
+-  If both are provided as function handles, then `externalField.electricField` and `externalField.potentialVector` are called whenever the values for the potential vector or electric field are required. Note that the TDSE propagator does not check whether the provided potential vector and electric field are consistent with each other ($`E(t)=-\partial_t A(t)`$) and providing non\-matching components will likely result in erroneous results. Otherwise, 
 -  If only one of them is provided as a function handle, then both the potential vector and electric field are computed from that same function handle (see below for details on how this is done). Otherwise, 
--  In the length gauge, if `externalField.electricField` is a `griddedInterpolant` then it is used to compute both the electric field and potential vector, otherwise e`xternalField.potentialVector` is used to compute them both. 
--  In the velocity gauge, if `externalField.potentialVector` is a `griddedInterpolant` then it is used to compute both the electric field and potential vector, otherwise e`xternalField.electricField` is used to compute them both. 
+-  In the length gauge, if `externalField.electricField` is a `griddedInterpolant` then it is used to compute both the electric field and potential vector, otherwise `externalField.potentialVector` is used to compute them both. 
+-  In the velocity gauge, if `externalField.potentialVector` is a `griddedInterpolant` then it is used to compute both the electric field and potential vector, otherwise `externalField.electricField` is used to compute them both. 
 -  If none of the `externalField.electricField` and `externalField.potentialVector` are defined, the TDSE propagation is performed field free irrespective of the choice of `externalFieldGauge` and even if an `externalField.electricFieldDerivative` is defined. 
 
 The choice of ignoring some (interpolated) input fields is to ensure the self\-consistency of the TDSE dynamics, and associated observables, during the numerical propagation. To force using an interpolated field input, one can encapsulate it into a function handle `@(t) interpolatedField(t)`. 
 
-
+ 
 For the electric\-field derivative:
 
 -  If `externalField.electricFieldDerivative` is defined as a function handle, then `externalField.electricFieldDerivative` is called when the derivative of the electric field is required. 
@@ -195,7 +191,7 @@ For the electric\-field derivative:
 
 
 Numerical computation of missing or ignored field components:
-
+ 
 -  Where required, the potential vector is computed from the electric field using a Simpson's 1/3 quadrature rule. 
 -  Where required, the electric field is computed from the potential vector using a second\-order centered finite difference with `diffDT` time step. 
 -  Where required, the electric field derivative is computed from the electric field or the potential vector using a second\-order centered finite difference with `diffDT` time step. 
@@ -203,7 +199,7 @@ Numerical computation of missing or ignored field components:
 ### Other initialization methods
 
 These methods are defined with a `protected` attribute
-
+ 
 -  `initializeChildren`: Initializes the symplectic split\-operator scheme 
 -  `setOutputExternalField`: Initializes and cleans up the external\-field ioformation appended to the output external structures. 
 -  `setOutputWaveFunction`: Initializes and cleans up the output structure in which the saved wave functions and their projection are saved 
@@ -211,13 +207,13 @@ These methods are defined with a `protected` attribute
 ## Run\-time documentation
 
 These methods are defined with a `protected` attribute
-
+ 
 -  `getMemoryProfileWaveFunction`: Estimates the memory footprint of saving the wave functions 
 -  `getMemoryProfilePropagator`: Estimates the memory footprint of the symplectic split\-operator propagator 
 -  `showDoc`: Displays the part of the run\-dime documentation describing the symplectic split\-operator scheme 
 
 ## TDSE propagation
-
+ 
 These methods are defined with a `protected` attribute
 
 -  `addOutputExternalField`: Adds the external driving\-field information to the named output structure. 
@@ -228,7 +224,7 @@ These methods are defined with a `protected` attribute
 # Enabling implementation\-specific symplectic split\-operator schemes
 
 To enable symplectic split\-operator schemes for a given implementation, one must implement a `QMol_TDSE_SSO` class overloading `QMol_TDSE_sympSplitOp` (`classdef QMol_TDSE_SSO < QMol_TDSE_sympSplitOp`) with the following signature and methods
-
+ 
 ```matlab
 methods (Access=protected)
 function saveOutputIonization(obj,K,t) %=====================================
@@ -304,18 +300,18 @@ end
 
 # Test suite
 
-For consistency with the rest of the QMol\-grid package, `QMol_TDSE_sympSplitOp` defines an associated test suite. Run the test suite for the class in normal or [summary mode](./Test_suite.html) respectively with
+For consistency with the rest of the QMol\-grid package, `QMol_TDSE_sympSplitOp` defines an associated test suite. Run the test suite for the class in normal or [summary mode](./Test_suite) respectively with
 
 ```matlab
 QMol_test.test('TDSE_sympSplitOp');
 QMol_test.test('-summary','TDSE_sympSplitOp');
 ```
 
-See [`QMol_test`](./QMol_test.html) for details regarding how to create a test suite for new classes.
+See [`QMol_test`](./QMol_test) for details regarding how to create a test suite for new classes.
 
 # References
 
 \[Mauger 2024\] F. Mauger, C. Chandre, M.B. Gaarde, K. Lopata, and K.J. Schafer, "Hamiltonian formulation and symplectic split\-operator schemes for time\-dependent density\-functional\-theory equations of electron dynamics in molecules," Communications in Nonlinear Science and Numerical Simulation 129, 107685 (2024).
 
 # Notes
--  `QMol_TDSE_sympSplitOp` was intorduced in version 01.20 
+-  `QMol_TDSE_sympSplitOp` was introduced in version 01.20 
