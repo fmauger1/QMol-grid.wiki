@@ -193,13 +193,13 @@ QMol_test.test('-summary','TDSE_abs_mask');
 Schrödinger\-equation\-model object  `[ [] (default) |` [`QMol_SE`](./QMol_SE) `handle object ]` 
 
 -  This is a copy of the [Schrödinger\-equation\-model](./SE) handle object passed to `initialize`.  
--  Un\-initialized `QMol_TDSE_abs_mask` objects, *i.e.*, `isInitialized == false` , have empty `SE`. 
+-  Un\-initialized `QMol_TDSE_abs_mask` objects, *i.e.*, `isInitialized == false`, have empty `SE`. 
 -  For practical reasons, `SE` is editable by [`QMol_SE`](./QMol_SE) classes. 
 ### `W`
 
 Discretization of the mask on the domain grid `[ [] (default) | vector ]`
 
--  Un\-initialized `QMol_TDSE_abs_mask` objects, *i.e.*, `isInitialized == false` , have empty `W`. 
+-  Un\-initialized `QMol_TDSE_abs_mask` objects, *i.e.*, `isInitialized == false`, have empty `W`. 
 # Notes
 
 The results displayed in this documentation page were generated using version 01.21 of the QMol\-grid package.
