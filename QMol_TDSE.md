@@ -778,7 +778,7 @@ obj.showDocumentation;
 The run\-time documentation performs the following steps
 
 -  Display the QMol\-grid package header (showing the kernel, external component versions) 
--  Call the TDSE\-propagator implementation\-specific run\-time documentation with the propety `showDoc`. 
+-  Call the TDSE\-propagator implementation\-specific run\-time documentation with the property `showDoc`. 
 -  Display the time\-propagation information 
 -  Display the list of output calculated and saved during the TDSE propagation 
 -  Display the bibliography associated with the list of cited references (from the previous steps) 
@@ -794,7 +794,7 @@ Propagate the TDSE dynamics starting from a Schrödinger\-equation model object 
 obj.propagate(SE);
 ```
 
--  `SE` is the [Schrodinger\-equation\-model](./SE) handle object, *i.e.*, [`QMol_SE`](./QMol_SE), that describes the Schrödinger\-equation systems to propagate. 
+-  `SE` is the [Schrödinger\-equation\-model](./SE) handle object, *i.e.*, [`QMol_SE`](./QMol_SE), that describes the Schrödinger\-equation systems to propagate. 
 
 Restart a TDSE propagation
 
@@ -881,9 +881,9 @@ end
 end
 ```
 
--  If no reference is cited, return `ref = {}` otherwise `ref = {'ref 1','ref 2',___}`, where each of the `ref` corresponds to the bibliographic code for the reference (generally of the form `'name_of_first_author publication_year'`) and is case insensitive \-\- see the [documentation page](./Documentation.html) for a list of citable references. 
+-  If no reference is cited, return `ref = {}` otherwise `ref = {'ref 1','ref 2',___}`, where each of the `ref` corresponds to the bibliographic code for the reference (generally of the form `'name_of_first_author publication_year'`) and is case insensitive \-\- see the [documentation page](./Documentation) for a list of citable references. 
 -  Note that only implementation\-specific properties should be covered here. All properties common to all TDSE propagators (*e.g.*, time step) are handled in the parent `QMol_TDSE` class run\-time documentation. 
--  Only document the TDSE propagator. If additional ouput are implemented, document those with the `docOutputChildren` method 
+-  Only document the TDSE propagator. If additional output are implemented, document those with the `docOutputChildren` method 
 
 ### `setOutputWaveFunction`
 
@@ -1012,7 +1012,7 @@ end
 end
 ```
 
--  `dt` is the value of the time step to be used and `t` the current time. Impementation\-specific TDSE propagators will often need to keep a copy of `dt` (as it may vady from `timeStep`). 
+-  `dt` is the value of the time step to be used and `t` the current time. Implementation\-specific TDSE propagators will often need to keep a copy of `dt` (as it may vary from `timeStep`). 
 -  `setTimeStep` is called at the very beginning of the TDSE propagation and 
 -  `setTimeStep` may also be called before performing the last iteration if a rescaling is required to reach the requested final time 
 
@@ -1105,8 +1105,8 @@ end
 end
 ```
 
--  `E` is the contribution to the Schrodinger\-equation\-functional energy from any external field. If not field is applied, or it does not contribute an explicit terms to the Schrodinger\-equation energy (*e.g.*, velocity Gauge dipole approximation), return `E = [0;0]` 
--  `DE` is the autonomization energy variable, which tracks how much energy is put into or withdrawn from the Schrodinger\-equation system 
+-  `E` is the contribution to the Schrödinger\-equation\-functional energy from any external field. If not field is applied, or it does not contribute an explicit terms to the Schrödinger\-equation energy (*e.g.*, velocity-gauge dipole approximation), return `E = [0;0]` 
+-  `DE` is the autonomization energy variable, which tracks how much energy is put into or withdrawn from the Schrödinger\-equation system 
 
 ### `saveOutputIonization`
 
@@ -1190,7 +1190,7 @@ end
 end
 ```
 
--  Use [`QMol_SE_profiler`](./QMol_SE_profiler.html)`.showMemoryFootprint` to display the memory foorprint of the propagator's components (when `opt == true`) 
+-  Use [`QMol_SE_profiler`](./QMol_SE_profiler)`.showMemoryFootprint` to display the memory footprint of the propagator's components (when `opt == true`) 
 -  `getMemoryProfilePropagator` should only list the memory footprint of the propagation part of the implementation\-specific class. Estimate of the memory footprint for the output results is handled with the `getMemoryProfileWaveFunction` and `getMemoryProfileChildren` properties. 
 -  The `SE` object is initialized when `getMemoryProfilePropagator` is called 
 
@@ -1212,7 +1212,7 @@ end
 end
 ```
 
--  Use [`QMol_SE_profiler`](./QMol_SE_profiler.html)`.showMemoryFootprint` to display the memory foorprint of saving the wave functions (when `opt == true`) 
+-  Use [`QMol_SE_profiler`](./QMol_SE_profiler)`.showMemoryFootprint` to display the memory footprint of saving the wave functions (when `opt == true`) 
 -  `getMemoryProfileWaveFunction` should only list the memory footprint of the requested wave functions. Estimate of the memory footprint for any additional implementation\-specific output results with `getMemoryProfileChildren`. 
 -  The `SE` object is initialized when `getMemoryProfileOrbitalDensity` is called 
 
@@ -1234,7 +1234,7 @@ end
 end
 ```
 
--  Use [`QMol_SE_profiler`](./QMol_SE_profiler.html)`.showMemoryFootprint` to display the memory foorprint of the additional outputs (when `opt == true`) 
+-  Use [`QMol_SE_profiler`](./QMol_SE_profiler)`.showMemoryFootprint` to display the memory footprint of the additional outputs (when `opt == true`) 
 -  `getMemoryProfileChildren` should only list the memory footprint of additional output defined by the implementation\-specific TDSE propagator. Estimate of the memory footprint for the wave function output results is handled with `getMemoryProfileOrbitalDensity` 
 -  The `SE` object is initialized when `getMemoryProfileChildren` is called 
 
@@ -1253,7 +1253,7 @@ end
 end
 ```
 
--  If no reference is cited, return `ref = {}` otherwise `ref = {'ref 1','ref 2',___}`, where each of the `ref` corresponds to the bibliographic code for the reference (generally of the form `'name_of_first_author publication_year'`) and is case insensitive \-\- see the [documentation page](./Documentation.html) for a list of citable references. 
+-  If no reference is cited, return `ref = {}` otherwise `ref = {'ref 1','ref 2',___}`, where each of the `ref` corresponds to the bibliographic code for the reference (generally of the form `'name_of_first_author publication_year'`) and is case insensitive \-\- see the [documentation page](./Documentation) for a list of citable references. 
 -  For consistency with the other output available to all TDSE propagators, only list the additional output that are being calculated during the TDSE propagation (following user\-defined properties). 
 -  Only implementation\-specific additional properties should be covered here. All properties common to all TDSE propagators (*e.g.*, time step) are handled in the parent `QMol_TDSE` class run\-time documentation. 
 -  Run\-time documentation for the implementation\-specific TDSE propagator is handled with `showDoc` and therefore should not be included here. 
@@ -1385,9 +1385,9 @@ end
 -  `t` is the current time when the saving is performed 
 -  `saveRestartChildren` is called at the end of a time\-step propagation (and the index `k` and time `t` have been updated accordingly before calling the function) 
 
-# Bourdary absorber
+# Boundary absorber
 
-TDSE propagators support both mask and complex absorbing bondary conditions. The template for absorbing boundayr classes is
+TDSE propagators support both mask and complex absorbing boundary conditions. The template for absorbing boundary classes is
 
 ```matlab
 classdef QMol_SE_absorber < QMol_suite
@@ -1492,12 +1492,12 @@ end
 end
 ```
 
--  Upon initialization, the class shoud retain a copy of the `SE` object with the access\-right signature specified above (required for memory profiling) 
+-  Upon initialization, the class should retain a copy of the `SE` object with the access\-right signature specified above (required for memory profiling) 
 -  In the `initialize` method, `isFwd` indicates whether the TDSE propagation is is a forward (`true`) or backward (`false`) in time (to adjust the sign of the CAP) 
 
 ## Mask function
 
-Mask absorbers correspond to a given mask function that is multipled to the Kohn\-Sham orbitals after each propagation time step. Their signature is
+Mask absorbers correspond to a given mask function that is multiplied to the Kohn\-Sham orbitals after each propagation time step. Their signature is
 
 ```matlab
 function applyMask(obj,wfcn)
@@ -1511,11 +1511,11 @@ function V = getPotential(~,V)
 end
 ```
 
--  Even when no complex absorbing potential is defined, `getPotential` must still be defined, leaving the input Schrodinger\-equation potential untouched 
+-  Even when no complex absorbing potential is defined, `getPotential` must still be defined, leaving the input Schrödinger\-equation potential untouched 
 
 ## Complex absorbing potential (CAP)
 
-Complex absorbing potentials correspond to an imaginary component added to the Schrodinger\-equation potential that dampen the Kohn\-Sham orbitals at the boundaries. Their signature is
+Complex absorbing potentials correspond to an imaginary component added to the Schrödinger\-equation potential that dampen the Kohn\-Sham orbitals at the boundaries. Their signature is
 
 ```matlab
 function applyMask(~,~)
@@ -1531,18 +1531,18 @@ end
 ```
 
 -  Even when no mask is defined, `applyMask` must still be defined, doing nothing 
--  V is a compatible Schrodinger\-equation potential; use its `add` property to add the CAP 
+-  V is a compatible Schrödinger\-equation potential; use its `add` property to add the CAP 
 
 # Test suite
 
-For consistency with the rest of the QMol\-grid package, `QMol_TDSE` defines an associated test suite. Run the test suite for the class in normal or [summary mode](./Test_suite.html) respectively with
+For consistency with the rest of the QMol\-grid package, `QMol_TDSE` defines an associated test suite. Run the test suite for the class in normal or [summary mode](./Test_suite) respectively with
 
 ```matlab
 QMol_test.test('TDSE');
 QMol_test.test('-summary','TDSE');
 ```
 
-See [`QMol_test`](./QMol_test.html) for details regarding how to create a test suite for new classes.
+See [`QMol_test`](./QMol_test) for details regarding how to create a test suite for new classes.
 
 # Notes
--  `QMol_TDSE` was intorduced in version 01.20  
+-  `QMol_TDSE` was introduced in version 01.20  
