@@ -17,8 +17,6 @@ Parent class for time\-dependent Schrödinger\-equation (TDSE) propagators using
  
 &emsp;[Other hidden class properties](#other-hidden-class-properties)
  
-&emsp;&emsp;[uA](#ua)
- 
 [Class methods](#class-methods)
  
 &emsp;[Initializing the object](#initializing-the-object)
@@ -99,7 +97,7 @@ Current time step in propagator
 
 Field gauge: `0` ignores any field, `1` uses the length gauge, and `2` uses the velocity gauge
 
-### uA
+### `uA`
 
 Whether to use `EF.potentialVector` to get the potential vector (`true`) or compute it from the electric field (`false`), where relevant
 
