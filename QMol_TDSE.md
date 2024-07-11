@@ -392,7 +392,7 @@ Result of dipole\-signal calculations during the TDSE propagation `[ [] | struct
 -  TDSE propagation that do not compute the dipole signal (`saveDipole = false` ) leave `outDipole` empty. Otherwise 
 -  `outDipole.time` defines the precise times at which the dipole signal is computed 
 -  `outDipole.waveFunction_x` contains the dipole signal for selected wave functions. The indexes of the wave functions associated with each of these are included in `outDipole.indexWaveFunction` 
--  In restart mode, `outDipole` also contains a handful of additional fields relevant for run\-time calculations. These fields are saved in the MATALB restart file but removed upon completion of the TDSE propagation. 
+-  In restart mode, `outDipole` also contains a handful of additional fields relevant for run\-time calculations. These fields are saved in the MATLAB restart file but removed upon completion of the TDSE propagation. 
 
 ### `outDipoleVelocity (oVel)`
 
@@ -401,7 +401,7 @@ Result of dipole\-velocity\-signal calculations during the TDSE propagation `[ [
 -  TDSE propagation that do not compute the dipole signal (`saveDipoleVelocity = false` ) leave `outDipoleVelocity` empty. Otherwise 
 -  `outDipoleVelocity.time` defines the precise times at which the dipole velocity signal is computed 
 -  `outDipoleVelocity.waveFunction_x` contains the dipole signal for selected wave functions. The indexes of the wave functions associated with each of these are included in `outDipoleVelocity.indexWaveFunction` 
--  In restart mode, `outDipoleVelocity` also contains a handful of additional fields relevant for run\-time calculations. These fields are saved in the MATALB restart file but removed upon completion of the TDSE propagation. 
+-  In restart mode, `outDipoleVelocity` also contains a handful of additional fields relevant for run\-time calculations. These fields are saved in the MATLAB restart file but removed upon completion of the TDSE propagation. 
 
 ### `outDipoleAcceleration (oAcc)`
 
@@ -410,7 +410,7 @@ Result of dipole\-acceleration\-signal calculations during the TDSE propagation 
 -  TDSE propagation that do not compute the dipole signal (`saveDipoleAcceleration = false` ) leave `outDipoleAcceleration` empty. Otherwise 
 -  `outDipoleAcceleration.time` defines the precise times at which the dipole acceleration signal is computed 
 -  `outDipoleVelocity.waveFunction_x` contains the dipole signal for selected wave functions. The indexes of the wave functions associated with each of these are included in `outDipoleAcceleration.indexWaveFunction` 
--  In restart mode, `outDipoleAcceleration` also contains a handful of additional fields relevant for run\-time calculations. These fields are saved in the MATALB restart file but removed upon completion of the TDSE propagation. 
+-  In restart mode, `outDipoleAcceleration` also contains a handful of additional fields relevant for run\-time calculations. These fields are saved in the MATLAB restart file but removed upon completion of the TDSE propagation. 
 
 ### `outEnergySE (oESE)`
 
@@ -442,7 +442,7 @@ Result of the ionization calculations during the TDSE propagation `[ [] | struct
 -  TDSE propagation that do track ionization (`saveIonization = false` ) leave `outIonization` empty. Otherwise 
 -  `outIonization.time` defines the precise times at which the ionization is computed 
 -  `outIonization.waveFunction` contains the ionization for the selected wave functions. The indexes of the wave functions associated with each of these are included in `outIonization.indexWaveFunction` 
--  In restart mode, `outIonization` also contains a handful of additional fields relevant for run\-time calculations. These fields are saved in the MATALB restart file but removed upon completion of the TDSE propagation. 
+-  In restart mode, `outIonization` also contains a handful of additional fields relevant for run\-time calculations. These fields are saved in the MATLAB restart file but removed upon completion of the TDSE propagation. 
 
 ### `outWaveFunction (oWfcn)`
 
@@ -452,7 +452,7 @@ Wave functions during the TDSE propagation `[ [] | structure ]`
 -  The specific shape of the saved wave functions is implementation dependent \-\- see the corresponding documentation for details. At minimum, each implementation defines 
 -  `outWaveFunction.time` defines the precise times at which the wave functions are saved 
 -  `outWaveFunction.waveFunction` contains the saved wave functions and `outWaveFunction.indexWaveFunction` the corresponding wave\-function indexes 
--  In restart mode, `outWaveFunction` also contains a handful of additional fields relevant for run\-time calculations. These fields are saved in the MATALB restart file but removed upon completion of the TDSE propagation. 
+-  In restart mode, `outWaveFunction` also contains a handful of additional fields relevant for run\-time calculations. These fields are saved in the MATLAB restart file but removed upon completion of the TDSE propagation. 
 
 ### `outWaveFunctionProjection (oWfcnP)`
 
