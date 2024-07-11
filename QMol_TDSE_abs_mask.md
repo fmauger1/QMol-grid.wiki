@@ -1,13 +1,10 @@
-_**Warning: This page has not been fully converted yet. Links won't work and (some) equations won't show properly.**_
-
-
 # `QMol_TDSE_abs_mask`
 
 Absorbing boundaries using a mask function at the edges of the discretization domain.
 
 # Description
 
-Use `QMol_TDSE_abs_mask` to describe absorbing boundaries with a mask function. After each [TDSE](./TDSE.html) propagation time step, the wave functions in the attached [Schrödinger\-equation model](./SE.html) are multiplied by the mask function. 
+Use `QMol_TDSE_abs_mask` to describe absorbing boundaries with a mask function. After each [TDSE](./TDSE) propagation time step, the wave functions in the attached [Schrödinger\-equation model](./SE) are multiplied by the mask function. 
 
 # Class properties
 ## Mask function
@@ -20,14 +17,14 @@ Length of the absorbing region at the edges of the domain discretization `[ posi
 
 -  Scalar `length` defines a mask function with the same length on both sides of the discretization domain. 
 -  `length = [L_left, L_right]` independently specifies the mask function length on each side of the domain. 
--  Note: The mask function is defined inward from the two ends of the [Schrödinger\-equation model](./SE.html) discretization domain, which should therefore budget for this. 
+-  Note: The mask function is defined inward from the two ends of the [Schrödinger\-equation model](./SE) discretization domain, which should therefore budget for this. 
 ### `shape`
 
 Shape of the mask function `[ 'cos^1/8' (default) | 'cos^2' | function handle ]`
 
 -  `'cos^1/8'` uses a $\cos^{1/8}$ \-shaped mask function. 
 -  `'cos^2'` uses a $\cos^2$ \-shaped mask function. 
--  A function handle enables user\-defined mask function, with the signature `@(x) fun(x)`, where `fun(0)=1` and `fun(1)=0` return the values for the mask function at the beginning and end of the absorbing domain, respectively (the absorbing domain at the two ends of the discretization domain are linearly mapped to the segment `[0 1]` when calling the mask function). 
+-  A function handle enables user\-defined mask function, with the signature `@(x) fun(x)`, where `fun(0)=1` and `fun(1)=0`, returns the values for the mask function at the beginning and end of the absorbing domain, respectively (the absorbing domain at the two ends of the discretization domain are linearly mapped to the segment `[0 1]` when calling the mask function). 
 ## Other properties
 
 These properties cannot be edited with the `set` method.
@@ -99,7 +96,7 @@ Initialize a `QMol_TDSE_abs_mask` object and set the `isInitialized` flag to `tr
 obj.initialize(SE);
 ```
 
--  `SE` is the [Schrödinger\-equation\-model](./SE.html) handle object, *i.e.*, [`QMol_SE`](./QMol_SE.html), begin propagated in the [TDSE](./TDSE.html) simulation. 
+-  `SE` is the [Schrödinger\-equation\-model](./SE) handle object, *i.e.*, [`QMol_SE`](./QMol_SE), begin propagated in the [TDSE](./TDSE) simulation. 
 -  To avoid any mismatch in internal properties, `initialize` first `reset` the object before performing the initialization. 
 -  For developers: For compatibility with complex\-absorbing\-potential absorbers, the method also supports `obj.initialize(SE,isFwd)`, where `isFwd` specifies forward vs backward time propagation but is ignored. 
 ## `Run-time documentation`
@@ -143,10 +140,10 @@ Apply the mask function to a set of wave functions
 obj.applyMask(wfcn);
 ```
 
--  This multiplies each wave function in the object `wfcn` by the mask function (formally equivalent to in place $\psi (x)\gets \mathcal{W}(x)\,\psi (x)$ , where $\mathcal{W}$ is the mask function). 
+-  This multiplies each wave function in the object `wfcn` by the mask function (formally equivalent to in place $`\psi (x)\gets \mathcal{W}(x)\,\psi (x)`$ , where $`\mathcal{W}`$ is the mask function). 
 # Examples
 
-Create a discretization domain and minimal [`Schrödinger-equation`\-model](./SE.html) object.
+Create a discretization domain and minimal [`Schrödinger-equation`\-model](./SE) object.
 
 ```matlab
 disc = QMol_disc('xspan',-20:.1:25);
@@ -180,7 +177,7 @@ ABC.getMemoryProfile(true);
 ```
 # Test suite
 
-Run the test suite for the class in normal or [summary mode](./Test_suite.html) respectively with
+Run the test suite for the class in normal or [summary mode](./Test_suite) respectively with
 
 ```matlab
 QMol_test.test('TDSE_abs_mask');
@@ -189,20 +186,20 @@ QMol_test.test('-summary','TDSE_abs_mask');
 # For developers
 ## Other hidden class properties
 
-`QMol_TDSE_abs_mask` defines a handful of additional transient/constant and hidden properties to facilitate and speed up computations. These properties cannot be edited with the `set` method, nor by any function outisde of the object (`SetAccess=private` attribute).
+`QMol_TDSE_abs_mask` defines a handful of additional transient/constant and hidden properties to facilitate and speed up computations. These properties cannot be edited with the `set` method, nor by any function outside of the object (`SetAccess=private` attribute).
 
 ### `SE`
 
-Schrodinger\-equation\-model object  `[ [] (default) |` [`QMol_SE`](./QMol_SE.html) `handle object ]` 
+Schrödinger\-equation\-model object  `[ [] (default) |` [`QMol_SE`](./QMol_SE) `handle object ]` 
 
--  This is a copy of the [Schrodinger\-equation\-model](./SE.html) handle object passed to `initialize`.  
--  Un\-initialized `QMol_TDSE_abs_mask` objects, *i.e.*, `isInitialized` `== false` , have empty `SE.` 
--  For practical reasons, `SE` is editable by [`QMol_SE`](./QMol_SE.html) classes. 
+-  This is a copy of the [Schrödinger\-equation\-model](./SE) handle object passed to `initialize`.  
+-  Un\-initialized `QMol_TDSE_abs_mask` objects, *i.e.*, `isInitialized == false` , have empty `SE`. 
+-  For practical reasons, `SE` is editable by [`QMol_SE`](./QMol_SE) classes. 
 ### `W`
 
 Discretization of the mask on the domain grid `[ [] (default) | vector ]`
 
--  Un\-initialized `QMol_TDSE_abs_mask` objects, *i.e.*, `isInitialized` `== false` , have empty `W.` 
+-  Un\-initialized `QMol_TDSE_abs_mask` objects, *i.e.*, `isInitialized == false` , have empty `W`. 
 # Notes
 
 The results displayed in this documentation page were generated using version 01.21 of the QMol\-grid package.
