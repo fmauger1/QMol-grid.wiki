@@ -27,7 +27,7 @@ Depth, $V_0$ in Eq. (1), of the Gaussian pseudopotential `[ scalar (default 1) ]
 
 ### `potentialWidth (s)`
 
-Width, $s$ in Eq. (1), of the Gaussian pseudopotential `[ scalar (default 2) ]`
+Width, $\sigma$ in Eq. (1), of the Gaussian pseudopotential `[ scalar (default 2) ]`
 
 ### `position (X0)`
 
