@@ -14,16 +14,16 @@
 - [`QMol_DFT_spinPol`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_spinPol)
 - [`QMol_DFT_spinRes`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_spinRes)
 - [`QMol_DFT_Vc_LDA_soft`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vc_LDA_soft)
-<!-- - [`QMol_DFT_Vext`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vext) -->
-<!-- - [`QMol_DFT_Vh_conv`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vh_conv) -->
-<!-- - [`QMol_DFT_Vh_fft`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vh_fft) -->
-<!-- - [`QMol_DFT_Vks`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vks) -->
-<!-- - [`QMol_DFT_Vks_basis`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vks_basis) -->
-<!-- - [`QMol_DFT_Vks_grad`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vks_grad) -->
-<!-- - [`QMol_DFT_Vx_LDA_exp`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vx_LDA_exp) -->
-<!-- - [`QMol_DFT_Vx_LDA_soft`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vx_LDA_soft) -->
-<!-- - [`QMol_DFT_Vx_XX_conv`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vx_XX_conv) -->
-<!-- - [`QMol_DFT_Vx_XX_fft`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vx_XX_fft) -->
+- [`QMol_DFT_Vext`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vext)
+- [`QMol_DFT_Vh_conv`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vh_conv)
+- [`QMol_DFT_Vh_fft`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vh_fft)
+- [`QMol_DFT_Vks`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vks)
+- [`QMol_DFT_Vks_basis`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vks_basis)
+- [`QMol_DFT_Vks_grad`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vks_grad)
+- [`QMol_DFT_Vx_LDA_exp`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vx_LDA_exp)
+- [`QMol_DFT_Vx_LDA_soft`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vx_LDA_soft)
+- [`QMol_DFT_Vx_XX_conv`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vx_XX_conv)
+- [`QMol_DFT_Vx_XX_fft`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT_Vx_XX_fft)
 
 </details>
 
@@ -36,13 +36,13 @@ $~~$ [Hartree-Fock theory (HF)](https://github.com/fmauger1/QMol-grid/wiki/HF)
 <details open>
 <summary><a href="https://github.com/fmauger1/QMol-grid/wiki/SE">Schrödinger equation (SE)</a></summary>
 
-<!-- - [`QMol_SE`](https://github.com/fmauger1/QMol-grid/wiki/QMol_SE) -->
-<!-- - [`QMol_SE_eigs`](https://github.com/fmauger1/QMol-grid/wiki/QMol_SE_eigs) -->
-<!-- - [`QMol_SE_eig_basis`](https://github.com/fmauger1/QMol-grid/wiki/QMol_SE_eig_basis) -->
-<!-- - [`QMol_SE_profiler`](https://github.com/fmauger1/QMol-grid/wiki/QMol_SE_profiler) -->
-<!-- - [`QMol_SE_V`](https://github.com/fmauger1/QMol-grid/wiki/QMol_SE_V) -->
-<!-- - [`QMol_SE_wfcn`](https://github.com/fmauger1/QMol-grid/wiki/QMol_SE_wfcn) -->
-<!-- - [`QMol_SE_wfcn_basis`](https://github.com/fmauger1/QMol-grid/wiki/QMol_SE_wfcn_basis) -->
+- [`QMol_SE`](https://github.com/fmauger1/QMol-grid/wiki/QMol_SE)
+- [`QMol_SE_eigs`](https://github.com/fmauger1/QMol-grid/wiki/QMol_SE_eigs)
+- [`QMol_SE_eig_basis`](https://github.com/fmauger1/QMol-grid/wiki/QMol_SE_eig_basis)
+- [`QMol_SE_profiler`](https://github.com/fmauger1/QMol-grid/wiki/QMol_SE_profiler)
+- [`QMol_SE_V`](https://github.com/fmauger1/QMol-grid/wiki/QMol_SE_V)
+- [`QMol_SE_wfcn`](https://github.com/fmauger1/QMol-grid/wiki/QMol_SE_wfcn)
+- [`QMol_SE_wfcn_basis`](https://github.com/fmauger1/QMol-grid/wiki/QMol_SE_wfcn_basis)
 
 </details>
 
@@ -51,12 +51,12 @@ $~~$ [Hartree-Fock theory (HF)](https://github.com/fmauger1/QMol-grid/wiki/HF)
 <details open>
 <summary><a href="https://github.com/fmauger1/QMol-grid/wiki/TDDFT">Time-dependent density-functional theory (TDDFT)</a></summary>
 
-<!-- - [`QMol_TDDFT_abs_CAP`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_abs_CAP) -->
-<!-- - [`QMol_TDDFT_abs_mask`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_abs_mask) -->
-<!-- - [`QMol_TDDFT_SSO_2S`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_SSO_2S) -->
-<!-- - [`QMol_TDDFT_SSO_4BM`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_SSO_4BM) -->
-<!-- - [`QMol_TDDFT_SSO_4FR`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_SSO_4FR) -->
-<!-- - [`QMol_TDDFT_SSO_6BM`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_SSO_6BM) -->
+- [`QMol_TDDFT_abs_CAP`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_abs_CAP)
+- [`QMol_TDDFT_abs_mask`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_abs_mask)
+- [`QMol_TDDFT_SSO_2S`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_SSO_2S)
+- [`QMol_TDDFT_SSO_4BM`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_SSO_4BM)
+- [`QMol_TDDFT_SSO_4FR`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_SSO_4FR)
+- [`QMol_TDDFT_SSO_6BM`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_SSO_6BM)
 
 </details>
 
@@ -65,12 +65,12 @@ $~~$ [Hartree-Fock theory (HF)](https://github.com/fmauger1/QMol-grid/wiki/HF)
 <details open>
 <summary><a href="https://github.com/fmauger1/QMol-grid/wiki/TDSE">Time-dependent Schrödinger equation (TDSE)</a></summary>
 
-<!-- - [`QMol_TDSE_abs_CAP`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE_abs_CAP) -->
-<!-- - [`QMol_TDSE_abs_mask`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE_abs_mask) -->
-<!-- - [`QMol_TDSE_SSO_2S`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE_SSO_2S) -->
-<!-- - [`QMol_TDSE_SSO_4BM`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE_SSO_4BM) -->
-<!-- - [`QMol_TDSE_SSO_4FR`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE_SSO_4FR) -->
-<!-- - [`QMol_TDSE_SSO_6BM`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE_SSO_6BM) -->
+- [`QMol_TDSE_abs_CAP`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE_abs_CAP)
+- [`QMol_TDSE_abs_mask`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE_abs_mask)
+- [`QMol_TDSE_SSO_2S`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE_SSO_2S)
+- [`QMol_TDSE_SSO_4BM`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE_SSO_4BM)
+- [`QMol_TDSE_SSO_4FR`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE_SSO_4FR)
+- [`QMol_TDSE_SSO_6BM`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE_SSO_6BM)
 
 </details>
 
@@ -79,8 +79,8 @@ $~~$ [Hartree-Fock theory (HF)](https://github.com/fmauger1/QMol-grid/wiki/HF)
 <details open>
 <summary><a href="https://github.com/fmauger1/QMol-grid/wiki/Discretization">Discretization</a></summary>
 
-<!-- - [`QMol_disc`](https://github.com/fmauger1/QMol-grid/wiki/QMol_disc) -->
-<!-- - [`QMol_disc_basis`](https://github.com/fmauger1/QMol-grid/wiki/QMol_disc_basis) -->
+- [`QMol_disc`](https://github.com/fmauger1/QMol-grid/wiki/QMol_disc)
+- [`QMol_disc_basis`](https://github.com/fmauger1/QMol-grid/wiki/QMol_disc_basis)
 
 </details>
 
@@ -89,8 +89,8 @@ $~~$ [Hartree-Fock theory (HF)](https://github.com/fmauger1/QMol-grid/wiki/HF)
 <details open>
 <summary><a href="https://github.com/fmauger1/QMol-grid/wiki/Pseudopotential">Pseudopotentials</a></summary>
 
-<!-- - [`QMol_Va_Gaussian`](https://github.com/fmauger1/QMol-grid/wiki/QMol_Va_Gaussian) -->
-<!-- - [`QMol_Va_softCoulomb`](https://github.com/fmauger1/QMol-grid/wiki/QMol_Va_softCoulomb) -->
+- [`QMol_Va_Gaussian`](https://github.com/fmauger1/QMol-grid/wiki/QMol_Va_Gaussian)
+- [`QMol_Va_softCoulomb`](https://github.com/fmauger1/QMol-grid/wiki/QMol_Va_softCoulomb)
 
 </details>
 
@@ -99,7 +99,7 @@ $~~$ [Hartree-Fock theory (HF)](https://github.com/fmauger1/QMol-grid/wiki/HF)
 <details open>
 <summary><a href="https://github.com/fmauger1/QMol-grid/wiki/External_field">External field</a></summary>
 
-<!-- - [`QMol_extField_dipole`](https://github.com/fmauger1/QMol-grid/wiki/QMol_extField_dipole) -->
+- [`QMol_extField_dipole`](https://github.com/fmauger1/QMol-grid/wiki/QMol_extField_dipole)
 
 </details>
 
@@ -142,17 +142,17 @@ $~~$ [Test suite](https://github.com/fmauger1/QMol-grid/wiki/Test_suite)
 <details>
 <summary><a href="https://github.com/fmauger1/QMol-grid/wiki/for_developers">For developers</a></summary>
 
-<!-- - [`QMol_DFT`]`(https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT) -->
-<!-- - [`QMol_doc`](https://github.com/fmauger1/QMol-grid/wiki/QMol_doc) -->
-<!-- - [`QMol_info`](https://github.com/fmauger1/QMol-grid/wiki/QMol_info) -->
-<!-- - [`QMol_SEq`](https://github.com/fmauger1/QMol-grid/wiki/QMol_SEq) -->
-<!-- - [`QMol_suite`](https://github.com/fmauger1/QMol-grid/wiki/QMol_suite) -->
-<!-- - [`QMol_TDDFT`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT) -->
-<!-- - [`QMol_TDDFT_sympSplitOp`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_sympSplitOp) -->
-<!-- - [`QMol_TDSE`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE) -->
-<!-- - [`QMol_TDSE_sympSplitOp`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE_sympSplitOp) -->
-<!-- - [`QMol_test`](https://github.com/fmauger1/QMol-grid/wiki/QMol_test) -->
-<!-- - [`QMol_testInfo`](https://github.com/fmauger1/QMol-grid/wiki/QMol_testInfo) -->
-<!-- - [`QMol_Vmol`](https://github.com/fmauger1/QMol-grid/wiki/QMol_Vmol) -->
+- [`QMol_DFT`](https://github.com/fmauger1/QMol-grid/wiki/QMol_DFT)
+- [`QMol_doc`](https://github.com/fmauger1/QMol-grid/wiki/QMol_doc)
+- [`QMol_info`](https://github.com/fmauger1/QMol-grid/wiki/QMol_info)
+- [`QMol_SEq`](https://github.com/fmauger1/QMol-grid/wiki/QMol_SEq)
+- [`QMol_suite`](https://github.com/fmauger1/QMol-grid/wiki/QMol_suite)
+- [`QMol_TDDFT`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT)
+- [`QMol_TDDFT_sympSplitOp`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_sympSplitOp)
+- [`QMol_TDSE`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE)
+- [`QMol_TDSE_sympSplitOp`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDSE_sympSplitOp)
+- [`QMol_test`](https://github.com/fmauger1/QMol-grid/wiki/QMol_test)
+- [`QMol_testInfo`](https://github.com/fmauger1/QMol-grid/wiki/QMol_testInfo)
+- [`QMol_Vmol`](https://github.com/fmauger1/QMol-grid/wiki/QMol_Vmol)
 
 </details>
