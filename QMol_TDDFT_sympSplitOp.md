@@ -163,7 +163,7 @@ Z\-direction position operator (in 3D only)
 `QMol_TDDFT_sympSplitOp` is initialized via `QMol_TDDFT`'s call to the `initializeChildren` method, which sets the proper run\-time variables. Notably, when starting a TDDFT propagation from scratch (non restart mode), it
 
 -  Identifies the splitting motif, 
--  Moves any `potentialVector`, `electricField`, or `electricFieldDerivative` into the  
+-  Moves any `potentialVector`, `electricField`, or `electricFieldDerivative` into the external driving field object `externalField`.
 -  Identifies the gauge 
 -  Determines which (if any) external\-field components should be used in the propagation 
 
