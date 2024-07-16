@@ -1,6 +1,6 @@
 # `QMol_SEq`
 
-Parent class for Schrodinger equation (SE) model objects.
+Parent class for Schrödinger equation (SE) model objects.
 
 # Description
 
