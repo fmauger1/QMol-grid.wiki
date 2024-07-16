@@ -18,7 +18,7 @@ The `QMol_extField_dipole` class defines the following public get\-access proper
 
 Electric\-field component `[ [] (default) | function handle | griddedInterpolant ]`
 
--  Function handle should have the following signature `@(t) fun(t)` and return the value(s) of the electric field at the querried time(s) 
+-  Function handle should have the following signature `@(t) fun(t)` and return the value(s) of the electric field at the queried time(s) 
 -  `griddedInterpolant` enables arbitrary, non\-analytic, electric field definition 
 
 ### `electricFieldDerivative (DE)`
