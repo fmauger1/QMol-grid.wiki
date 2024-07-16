@@ -155,7 +155,7 @@ Z\-direction position operator (in 3D only)
 `QMol_TDSE_sympSplitOp` is initialized via `QMol_TDSE`'s call to the `initializeChildren` method, which sets the proper run\-time variables. Notably, when starting a TDSE propagation from scratch (non restart mode), it
 
 -  Identifies the splitting motif, 
--  Moves any `potentialVector`, `electricField`, or `electricFieldDerivative` into the  
+-  Moves any `potentialVector`, `electricField`, or `electricFieldDerivative` into the external driving field object `externalField`.
 -  Identifies the gauge 
 -  Determines which (if any) external\-field components should be used in the propagation 
 
