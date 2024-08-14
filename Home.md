@@ -63,7 +63,7 @@ Main reference for the QMol\-grid package:
 
 ```bibtex
 @unpublished{MAUGER202406,
-  title = {QMol-grid: {A MATLAB} package for quantum-mechanical simulations in atomic and molecular systems},
+  title = {{QMol-grid: A MATLAB} package for quantum-mechanical simulations in atomic and molecular systems},
   author = {Mauger, F. and Chandre, C.},
   year = {2024},
   URL = {https://arxiv.org/abs/2406.17938}
