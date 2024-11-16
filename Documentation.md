@@ -32,7 +32,7 @@ The documentation part of the QMol\-grid package enables dynamic compilation of 
 -  \[Kohn 1965\] W. Kohn and L.J. Sham, "Self\-Consistent Equations Including Exchange and Correlation Effects," Physical Review 140, A1133 (1965). 
 -  \[Legrand 2002\] C. Legrand, E. Suraud, and P.\-G. Reinhard, "Comparison of self\-interaction\-corrections for metal clusters," Journal of Physics B: Atomic, Molecular and Optical Physics 35, 1115 (2002). 
 -  \[Mauger 2024\] F. Mauger, C. Chandre, M.B. Gaarde, K. Lopata, and K.J. Schafer, "Hamiltonian formulation and symplectic split\-operator schemes for time\-dependent density\-functional\-theory equations of electron dynamics in molecules," Communications in Nonlinear Science and Numerical Simulation 129, 107685 (2024). 
--  \[Mauger 2024b\] F. Mauger and C. Chandre, "QMol\-grid: A MATLAB package for quantum\-mechanical simulations in atomic and molecular systems," arXiv:2406.17938 (2024). 
+-  \[Mauger 2024b\] F. Mauger and C. Chandre, "QMol-grid: A MATLAB package for quantum-mechanical simulations in atomic and molecular systems," SoftwareX 28, 101968 (2024).
 -  \[REF\] Missing reference. 
 
 References in the [`QMol_doc`](https://github.com/fmauger1/QMol-grid/wiki/QMol_doc) and [`QMol_info`](https://github.com/fmauger1/QMol-grid/wiki/QMol_info) classes are handled in a similar fashion. Future versions of the QMol\-grid package might move some of the reference from [`QMol_info`](https://github.com/fmauger1/QMol-grid/wiki/QMol_info) to [`QMol_doc`](https://github.com/fmauger1/QMol-grid/wiki/QMol_doc) without warning.
