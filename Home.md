@@ -59,14 +59,17 @@ For beginners, a few tutorials are available \-\- see the [tutorial](https://git
 
 Main reference for the QMol\-grid package:
 
--  F. Mauger and C. Chandre, "QMol\-grid: A MATLAB package for quantum\-mechanical simulations in atomic and molecular systems," arXiv:2406.17938 (2024). 
+-  F. Mauger and C. Chandre, *QMol-grid: A MATLAB package for quantum-mechanical simulations in atomic and molecular systems,* [SoftwareX 28, 101968 (2024)](https://doi.org/10.1016/j.softx.2024.101968)
 
 ```bibtex
-@unpublished{MAUGER202406,
-  title = {{QMol-grid: A MATLAB} package for quantum-mechanical simulations in atomic and molecular systems},
-  author = {Mauger, F. and Chandre, C.},
+@article{MAUGER2024101968,
+  title = {QMol-grid: A MATLAB package for quantum-mechanical simulations in atomic and molecular systems},
+  author = {Mauger, Fran\c{c}ois and Chandre, Cristel},
+  journal = {SoftwareX},
+  volume = {28},
+  pages = {101968},
   year = {2024},
-  URL = {https://arxiv.org/abs/2406.17938}
+  doi = {10.1016/j.softx.2024.101968}
 }
 ```
 
@@ -77,17 +80,12 @@ Specific references to selected features are listed in the (run\-time) [document
 
 ```bibtex
 @article{MAUGER2024107685,
-title = {Hamiltonian formulation and symplectic split-operator schemes for time-dependent density-functional-theory equations of electron dynamics in molecules},
-journal = {Communications in Nonlinear Science and Numerical Simulation},
-volume = {129},
-pages = {107685},
-year = {2024},
-issn = {1007-5704},
-doi = {https://doi.org/10.1016/j.cnsns.2023.107685},
-url = {https://www.sciencedirect.com/science/article/pii/S1007570423006068},
-author = {François Mauger and Cristel Chandre and Mette B. Gaarde and Kenneth Lopata and Kenneth J. Schafer},
-keywords = {Hamiltonian dynamics, Symplectic scheme, Time-dependent density-functional theory},
-abstract = {We revisit Kohn–Sham time-dependent density-functional theory (TDDFT) equations and show that they derive from a canonical Hamiltonian formalism. We use this geometric description of the TDDFT dynamics to define families of symplectic split-operator schemes that accurately and efficiently simulate the time propagation for certain classes of DFT functionals. We illustrate these with numerical simulations of the far-from-equilibrium electronic dynamics of a one-dimensional carbon chain. In these examples, we find that an optimized 4th order scheme provides a good compromise between the numerical complexity of each time step and the accuracy of the scheme. We also discuss how the Hamiltonian structure changes when using a basis set to discretize TDDFT and the challenges this raises for using symplectic split-operator propagation schemes.}
+  title = {Hamiltonian formulation and symplectic split-operator schemes for time-dependent density-functional-theory equations of electron dynamics in molecules},
+  journal = {Communications in Nonlinear Science and Numerical Simulation},
+  volume = {129},
+  pages = {107685},
+  year = {2024},
+  doi = {10.1016/j.cnsns.2023.107685}
 }
 ```
 
