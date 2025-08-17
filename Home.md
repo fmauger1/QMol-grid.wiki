@@ -81,6 +81,7 @@ Specific references to selected features are listed in the (run\-time) [document
 ```bibtex
 @article{MAUGER2024107685,
   title = {Hamiltonian formulation and symplectic split-operator schemes for time-dependent density-functional-theory equations of electron dynamics in molecules},
+  author = {Mauger, F. and Chandre, C. and Gaarde, M.B. and Lopata, K. and Schafer, K.J.},
   journal = {Communications in Nonlinear Science and Numerical Simulation},
   volume = {129},
   pages = {107685},
