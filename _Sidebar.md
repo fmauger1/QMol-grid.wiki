@@ -32,6 +32,15 @@
 $~~$ [Hartree-Fock theory (HF)](https://github.com/fmauger1/QMol-grid/wiki/HF)
 
 
+<!-- ~~~~~~~~~~~~~~~ Configuration interaction (CI) ~~~~~~~~~~~~~~~ -->
+<details open>
+<summary><a href="https://github.com/fmauger1/QMol-grid/wiki/CI">Configuration interaction (CI)</a></summary>
+
+- TO BE DONE
+
+</details>
+
+
 <!-- ~~~~~~~~~~~~~~~ Schrödinger equation (SE) ~~~~~~~~~~~~~~~ -->
 <details open>
 <summary><a href="https://github.com/fmauger1/QMol-grid/wiki/SE">Schrödinger equation (SE)</a></summary>
