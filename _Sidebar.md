@@ -37,6 +37,7 @@ $~~$ [Hartree-Fock theory (HF)](https://github.com/fmauger1/QMol-grid/wiki/HF)
 <summary><a href="https://github.com/fmauger1/QMol-grid/wiki/CI">Configuration interaction (CI)</a></summary>
 
 - [`QMol_CI_conv`](https://github.com/fmauger1/QMol-grid/wiki/QMol_CI_conv)
+- [`QMol_CI_profiler`](https://github.com/fmauger1/QMol-grid/wiki/QMol_CI_profiler)
 
 </details>
 
