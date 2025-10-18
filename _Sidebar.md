@@ -85,6 +85,7 @@ $~~$ [Time-dependent Hartree-Fock (TDHF)](https://github.com/fmauger1/QMol-grid/
 <summary><a href="https://github.com/fmauger1/QMol-grid/wiki/TDCI">Time-dependent configuration interaction (TDCI)</a></summary>
 
 - [`QMol_TDCI_abs_CAP`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDCI_abs_CAP)
+- [`QMol_TDCI_abs_CAP_space`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDCI_abs_CAP_space)
 
 </details>
 
