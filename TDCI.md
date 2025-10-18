@@ -266,8 +266,7 @@ figure
     ylabel('abs. cross section (arb. units)')
     legend show
 ```
-
-![](https://github.com/fmauger1/QMol-grid/wiki/TDCI_media//)
+<img alt="Absorption cross section" width="50%" src="https://github.com/user-attachments/assets/511845c8-5f47-4147-9ae6-0d5efac5ea86" />
 
 ## CI and wave function energies
 
@@ -369,7 +368,9 @@ subplot(2,1,2), set(gca,'box','on','FontSize',12,'LineWidth',2)
     title('CI energy components')
 ```
 
-![](https://github.com/fmauger1/QMol-grid/wiki/TDCI_media//)
+
+<img alt="Energy component and error" width="50%" src="https://github.com/user-attachments/assets/9ee6e59d-d1bc-43e0-9ae6-69c7564f5f1b" />
+
 
 
 Note: to keep the example as simple as possible, we did not include any absorbing boundary conditions. It is generally advisable to have some when considering externally driven systems, to avoid spurious reflections of the wave function due to the finite dimension of the CI model.
@@ -383,6 +384,6 @@ Note: to keep the example as simple as possible, we did not include any absorbin
 
 # Notes
 
-The results displayed in this documentation page were generated using version 01.23 of the QMol\-grid package.
+The results displayed in this documentation page were generated using version 01.23 of the `QMol-grid` package.
 
 -  TDCI features were introduced in version 01.23 
