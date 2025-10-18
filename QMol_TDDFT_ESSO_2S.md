@@ -246,8 +246,8 @@ Times at which to compute and save the DFT energy `[ [] (default) | positive sca
 
 Whether to track the orbital energies during the TDDFT propagation `[ true | false (default) ]`
 
--  For a Kohn\-Sham orbital $|\phi \rangle$ , the orbital energy is defined as $\langle \phi |{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} |\phi \rangle$ with ${\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}}$ the DFT Hamiltonian operator. 
--  In the velocity gauge, the external potential vector is accounted for in the kinetic\-operator of ${\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}}$ while, in the length gauge, the external electric field is ignored. 
+-  For a Kohn\-Sham orbital $`|\phi \rangle`$ , the orbital energy is defined as $`\langle \phi |{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} |\phi \rangle`$ with $`{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}}`$ the DFT Hamiltonian operator. 
+-  In the velocity gauge, the external potential vector is accounted for in the kinetic\-operator of $`{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}}`$ while, in the length gauge, the external electric field is ignored. 
 -  Note that the energy of all the Kohn\-Sham orbitals are computed and saved. One may use an installable output function of the Kohn\-Sham orbitals to track the energy of a subset of orbitals. 
 
 ### `saveEnergyOrbitalTime (sEKSOT)`
@@ -511,7 +511,7 @@ Result of the DFT\-energy calculations during the TDDFT propagation `[ [] | stru
 Result of the Kohn\-Sham\-orbital\-energy calculations during the TDDFT propagation `[ [] | structure ]`
 
 -  TDDFT propagation that does track the DFT energy (`saveEnergyOrbital` `= false` ) leaves `outEnergyDFT` empty. Otherwise: 
--  For a Kohn\-Sham orbital $|\phi \rangle$ , the orbital energy is defined as $\langle \phi |{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} |\phi \rangle$ with ${\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}}$ the DFT Hamiltonian operator. In the velocity gauge, the external potential vector is accounted for in the kinetic\-operator of ${\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}}$ while, in the length gauge, the external electric field is ignored. 
+-  For a Kohn\-Sham orbital $`|\phi \rangle`$ , the orbital energy is defined as $`\langle \phi |{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}} |\phi \rangle`$ with $`{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}}`$ the DFT Hamiltonian operator. In the velocity gauge, the external potential vector is accounted for in the kinetic\-operator of $`{\hat{\mathcal{H}} }_{{\mathrm{D}\mathrm{F}\mathrm{T}}}`$ while, in the length gauge, the external electric field is ignored. 
 -  `outEnergyOrbital.time` defines the precise times at which the Kohn\-Sham\-orbital energies are computed 
 -  For spin\-restricted models, each row of `outEnergyOrbital.orbital` contains the energies of the corresponding Kohn\-Sham orbital 
 -  For spin\-polarized models, each row of `outEnergyOrbital.orbitalUp` and `outEnergyOrbital.orbitalDown` contains the energies of the corresponding Kohn\-Sham orbital for the up\- and down\-spin channels, respectively. 
@@ -693,7 +693,7 @@ If no specific gauge is specified with `externalFieldGauge`, the gauge is select
 
 Depending on the types of input, not all provided external\-field may be used in the simulations. For the potential vector and electric field \-\- recall that `electricField` and `potentialVector` are repackaged into `externalField` at the beginning of the simulation: 
 
--  If both are provided as function handles, then `externalField``.electricField` and `externalField``.potentialVector` are called whenever the values for the potential vector or electric field are required. Note that the TDDFT propagator does not check whether the provided potential vector and electric field are consistent with each other ( $E(t)=-\partial_t A(t)$ ) and providing non\-matching components will likely result in erroneous results. Otherwise, 
+-  If both are provided as function handles, then `externalField``.electricField` and `externalField``.potentialVector` are called whenever the values for the potential vector or electric field are required. Note that the TDDFT propagator does not check whether the provided potential vector and electric field are consistent with each other ( $`E(t)=-\partial_t A(t)`$ ) and providing non\-matching components will likely result in erroneous results. Otherwise, 
 -  If only one of them is provided as a function handle, then both the potential vector and electric field are computed from that same function handle (see below for details on how this is done). Otherwise, 
 -  In the length gauge, if `externalField``.electricField` is a `griddedInterpolant` then it is used to compute both the electric field and potential vector, otherwise `externalField``.potentialVector` is used to compute them both. 
 -  In the velocity gauge, if `externalField``.potentialVector` is a `griddedInterpolant` then it is used to compute both the electric field and potential vector, otherwise `externalField``.electricField` is used to compute them both. 
