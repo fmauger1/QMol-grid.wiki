@@ -87,7 +87,7 @@ All output can individually be enabled and define their own sampling times, whic
 
 # Examples
 
-TDDFT propagators provides general support for on\-the\-fly computation and storage of various commonly used observables and output results. We give sample scripts for some of these.
+TDDFT propagators provides general support for on\-the\-fly computation and storage of various commonly used observables and output results. We give sample scripts for some of these using symplectic split operator schemes; see the [time\-dependent Hartree\-Fock documentation](https://github.com/fmauger1/QMol-grid/wiki/TDHF) for examples using extended symplectic schemes.
 
 ## Dipole, dipole velocity, and dipole acceleration signals
 
