@@ -65,6 +65,10 @@ $~~$ [Hartree-Fock theory (HF)](https://github.com/fmauger1/QMol-grid/wiki/HF)
 </details>
 
 
+<!-- ~~~~~~~~~~~~~~~ Time-dependent Hartree-Fock (TDHF) ~~~~~~~~~~~~~~~ -->
+$~~$ [Time-dependent Hartree-Fock (TDHF)](https://github.com/fmauger1/QMol-grid/wiki/TDHF)
+
+
 <!-- ~~~~~~~~~~~~~~~ Time-dependent Schrödinger equation (TDSE) ~~~~~~~~~~~~~~~ -->
 <details open>
 <summary><a href="https://github.com/fmauger1/QMol-grid/wiki/TDSE">Time-dependent Schrödinger equation (TDSE)</a></summary>
