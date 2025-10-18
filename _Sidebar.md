@@ -86,6 +86,7 @@ $~~$ [Time-dependent Hartree-Fock (TDHF)](https://github.com/fmauger1/QMol-grid/
 
 - [`QMol_TDCI_abs_CAP`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDCI_abs_CAP)
 - [`QMol_TDCI_abs_CAP_space`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDCI_abs_CAP_space)
+- [`QMol_TDCI_abs_mask`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDCI_abs_mask)
 
 </details>
 
