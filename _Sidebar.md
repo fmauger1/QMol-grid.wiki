@@ -79,6 +79,16 @@ $~~$ [Hartree-Fock theory (HF)](https://github.com/fmauger1/QMol-grid/wiki/HF)
 $~~$ [Time-dependent Hartree-Fock (TDHF)](https://github.com/fmauger1/QMol-grid/wiki/TDHF)
 
 
+
+<!-- ~~~~~~~~~~~~~~~ Time-dependent configuration interaction (TDCI) ~~~~~~~~~~~~~~~ -->
+<details open>
+<summary><a href="https://github.com/fmauger1/QMol-grid/wiki/TDCI">Time-dependent configuration interaction (TDCI)</a></summary>
+
+- TO BE DONE
+
+</details>
+
+
 <!-- ~~~~~~~~~~~~~~~ Time-dependent Schrödinger equation (TDSE) ~~~~~~~~~~~~~~~ -->
 <details open>
 <summary><a href="https://github.com/fmauger1/QMol-grid/wiki/TDSE">Time-dependent Schrödinger equation (TDSE)</a></summary>
