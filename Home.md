@@ -29,8 +29,11 @@ The QMol\-grid package provides support for the following types of computations,
 
 -  [Ground\- and excited\-state density\-functional theory (DFT)](https://github.com/fmauger1/QMol-grid/wiki/DFT), both using a Cartesian\-grid or basis\-set [discretization](https://github.com/fmauger1/QMol-grid/wiki/Discretization) 
 -  [Ground\- and excited\-state Hartree Fock (HF)](https://github.com/fmauger1/QMol-grid/wiki/HF), both using a Cartesian\-grid or basis\-set [discretization](https://github.com/fmauger1/QMol-grid/wiki/Discretization) 
+-  [Configuration interaction (CI)](https://github.com/fmauger1/QMol-grid/wiki/CI), both using a Cartesian\-grid or basis\-set [discretization](https://github.com/fmauger1/QMol-grid/wiki/Discretization) 
 -  [Ground\- and excited\-state Schrödinger equation (SE)](https://github.com/fmauger1/QMol-grid/wiki/SE), both using a Cartesian\-grid or basis\-set [discretization](https://github.com/fmauger1/QMol-grid/wiki/Discretization) 
 -  [Real\-time time\-dependent density\-functional theory (TDDFT)](https://github.com/fmauger1/QMol-grid/wiki/TDDFT), using a Cartesian\-grid [discretization](https://github.com/fmauger1/QMol-grid/wiki/Discretization) 
+-  [Time\-dependent Hartree Fock (TDHF)](https://github.com/fmauger1/QMol-grid/wiki/TDHF), using a Cartesian\-grid [discretization](https://github.com/fmauger1/QMol-grid/wiki/Discretization) 
+-  [Time\-dependent configuration interaction (TDCI)](https://github.com/fmauger1/QMol-grid/wiki/TDCI), using a Cartesian\-grid [discretization](https://github.com/fmauger1/QMol-grid/wiki/Discretization) 
 -  [Time\-dependent Schrödinger equation (TDSE)](https://github.com/fmauger1/QMol-grid/wiki/TDSE), using a Cartesian\-grid [discretization](https://github.com/fmauger1/QMol-grid/wiki/Discretization) 
 
 The time\-propagators are computed using symplectic\-split operators (2nd, 4th, and 6th order in time, and spectral in space). They support  field\-free and laser\-driven simulations (in the dipole approximation)  with the following on\-the\-fly features, each specifying their own time  sampling
@@ -90,6 +93,20 @@ Specific references to selected features are listed in the (run\-time) [document
 }
 ```
 
+- Extended symplectic split operator scheme: F. Mauger and C. Chandre, "Extended phase-space symplectic integration for electronic dynamics," in preparation (2025).
+
+- CI and TDCI
+```bibtex
+@misc{VISENTIN2025250908245,
+  author={Visentin, Giorgio and Mauger, Fran\c{c}ois},
+  title={Configuration-interaction calculations with density-functional theory molecular orbitals for modeling valence- and core-excited states in molecules}, 
+  year={2025},
+  eprint={2509.08245},
+  archivePrefix={arXiv},
+  url={https://arxiv.org/abs/2509.08245}, 
+}
+```
+
 # Package architecture
 
 The QMol\-grid package provides an ecosystem of MATLAB handle classes (object\-oriented). While the package is provided as a stand\-alone suite, it is developed around 3 main groups: (1) external components, (2) kernel classes that define high\-level calculation methods, and (3) implementation classes that define all the lower\-level functionalities.
@@ -137,5 +154,5 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 
 # Acknowledgments
 -  The original development of the QMol\-grid package, and its (TD)DFT features, was supported by the U.S. Department of Energy, Office of Science, Office of Basic Energy Sciences, under Award No. DE\-SC0012462. 
--  Addition of the (TD)SE features was supported by the National Science Foundation under Grant No. PHY\-2207656. 
+-  Addition of the (TD)SE, (TD)CI, and extended TDDFT features was supported by the National Science Foundation under Grant No. PHY\-2207656. 
 
