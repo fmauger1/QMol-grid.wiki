@@ -53,6 +53,7 @@ $~~$ [Hartree-Fock theory (HF)](https://github.com/fmauger1/QMol-grid/wiki/HF)
 
 - [`QMol_TDDFT_abs_CAP`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_abs_CAP)
 - [`QMol_TDDFT_abs_mask`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_abs_mask)
+- [`QMol_TDDFT_ESSO_2S`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_ESSO_2S)
 - [`QMol_TDDFT_SSO_2S`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_SSO_2S)
 - [`QMol_TDDFT_SSO_4BM`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_SSO_4BM)
 - [`QMol_TDDFT_SSO_4FR`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_SSO_4FR)
