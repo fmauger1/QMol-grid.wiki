@@ -39,9 +39,15 @@ The QMol\-grid package supports various types of TDDFT propagators
 
 ### General\-purpose propagators
 
-General\-purpose propagators are the most versatile schemes with few, if any, restrictions on the DFT model but require more resources
+General\-purpose propagators are the most versatile schemes with few, if any, restrictions on the DFT model but require more resources. All the general\-purpose TDDFT propagators rely on extended phase\-space symplectic split\-operator schemes, as discussed in \[Mauger 2025\].
 
--  No general\-purpose propagators have been implemented yet 
+-  [`QMol_TDDFT_ESSO_2S`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_ESSO_2S) implements the extended 2nd order Strang splitting (*a.k.a.* Verlet) scheme 
+-  [`QMol_TDDFT_ESSO_4BM`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_ESSO_4BM) implements the extended 4th order Blanes and Moan optimized scheme 
+-  [`QMol_TDDFT_ESSO_4FR`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_ESSO_4FR) implements the extended 4th order Forest\-Ruth symplectic scheme 
+-  [`QMol_TDDFT_ESSO_6BM`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT_ESSO_6BM) implements the extended 6th order Blanes and Moan optimized scheme 
+
+For DFT systems with local exchange\-correlation potentials (LDA and GGA type), symplectic split\-operator propagators (see below) provide more efficient integration.
+
 ### Propagators for basis\-set models
 
 For DFT models that use a basis\-set discretization scheme
@@ -481,6 +487,9 @@ The [`QMol_TDDFT`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDDFT) abstra
 
 
 \[Mauger 2024\] F. Mauger, C. Chandre, M.B. Gaarde, K. Lopata, and K.J. Schafer, "Hamiltonian  formulation and symplectic split\-operator schemes for time\-dependent  density\-functional\-theory equations of electron dynamics in molecules," Communications in Nonlinear Science and Numerical Simulation 129, 107685 (2024).
+
+
+\[Mauger 2025\] Extended symplectic split operator scheme: F. Mauger and C. Chandre, "Extended phase\-space symplectic integration for electronic dynamics," in preparation (2025).
 
 
 \[Runge 1984\] E. Runge and E.K.U. Gross, "Density\-functional theory for time\-dependent systems," Physical Review Letters 52, 997 (1984).
