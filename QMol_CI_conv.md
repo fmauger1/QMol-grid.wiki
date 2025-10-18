@@ -758,7 +758,8 @@ figure
         ylabel('difference')
 ```
 
-![](https://github.com/fmauger1/QMol-grid/wiki/QMol_CI_conv_media//)
+<img alt="CI vs DFT density comparison" width="50%" src="https://github.com/user-attachments/assets/72ef33c4-7b40-4917-ba27-4f86a474fc81" />
+
 
 ## Basis\-set discretization example
 
