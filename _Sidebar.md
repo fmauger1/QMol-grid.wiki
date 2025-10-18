@@ -91,6 +91,7 @@ $~~$ [Time-dependent Hartree-Fock (TDHF)](https://github.com/fmauger1/QMol-grid/
 - [`QMol_TDCI_SSO_2S`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDCI_SSO_2S)
 - [`QMol_TDCI_SSO_4BM`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDCI_SSO_4BM)
 - [`QMol_TDCI_SSO_4FR`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDCI_SSO_4FR)
+- [`QMol_TDCI_SSO_6BM`](https://github.com/fmauger1/QMol-grid/wiki/QMol_TDCI_SSO_6BM)
 
 </details>
 
