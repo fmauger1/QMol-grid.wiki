@@ -45,7 +45,13 @@ Time step used for the time propagation  `[ scalar (default 0.01) ]`
 
 Restrain parameter `[ scalar (default 10) ]`
 
--  See \[Mauger 2025\] for explanation of the role of the restrain. 
+-  See \[Mauger 2025\] for explanation of the role of the restrain.  
+### `splitPotential (spltV)`
+
+Whether to split the potential between it explicit and implicit parts `[ true (default) | false ]`
+
+-  Splitting the potential leads to more calculations per time steps but has shown a notable increase in calculations accuracy in test cases.
+-  See \[Mauger 2025\] for explanation of the role of the potential split. 
 
 ### `splitMotif`
 
