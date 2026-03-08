@@ -42,13 +42,14 @@ Time propagation vector `[ vector (default []) ]`
 Time step used for the time propagation  `[ scalar (default 0.01) ]` 
 
 -  Positive (resp. negative) `timeStep` defines forward (resp. backward) time propagation. 
+
 ### `omega (w)`
 
-Restrain parameter `[ 'midpoint projection' (default) | scalar (default 10) ]`
+Restrain parameter `[ 'midpoint projection' (default) | scalar ]`
 
 - `'midpoint projection'` uses the midpoint projection algorithm from [Luo 2017].
-- Scalar `w` uses the restraint algorithm of [Tao 2016].
-- See \[Mauger 2026\] for explanation of the role of the midpoint projection and restraint.
+- Scalar `w` uses the restrain algorithm of [Tao 2016].
+- See \[Mauger 2026\] for explanation of the role of the midpoint projection and restrain.
 
 
 ### `splitPotential (spltV)`
