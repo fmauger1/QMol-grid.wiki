@@ -1,10 +1,10 @@
 # `QMol_TDDFT_ESSO_6BM`
 
-Extended phase\-space optimized sixth\-order Blanes and Moan \[Blanes 2002\] symplectic split\-operator scheme for TDDFT simulations \[Mauger 2025\].
+Extended phase\-space optimized sixth\-order Blanes and Moan \[Blanes 2002\] symplectic split\-operator scheme for TDDFT simulations \[Mauger 2026\].
 
 # Description
 
-Use `QMol_TDDFT_ESSO_6BM` to propagate the TDDFT dynamics of a spin\-polarized or restricted [DFT model](https://github.com/fmauger1/QMol-grid/wiki/DFT) with a [Cartesian\-grid discretization domain](https://github.com/fmauger1/QMol-grid/wiki/QMol_disc) using an extended phase\-space optimized sixth\-order Blanes and Moan \[Blanes 2002\] symplectic scheme \[Mauger 2025\]. The time propagation can be performed field free or with an external driving field in the dipole approximation and either length or velocity gauge. The derivation and details of the implementation of the symplectic split\-operator can be found in \[Mauger 2025\]. During the TDDFT propagation, several observables can be computed on\-the\-fly and stored in output structures in the `QMol_TDDFT_ESSO_6BM` object. Each of these can be activated independently and may define their own sampling times:
+Use `QMol_TDDFT_ESSO_6BM` to propagate the TDDFT dynamics of a spin\-polarized or restricted [DFT model](https://github.com/fmauger1/QMol-grid/wiki/DFT) with a [Cartesian\-grid discretization domain](https://github.com/fmauger1/QMol-grid/wiki/QMol_disc) using an extended phase\-space optimized sixth\-order Blanes and Moan \[Blanes 2002\] symplectic scheme \[Mauger 2026\]. The time propagation can be performed field free or with an external driving field in the dipole approximation and either length or velocity gauge. The derivation and details of the implementation of the symplectic split\-operator can be found in \[Mauger 2026\]. During the TDDFT propagation, several observables can be computed on\-the\-fly and stored in output structures in the `QMol_TDDFT_ESSO_6BM` object. Each of these can be activated independently and may define their own sampling times:
 
 -  Save the DFT object into individual files 
 -  Save the dipole, dipole velocity, and dipole acceleration signals 
@@ -43,21 +43,24 @@ Time step used for the time propagation  `[ scalar (default 0.01) ]`
 -  Positive (resp. negative) `timeStep` defines forward (resp. backward) time propagation. 
 ### `omega (w)`
 
-Restrain parameter `[ scalar (default 10) ]`
+Restrain parameter `[ 'midpoint projection' (default) | scalar ]`
 
--  See \[Mauger 2025\] for explanation of the role of the restrain.  
+- `'midpoint projection'` uses the midpoint projection algorithm from [Luo 2017].
+- Scalar `w` uses the restrain algorithm of [Tao 2016].
+- See \[Mauger 2026\] for explanation of the role of the midpoint projection and restrain.
+
 ### `splitPotential (spltV)`
 
 Whether to split the potential between it explicit and implicit parts `[ true (default) | false ]`
 
 -  Splitting the potential leads to more calculations per time steps but has shown a notable increase in calculations accuracy in test cases.
--  See \[Mauger 2025\] for explanation of the role of the potential split. 
+-  See \[Mauger 2026\] for explanation of the role of the potential split. 
 
 ### `splitMotif`
 
 Splitting motif `[ 'HHR' | 'HRH' | 'TVR' | 'TRV' (default) ]`
 
--  Order in which the split operator is taken in the extened phase space (see \[Mauger 2025\]). 
+-  Order in which the split operator is taken in the extened phase space (see \[Mauger 2026\]). 
 
 ### `absorbingBoundary (ABC)`
 
@@ -107,7 +110,7 @@ Time step used for computing time derivatives `[ nonnegative scalar (default 1e-
 
 ## Save the distance between the orbital copies in the extended phase space
 
-The distance can be used to estimate the accuracy of the propagation \[Mauger 2025\].
+The distance can be used to estimate the accuracy of the propagation \[Mauger 2026\].
 
 ### `saveDistanceCopy (sDist)`
 
@@ -583,7 +586,7 @@ Result of the installable output function of the Kohn\-Sham orbitals `[ [] | str
 ## Creation
 ### constructor
 
-Create an extended optimized sixth\-order Blanes and Moan \[Blanes 2002\] symplectic TDDFT\-propagator object with empty class properties \[Mauger 2025\].
+Create an extended optimized sixth\-order Blanes and Moan \[Blanes 2002\] symplectic TDDFT\-propagator object with empty class properties \[Mauger 2026\].
 
 ```matlab
 obj = QMol_TDDFT_ESSO_6BM;
@@ -735,8 +738,11 @@ QMol_test.test('-summary','TDDFT_ESSO_6BM');
 
 \[Blanes 2002\] S. Blanes and P.C. Moan, "Practical symplectic partitioned Runge\-Kutta and Runge\-Kutta\-Nystrom methods," Journal of Computational and Applied Mathematics 142, 313 (2002).
 
+\[Luo 2017\] J. Luo, X. Wu, G. Huang, and F. Liu, "Eplicit symplectic-like integrators with midpoint permutations for spinning compact binaries," The Astrophysical Journal 834, 64 (2017).
 
-\[Mauger 2025\] Extended symplectic split operator scheme: F. Mauger and C. Chandre, "Extended phase\-space symplectic integration for electronic dynamics," in preparation (2025).
+\[Mauger 2026\] F. Mauger and C. Chandre, "Extended phase-space symplectic integration for electronic dynamics," arXiv:2510.16542 (2026).
+
+\[Tao 2016\] M. Tao, "Explicit symplectic approximation of nonseparable Hamiltonians: Algorithm and long time performance," Physical Review E 94, 043303 (2016).
 
 # Notes
 -  `QMol_TDDFT_ESSO_6BM` was introduced in version 01.23. 
