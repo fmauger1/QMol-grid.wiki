@@ -740,7 +740,7 @@ QMol_test.test('-summary','TDDFT_ESSO_4BM');
 
 \[Luo 2017\] J. Luo, X. Wu, G. Huang, and F. Liu, "Eplicit symplectic-like integrators with midpoint permutations for spinning compact binaries," The Astrophysical Journal 834, 64 (2017).
 
-\[Mauger 2026\] F. Mauger and C. Chandre, "Extended phase-space symplectic integration for electronic dynamics," arXiv:2510.16542 (2026).
+\[Mauger 2026\] F. Mauger and C. Chandre, "Extended phase-space symplectic integration for electron dynamics," Physical Review E 113, 045301 (2026)
 
 \[Tao 2016\] M. Tao, "Explicit symplectic approximation of nonseparable Hamiltonians: Algorithm and long time performance," Physical Review E 94, 043303 (2016).
 
