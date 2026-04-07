@@ -93,7 +93,7 @@ Specific references to selected features are listed in the (run\-time) [document
 }
 ```
 
-- Extended symplectic split operator scheme: F. Mauger and C. Chandre, "Extended phase-space symplectic integration for electronic dynamics," in preparation (2025).
+- Extended symplectic split operator scheme: F. Mauger and C. Chandre, "Extended phase-space symplectic integration for electron dynamics," Physical Review E 113, 045301 (2026).
 
 - CI and TDCI
 ```bibtex
